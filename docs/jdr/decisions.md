@@ -55,7 +55,7 @@
   avec une distance par jour qui dépend du moyen de transport (à pied, charrette, cheval, créature).
 - **Attaques selon l'angle** (Wesley) : un petit bonus quand on attaque de côté ou de dos, et tenir une ligne
   contre plus nombreux. Vérifier d'abord ce que prévoit la 5e (règle optionnelle de prise en tenaille) avant une règle maison.
-  Lié à l'éventuel passage aux hexagones (vote de Wesley et Greg au tour 1).
+  **Décidé le 2026-12-04** : cases carrées pour le prototype ; la question des hexagones se tranchera quand on codera les angles d'attaque.
 - **Images gardées, pas régénérées** (Wesley) : on stocke les images d'un scénario ; la carte du monde évolue
   à certaines étapes de l'histoire.
 - **Le nom définitif** : il doit évoquer « monde » (Wesley) et contenir « IA » (Greg).
