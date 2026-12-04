@@ -4,7 +4,7 @@
 > première aventure : quand Greg ou Wesley parlent d'un lieu, d'un personnage ou d'une image, Claude sait tout de suite
 > de quoi il s'agit. Seul le Claude de Wesley le modifie, après validation des deux.
 
-**Version : 3 — 2026-12-04.** Chaque apport indique la version sur laquelle il s'appuie.
+**Version : 4 — 2026-12-04.** Chaque apport indique la version sur laquelle il s'appuie.
 
 ## 0. Comment lire ce fichier
 - **Fixé** : décidé et/ou dessiné. On ne le contredit pas ; pour le changer, on le propose explicitement.
@@ -188,6 +188,7 @@ Toutes les images sont dans le dépôt GitHub `MossWes/Rpg`, dans `docs/jdr/visu
 `2026-12-04-` devant leur nom. Greg peut les joindre à une conversation pour que Claude les voie.
 
 ## 8. Journal des versions
+- **v4 — 2026-12-04** : attitudes variées dans les foules ; auberge la nuit ; plan de combat de l'auberge (avec la seconde salle et la cuisine) ; héroïne d'exemple décrite.
 - **v3 — 2026-12-04** : les cartes décrites en mots (elles ne peuvent pas être jointes) ; la région compte 5 villages, pas 4.
 - **v2 — 2026-12-04** : codes des éléments, règle « les cartes font foi », statuts fixé / à trouver.
 - **v1 — 2026-12-04** : première version (monde, région, ville portuaire, auberge, île sauvage, scène d'ouverture).
