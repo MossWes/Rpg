@@ -50,6 +50,7 @@
 - **Foules variées** : peuples, âges, sexes, peaux et visages tous différents dans les images avec du monde.
   Attitudes variées aussi : surtout des gens occupés, pas tous souriants (fatigués, méfiants, pensifs, agacés).
 - **Scènes spécifiques** (bagarre, fin de chapitre…) : faites au besoin de l'histoire.
+- **Figurines à deux postures** : au repos hors combat, en action pendant le combat (arme en main selon la classe).
 - **Cohérence d'abord** : monde, région, ville, lieux et plans doivent se correspondre (relief, côtes, bâtiments, blason).
   Chaque image gardée devient une référence, décrite dans `visuels/bible-visuelle.md` ; on joint toujours l'image parent.
 

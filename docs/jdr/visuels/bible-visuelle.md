@@ -90,3 +90,7 @@ mêmes ouvertures, même place pour chaque meuble fixe.
   mortes. Elle déborde un peu du socle (cape, arc). Fond blanc : pour le jeu, il faudra un fond transparent.
 - Les cheveux sont un peu plus rouges sur la figurine que sur le portrait : écart accepté.
 - **Règle pour toutes les figurines** : même socle rond en bois doré, même angle de vue, mêmes couleurs que le portrait.
+- **Deux postures par figurine** :
+  - **au repos** (`heroine-figurine.png`) : déplacements et scènes hors combat ;
+  - **en combat** : arme en main, selon la classe (archère qui tend son arc avec une flèche encochée, guerrier qui
+    charge l'épée levée, magicien qui lance un sort…). Le jeu change de figurine quand le combat commence.
