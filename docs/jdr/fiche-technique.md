@@ -1,0 +1,222 @@
+# Fiche technique du prototype — « Une soirée à l'auberge »
+
+> Rédigée le 2026-12-04 par Claude. **Brouillon à valider** : les choix marqués 🗳 sont sur la page de vote.
+> Elle respecte `decisions.md`, `visuels/bible-visuelle.md` et `lore/prototype.md`.
+
+## En bref
+- **Ce qu'on construit** : une page de jeu en paysage, jouable à plusieurs, chacun sur son appareil, en direct.
+- **Le déroulé** : création des héros → zoom monde → région → port → l'auberge → jeu de rôle avec l'IA → une bagarre
+  sur le plan de l'auberge → la fin de la scène lance l'aventure.
+- **Le principe** : **le code applique les règles** (dés, déplacements, points de vie), **l'IA raconte et met en
+  scène** (récit, 3 choix, choix de l'image, sortie du plan). L'IA ne lance jamais un dé et ne change jamais un
+  chiffre elle-même.
+- **Recommandation techno** 🗳 : d'abord un **artifact Claude** (0 €, l'IA est le Claude de chacun, pas de serveur),
+  avec le code rangé dans ce dépôt. Si le prototype plaît, on passe à une vraie app web avec Supabase.
+
+## 1. La techno 🗳
+
+| | A. Artifact Claude ⭐ | B. App web + Supabase | C. Serveur sur le VPS |
+|---|---|---|---|
+| Ce que c'est | Une page publiée sur claude.ai, partagée avec Greg | Un site (GitHub Pages ou Netlify) + Supabase (comptes, base, temps réel) | Un serveur Node sur le VPS Hostinger + Ollama |
+| L'IA | Le Claude de chaque joueur (capacité `sample`) | Une fonction serveur qui appelle un modèle (Ollama Cloud, puis Claude Haiku) | Ollama local (gemma4:31b) ou Ollama Cloud |
+| Multijoueur | `db` (état partagé) + `room` (temps réel) | Supabase Realtime + Postgres | WebSocket maison |
+| Coût | 0 € | 0 € (offres gratuites), IA à 0 € avec Ollama | 0 € de plus (VPS déjà payé) |
+| Temps pour un premier jeu | Le plus court | Moyen | Le plus long |
+| Limites | Joueurs : comptes claude.ai, Greg invité comme contributeur ; dépend de claude.ai | Plus de code (comptes, sécurité) | Maintenance, sécurité du VPS (l'adresse Ollama publique répond déjà sans clé) |
+
+**Pourquoi A d'abord** : c'est le chemin le plus court vers une vraie partie à deux. Le budget est respecté, il n'y a
+aucune clé à protéger, et Greg et toi avez déjà Claude. Le code reste dans `MossWes/Rpg` (`app/`) : rien n'est enfermé
+dans claude.ai. Le moteur de règles est du JavaScript pur, qu'on réutilisera tel quel en B.
+**Ce qu'il faudra vérifier au premier essai** : que Greg, invité, peut jouer (lire, écrire l'état, envoyer ses actions).
+
+## 2. L'architecture
+Quatre blocs séparés : on peut changer l'un sans toucher aux autres.
+
+```
+[Écrans]  ←affiche—  [État de la partie (JSON)]  ←modifie—  [Moteur de règles (code)]
+    │ action du joueur                ↑ lit / écrit                     ↑ demande un jet, un déplacement
+    └──────────────→  [MJ IA]  ——————┘  (récit, choix, mise en scène, intentions)
+```
+
+- **État de la partie** : un seul document JSON. Il contient les héros, les PNJ, le lieu, l'heure du jeu, le mode
+  (récit ou plan), les positions sur la grille, l'ordre d'initiative, le carnet et les mémoires. C'est la vérité.
+  Il est sauvegardé à chaque tour, et la partie peut reprendre n'importe quand (durée libre).
+- **Moteur de règles** : des fonctions pures et testées (jets, tests, attaques, dégâts, déplacements, initiative).
+  Aucune IA dedans.
+- **MJ IA** : il reçoit l'état utile et l'action du joueur, et répond en **JSON structuré** (voir 5). Le code vérifie
+  la réponse avant de l'appliquer.
+- **L'hôte** 🗳 : un seul appareil fait tourner le MJ et le moteur (celui de Wesley pour le prototype). Les autres
+  envoient leurs actions et reçoivent l'état. C'est simple et sans conflit. Si l'hôte part, la partie se met en pause.
+
+## 3. Les écrans (paysage, ordinateur et téléphone)
+
+### Création du héros (avant la partie)
+Les étapes sont guidées, une par écran :
+1. **Peuple**
+2. **Classe**
+3. **Caractéristiques**
+4. **Historique**
+5. **Nom et apparence**
+6. **Résumé**
+
+Chaque héros est rangé dans la collection du joueur : on le reprend pour les parties suivantes.
+Le portrait et les figurines viennent d'une banque d'images faites à l'avance (une par peuple et par classe pour
+commencer), dans le style fixé.
+
+### L'écran de jeu, mode récit
+```
+┌───────────────────────────────────────────┬──────────────────────┐
+│                                           │ Port · Jour 1 · soir │
+│        IMAGE DU LIEU (≈ 65 %)             │ RÉCIT DU NARRATEUR   │
+│   (auberge, soirée animée)                │ …                    │
+│                                           │ ① choix  ② choix     │
+│                                           │ ③ choix              │
+│                                           │ [ texte libre…    ] ▶│
+├───────────────────────────────────────────┴──────────────────────┤
+│ HÉROS : portrait · PV · (qui doit jouer)          [Carnet] [Carte]│
+└──────────────────────────────────────────────────────────────────┘
+```
+- Le texte n'est jamais posé sur l'image (elle est trop chargée) : il a son propre panneau.
+- Le titre de scène indique le lieu, le jour et l'heure. L'image change selon l'heure du jeu (matin, après-midi,
+  soirée, nuit).
+- Sur téléphone, c'est la même disposition en paysage : le panneau du narrateur passe en tiroir et l'image reste
+  en grand.
+
+### L'écran de jeu, mode plan (combat et scènes tendues)
+- Le plan de l'auberge (`plan-auberge-v2.png`) remplace l'image. La grille est posée par-dessus, et les figurines
+  passent **en posture de combat**.
+- À droite : l'ordre d'initiative, puis le récit réduit à 2 ou 3 lignes.
+- En bas : les actions du héros dont c'est le tour, à savoir **Se déplacer** (les cases atteignables s'allument),
+  **Attaquer** (les cibles à portée s'allument), **Autre action** (liste) et **Fin du tour**.
+- Les **dés** roulent au centre, **visibles par tous**, dans la couleur du joueur.
+
+### La carte (début de partie et bouton « Carte »)
+Elle s'ouvre sur un zoom monde → région de départ → ville portuaire. Dans le prototype, il n'y a qu'un lieu où aller.
+Le voyage de lieu en lieu viendra après.
+
+## 4. Le déroulé d'une partie
+1. **Salle d'attente** : les joueurs arrivent et choisissent leur héros dans leur collection, ou en créent un.
+2. **Ouverture** : zoom sur les cartes, puis le port vu de la mer et la rue de l'auberge. L'IA présente le monde en
+   quelques phrases.
+3. **L'auberge, soirée animée** : chaque héros a une raison d'être là. L'IA la propose, le joueur l'accepte ou
+   l'écrit lui-même.
+4. **Jeu de rôle** : les joueurs parlent à l'aubergiste, observent, écoutent les rumeurs. L'IA répond et propose
+   3 choix à chaque fois. Les tests (Perception, Persuasion…) se font au dé.
+5. **Le déclencheur** : des brigands entrent et cherchent quelqu'un ou quelque chose. Le contenu sera écrit avec
+   Greg (lore). L'IA fait monter la tension, puis le plan sort.
+6. **La bagarre** sur le plan : initiative, puis tour par tour, jusqu'à ce que les brigands soient hors de combat
+   ou s'enfuient.
+7. **La fin** : un brigand assommé ou un objet tombé révèle un indice qui mène vers la suite (l'île sauvage ?).
+   L'image de l'auberge passe à la nuit, et le carnet résume la soirée.
+
+## 5. Ce que fait l'IA à chaque étape
+
+| Étape | L'IA fait | Le code fait |
+|---|---|---|
+| Création | Propose un nom, une apparence, une raison d'être à l'auberge (si le joueur le demande) | Applique les règles du peuple et de la classe, calcule les chiffres |
+| Ouverture | Écrit la présentation du monde et de la scène | Enchaîne les images |
+| Action libre | Traduit le texte en **intention** : parler, observer, test (compétence, difficulté), attaquer, se déplacer | Vérifie l'intention, lance le dé, applique le résultat |
+| Après chaque action | Raconte le résultat, propose 3 choix (avec un risque faible, moyen ou élevé), choisit l'image, décide si le plan sort | Met à jour l'état, l'heure, l'image |
+| PNJ qui parle | Joue le PNJ avec sa mémoire (ce qu'il a vu et ce qu'on lui a dit) | Fournit la mémoire du PNJ |
+| Combat | Raconte chaque coup en une phrase ; choisit la tactique des brigands parmi les actions possibles | Calcule tout : cases atteignables, toucher, dégâts, PV |
+| Fin de scène | Écrit le résumé du carnet et les nouveaux souvenirs des PNJ | Range le carnet et les mémoires |
+
+**Réponse type de l'IA** (le code refuse tout ce qui sort de ce format) :
+```json
+{ "recit": "…", "choix": [{"texte":"…","risque":"faible"}, …],
+  "intention": {"type":"test","competence":"perception","dd":12} ,
+  "image": "auberge-soiree", "plan": false, "souvenirs": [{"pnj":"P-01","fait":"…"}] }
+```
+**Rapidité** : quand le joueur clique sur un des 3 choix, l'intention est déjà connue. Il ne faut alors qu'un appel à
+l'IA par tour (comme aiga_ : « tout en une passe »). Le texte libre peut en demander deux : comprendre, puis raconter.
+
+## 6. Le combat sur le plan
+- **La grille** : des cases carrées de 1,5 m, calées une fois pour toutes sur `plan-auberge-v2.png` par un fichier
+  `plan-auberge.json`. Il donne l'origine, la taille d'une case, et les cases **bloquées** (murs, cheminée, comptoir,
+  tonneaux). Il donne aussi les cases **difficiles**, celles des tables (chaque case coûte double), les cases
+  **en hauteur** (la galerie), et les passages : la porte d'entrée, les arches, l'escalier.
+  On en tire à peu près 15 × 7 cases pour la grande salle.
+- **Les figurines** sont calées sur leur **socle**, une case chacune. L'arc et la cape peuvent déborder. Elles sont
+  au repos hors combat et passent en posture de combat dès que l'initiative est lancée.
+- **Le tour d'un héros** : un déplacement jusqu'à sa vitesse (9 m = 6 cases ; nains et halfelins : 7,5 m = 5 cases),
+  une action (attaquer, foncer, se désengager, esquiver, aider, se cacher), et une action bonus si sa classe en a une.
+- **Les attaques** : d20 + modificateur + maîtrise contre la CA ; dégâts selon l'arme. Une table donne une
+  **demi-couverture** (+2 à la CA). Attaque d'opportunité quand on quitte le contact d'un ennemi.
+- **Bagarre d'auberge** 🗳 : on frappe pour **assommer**. La règle SRD le permet : un coup de mêlée qui fait tomber
+  un ennemi à 0 PV peut le laisser inconscient au lieu de le tuer. Les brigands n'achèvent personne. Ça colle à une
+  première soirée et garde des prisonniers à interroger.
+- **Les brigands** 🗳 : 2 « bandits » et 1 « malabar » (fiches SRD Bandit et Thug), à ajuster après le premier essai.
+- **Les angles d'attaque** (bonus de côté ou de dos) : pas dans le prototype. On tranchera la question des
+  hexagones à ce moment-là.
+
+## 7. Les dés 🗳
+- **Le jeu lance**, et le joueur appuie pour lancer. Le dé roule à l'écran, visible par tous les joueurs, dans
+  la couleur du joueur.
+- **Le d20 de D&D** pour les tests et les attaques, contre une difficulté (DD) ou une CA.
+- **Option « presque »** (idée d'aiga_) : un test raté de 1 à 3 points devient une **réussite avec un prix**
+  (bruit, temps perdu, objet abîmé). Le jeu ne tombe ainsi jamais dans un cul-de-sac. Ça vaut pour les tests hors
+  combat seulement.
+
+## 8. Les règles SRD retenues pour le prototype 🗳
+Les règles viennent du SRD 5.1 (CC-BY 4.0), qui est le seul à avoir le demi-elfe et le demi-orc de nos images.
+- **Peuples (7)** : humain, nain, elfe, halfelin, demi-elfe, demi-orc, tieffelin. Ce sont les peuples visibles
+  sur nos images.
+- **Classes (4)** : guerrier, rôdeur, roublard, clerc. Pour équilibrer : un qui tape, un qui tire, un qui se faufile,
+  un qui soigne. Le magicien viendra plus tard, car ses sorts demandent beaucoup de règles.
+- **Niveau 1** seulement.
+- **Caractéristiques** : la répartition fixe 15, 14, 13, 12, 10, 8. Le SRD la propose, et elle est rapide et
+  équitable. La répartition par points viendra plus tard.
+- **Compétences** : les 18 du SRD, avec maîtrise selon la classe et l'historique.
+- **Combat** : initiative, actions de base, couverture, attaque d'opportunité, inconscience, jets contre la mort
+  (rarement utiles si on assomme).
+- **Pas dans le prototype** : sorts au-delà des cantrips et sorts de niveau 1 du clerc, montée de niveau,
+  équipement détaillé (un paquetage par classe), voyage, repos longs.
+
+## 9. Le carnet et la mémoire
+- **Le carnet de partie** contient le lieu, le jour et l'heure, et un résumé roulant (10 lignes au plus).
+  On y trouve aussi les faits importants (une ligne chacun, avec le tour) et les PNJ rencontrés, classés allié,
+  neutre ou hostile.
+- **La mémoire de chaque PNJ** est une liste de faits courts (« tour 4 : la rôdeuse a promis de payer demain »).
+  Elle est envoyée à l'IA quand le PNJ est dans la scène. Pas de recherche par le sens dans le prototype :
+  les listes sont courtes.
+- Le carnet s'affiche avec le bouton **Carnet**, comme le « livre de jeu » d'aiga_.
+
+## 10. Le multijoueur dans l'artifact
+- `db` contient l'état de la partie (un document), la collection de héros de chaque joueur et le carnet.
+- `room` transmet les actions des joueurs vers l'hôte, les lancers de dés (pour que tout le monde les voie)
+  et la présence (qui est là).
+- Chaque message envoie l'état complet, pas une différence : un joueur qui arrive en retard retrouve tout.
+- **Le mode décalé** viendra après le prototype. L'architecture le prépare déjà, puisque l'état est sauvegardé à
+  chaque tour et que les actions sont des messages.
+
+## 11. Les fichiers dans le dépôt
+```
+app/
+  index.html          la page (publiée comme artifact)
+  regles/             moteur de règles (JS pur) + tests
+  mj/                 prompts du MJ, schéma de réponse, vérification
+  donnees/            peuples, classes, brigands, plan-auberge.json, lieux et moments
+  images/             copies optimisées des images gardées (WebP)
+```
+Les images sont publiées avec la page : elles viennent de `docs/jdr/visuels/essais/`, compressées.
+
+## 12. Les étapes de construction
+Chaque étape se termine par quelque chose qu'on peut ouvrir et tester.
+
+| # | Étape | On peut tester |
+|---|---|---|
+| 1 | Écran de jeu sans IA : images, panneau du narrateur, changement d'heure, carte | L'ambiance, la mise en page sur téléphone |
+| 2 | Création du héros (7 peuples, 4 classes) | Créer son héros et le retrouver dans sa collection |
+| 3 | MJ IA en solo : la soirée à l'auberge, 3 choix + texte libre, tests au dé | Jouer seul la partie jeu de rôle |
+| 4 | Plan : grille calée, figurines, déplacements | Bouger sa figurine dans l'auberge |
+| 5 | Combat complet contre les 3 brigands | Gagner ou perdre la bagarre |
+| 6 | Multijoueur : hôte, actions des autres, dés visibles par tous | Jouer à deux avec Greg |
+| 7 | Carnet, mémoires, fin de scène | Une soirée complète, de l'ouverture à l'indice |
+
+## 13. Ce que chacun doit fournir
+- **Wesley** : valider cette fiche (page de vote), envoyer ses fichiers D&D, et faire les images manquantes. Il
+  manque les portraits et figurines par peuple et par classe, les brigands, l'aubergiste en figurine, et la rue et
+  le port corrigés.
+- **Greg** : le lore de la soirée. Qui sont les brigands, ce qu'ils cherchent, l'indice, le nom de l'auberge et de
+  l'aubergiste.
+- **Claude** : le code, étape par étape, et les prompts des images manquantes.
