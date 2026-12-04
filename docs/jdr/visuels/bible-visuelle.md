@@ -47,6 +47,7 @@ bords de parchemin brûlé. Aucun texte. Foules variées (peuples, âges, sexes,
 - Rue pavée qui descend vers le port ; **arches** des remparts qui laissent voir les bateaux.
 - Façade de l'auberge à droite : colombages, toit de tuile rouge, fleurs rouges, enseigne chope dorée.
 - Étals à gauche, lanternes de fer, gardes au blason.
+- Moments faits : crépuscule (à corriger : personnages variés), nuit sous la pluie (`rue-nuit-pluie.png`). Reste : matin de marché.
 
 ## L'auberge, intérieur — `lieu-c-interieur-auberge-v2.png`
 - **À gauche** : grande cheminée de pierre, tête de cerf et épées croisées au-dessus, deux bannières au blason.
@@ -54,7 +55,10 @@ bords de parchemin brûlé. Aucun texte. Foules variées (peuples, âges, sexes,
 - **Au centre-droit** : escalier de bois vers la galerie.
 - **À droite** : long comptoir, chopes de cuivre suspendues, bouteilles, tonneaux en bas à droite.
 - Sol de dalles, **tapis rouges**, lanternes, vigne qui pend des poutres.
-- Moments à faire : matin calme, après-midi, nuit fermée et vide.
+- **L'aubergiste** : une femme brune aux cheveux bouclés, foulard rouge, gilet de cuir, souriante. Elle revient dans
+  toutes les images de l'auberge : c'est un personnage fixe (nom à trouver).
+- Moments faits : soirée animée (v2), matin calme (`auberge-matin.png`), après-midi (`auberge-apres-midi.png`).
+  Reste : la nuit, fermée et vide.
 
 ## Le plan de l'auberge (à faire)
 Doit reprendre exactement l'intérieur : cheminée sur le mur de gauche, comptoir et tonneaux à droite,
