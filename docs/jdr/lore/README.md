@@ -5,7 +5,7 @@
 ## Les fichiers
 | Fichier | Rôle | Qui le modifie |
 |---|---|---|
-| `prototype.md` | **La référence** : tout ce qui est fixé ou à trouver, avec les codes [L-…], [P-…], [S-…], [Z-…] | Seulement le Claude de Wesley, après validation de Wesley et Greg |
+| `prototype.md` | **La référence** : tout ce qui est fixé ou à trouver, avec les codes [L-…], [P-…], [F-…], [S-…], [Z-…] | Seulement le Claude de Wesley, après validation de Wesley et Greg |
 | `projet-greg.md` | Le rôle du Claude de Greg et le modèle du fichier d'apport | Claude de Wesley, sur demande |
 | `apports/lore-greg-AAAA-MM-JJ-<sujet>.md` | Les apports de Greg, tels qu'il les envoie | Personne (archive, on ne les réécrit pas) |
 | `../visuels/bible-visuelle.md` | Les traits visuels fixés de chaque image | Claude de Wesley |

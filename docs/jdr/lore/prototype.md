@@ -4,12 +4,13 @@
 > première aventure : quand Greg ou Wesley parlent d'un lieu, d'un personnage ou d'une image, Claude sait tout de suite
 > de quoi il s'agit. Seul le Claude de Wesley le modifie, après validation des deux.
 
-**Version : 4 — 2026-12-04.** Chaque apport indique la version sur laquelle il s'appuie.
+**Version : 5 — 2026-12-05.** Chaque apport indique la version sur laquelle il s'appuie.
 
 ## 0. Comment lire ce fichier
 - **Fixé** : décidé et/ou dessiné. On ne le contredit pas ; pour le changer, on le propose explicitement.
 - **À trouver** : une case vide qu'on peut remplir librement, tant qu'on respecte le fixé.
-- **Code** entre crochets, par exemple **[L-04]** : l'identifiant d'un élément. Il ne change jamais, même quand
+- **Code** entre crochets, par exemple **[L-04]** : l'identifiant d'un élément ([L-…] lieu, [Z-…] terre du monde,
+  [P-…] personnage ou créature, [F-…] peuple ou faction, [S-…] symbole). Il ne change jamais, même quand
   l'élément reçoit son vrai nom. On l'utilise pour parler sans ambiguïté.
 - **Les cartes font foi** : tout lieu nouveau doit être placé sur la carte du monde (zone) ou sur la carte de la
   région. S'il ne peut pas y être placé, c'est une contradiction à signaler.
@@ -36,7 +37,11 @@
 | [L-06] | **La tour de garde** | la tour de l'ouest | Sur une colline à l'ouest de la région de départ |
 | [L-07] à [L-11] | **Les 5 villages** | village du nord-ouest, du centre, du lac, de l'est, du sud-ouest | Villages aux toits rouges de la région de départ ; à nommer (voir 3) |
 | [P-01] | **L'aubergiste** | la patronne | La femme au foulard rouge qui tient l'auberge |
-| [S-01] | **L'oiseau doré** | le blason, le phénix, l'aigle | Le blason de la ville portuaire |
+| [L-12] | **La cité naine** | la cité sous le volcan, le royaume nain | La cité des nains, sous le volcan du continent de l'est [Z-NE] |
+| [P-02] | **Le seigneur du port** | le seigneur, le maître du château | Le seigneur de la ville portuaire, au château en haut de la ville |
+| [P-03] | **Le dragon** | le dragon de l'île, le dragon des mers | La créature mythique de l'île sauvage |
+| [F-01] | **Les nains du volcan** | les nains de la lave | Le peuple de la cité naine [L-12], maître des forges de lave |
+| [S-01] | **L'oiseau doré** | le blason, le phénix, l'aigle | Le blason de la ville portuaire, et l'oiseau légendaire disparu qu'il représente |
 
 \* *« L'île portuaire » désigne la ville portuaire. Elle n'est pas sur une île : elle est sur la côte sud du continent
 du sud-est.*
@@ -70,6 +75,9 @@ Disposition, comme une grille de 3 colonnes sur 3 rangées :
 - **[Z-NE] Le continent de l'est** — de haut à droite jusqu'au milieu droit.
   - **Au nord** : un **volcan actif** qui fume, des coulées de lave, des terres sombres et cendrées, et un
     **château noir** aux flèches pointues au pied du volcan.
+  - **Ce que ça cache** (apport de Greg, v5) : sous le volcan vit la **cité naine [L-12]**, invisible sur la carte.
+    Le château noir est la **forteresse au cœur de la ville de surface** qui a grandi peu à peu devant l'entrée de la
+    cité ; à l'échelle du monde, la carte ne montre que le château, la ville serrée autour apparaîtra sur l'image du lieu.
   - **Au sud** : des vallées vertes, des montagnes, une forteresse sombre, plusieurs villes, une rivière qui descend
     en cascades vers la côte est.
 - **[Z-S] Le continent du sud** — en bas, du bord gauche jusqu'au centre.
@@ -115,7 +123,10 @@ Images : `lieu-a-port.png` (vue depuis la mer), `lieu-b-rue-auberge.png` (la rue
 - La ville monte en pente, avec des maisons aux toits de tuile rouge et un **château** tout en haut.
 - Derrière la ville, des montagnes enneigées et une cascade.
 - Des quais en bois, des bateaux, des étals de marché, des gardes au blason de l'oiseau doré.
-- **À trouver** : le nom de la ville, son seigneur, ce qu'elle commerce, ce que représente l'oiseau doré.
+- **Le seigneur [P-02]** vit au château en haut de la ville (voir 4).
+- **L'oiseau doré [S-01]** : un oiseau légendaire, apparu dans la région **avant** la ville. Il a disparu, et personne
+  ne l'a vu depuis des siècles. Le blason de la ville en garde le souvenir.
+- **À trouver** : le nom de la ville, ce qu'elle commerce, ce que l'oiseau doré signifie aujourd'hui pour les habitants.
 
 ### L'auberge [L-04] — fixé (nom et histoire à trouver)
 Images : `lieu-c-interieur-auberge-v2.png` (soirée animée), `auberge-matin.png`, `auberge-apres-midi.png`, `auberge-nuit.png`.
@@ -143,13 +154,31 @@ Image : on la voit sur `carte-monde-v3.png` (au centre) et sur `region-a-incline
 - Des forêts sombres, des marais, des falaises.
 - Les **ruines d'une grande cité** envahies par la végétation et une **tour effondrée**.
 - Des **nids géants** sur les falaises, un **énorme crâne** sur la plage, la **silhouette d'un dragon** dans la brume.
-- **À trouver** : tout son lore. Qui vivait dans la cité ? Que s'est-il passé ? Le dragon y est-il pour quelque chose ?
+- **Le dragon [P-03]** (apport de Greg, v5) : une créature mythique. Il **vit sur l'île**, vers les ruines du nord,
+  et **chasse dans les mers autour** : la mer agitée et les récifs sont son territoire. Lui et l'oiseau doré [S-01]
+  ne sont pas forcément ennemis, mais chacun connaît la puissance de l'autre.
+- **À trouver** : à qui sont les nids géants et l'énorme crâne ? Qui vivait dans la cité ? Que s'est-il passé ? Le dragon y est-il pour quelque chose ?
   Pourquoi personne n'y va ? Qu'est-ce qui pourrait y pousser les héros ?
+
+### La cité naine [L-12] — fixé (nom, roi et quête à trouver)
+Pas encore d'image. Sous le **volcan actif** du nord du continent de l'est [Z-NE].
+- Le domaine des **nains du volcan [F-01]** est creusé sous la montagne en éruption.
+- **La lave** chauffe, éclaire et alimente toute la cité, et sert aux **forges** : des conduits de pierre gravés de
+  runes la canalisent. **Pas de machines** : on reste dans la fantasy médiévale.
+- **Le château noir**, au pied du volcan, est la forteresse au cœur de la **ville de surface**, construite peu à peu
+  devant l'entrée de la cité.
+- **Images à faire** (références de Greg, pour la composition seulement) : la grande porte (façade taillée dans la
+  falaise, immenses portes ornées, deux statues de nains-gardiens, escalier, pont de pierre, cascades) et la ville de
+  surface serrée au pied de la montagne. **Couleurs de la carte** : roche sombre, cendres, lueur de lave ; l'eau des
+  cascades fume.
+- **À trouver** : le nom de la cité, son roi, sa quête (Greg : « on verra après »). D'autres nains peuvent vivre ailleurs.
 
 ## 4. Les personnages
 - **L'aubergiste [P-01]** : une femme aux cheveux bruns bouclés, avec un foulard rouge et un gilet de cuir, toujours
   souriante. Elle est présente sur toutes les images de l'auberge. **À trouver** : son nom, son passé, ce qu'elle sait
   de la ville et de l'île.
+- **Le seigneur du port [P-02]** : juste, ambitieux, et porteur d'un secret. **À trouver** : son nom, son secret.
+- **Le dragon [P-03]** : voir l'île sauvage [L-05].
 - **Les héros** : ce sont les joueurs qui les créent (race, classe, caractéristiques). L'héroïne qui sert d'exemple
   pour les images (`heroine-portrait.png`, `heroine-figurine.png`) est une demi-elfe rôdeuse aux cheveux roux tressés,
   cape verte brodée de feuilles dorées, arc long. Ce n'est pas une héroïne imposée ; elle n'a pas de nom.
@@ -188,6 +217,7 @@ Toutes les images sont dans le dépôt GitHub `MossWes/Rpg`, dans `docs/jdr/visu
 `2026-12-04-` devant leur nom. Greg peut les joindre à une conversation pour que Claude les voie.
 
 ## 8. Journal des versions
+- **v5 — 2026-12-05** : premier apport de Greg fusionné : la cité naine sous le volcan [L-12] et les nains du volcan [F-01] (lave sans machines), le château noir = forteresse de la ville de surface, le seigneur du port [P-02], la légende de l'oiseau doré [S-01], le dragon [P-03] qui vit sur l'île et chasse en mer.
 - **v4 — 2026-12-04** : attitudes variées dans les foules ; auberge la nuit ; plan de combat de l'auberge (avec la seconde salle et la cuisine) ; héroïne d'exemple décrite.
 - **v3 — 2026-12-04** : les cartes décrites en mots (elles ne peuvent pas être jointes) ; la région compte 5 villages, pas 4.
 - **v2 — 2026-12-04** : codes des éléments, règle « les cartes font foi », statuts fixé / à trouver.

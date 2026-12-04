@@ -116,8 +116,9 @@ Ces questions ne changent pas les règles, mais le jeu doit pouvoir les nommer :
 1. **Les dieux** : le SRD cite des dieux d'autres mondes (Pélor, Lathandre…). On ne les reprend pas. Il faut au
    moins **le dieu du clerc de la Vie** (un dieu du soleil ? la broche-soleil de l'héroïne pourrait en venir).
 2. **D'où viennent les peuples** : sur quel continent vivent surtout les nains, les elfes, les tieffelins ? La
-   carte (`carte-monde-v3.png`) offre des pistes : la grande forêt et l'arbre géant au nord (elfes ?), les montagnes
-   enneigées du nord-ouest (nains ?), le volcan et le château noir au nord-est (tieffelins ?). **Rien n'est fixé.**
+   carte (`carte-monde-v3.png`) offre des pistes : la grande forêt et l'arbre géant au nord (elfes ?).
+   **Réponse partielle (2026-12-05, Greg)** : un royaume nain vit sous le volcan du continent de l'est
+   (`../lore/prototype.md`, [L-12] et [F-01]). Le reste n'est pas fixé.
 3. **Les langues** : le « commun » est-il la langue de la région de départ, ou de tout le monde ?
 4. **La monnaie** : pièces d'or, d'argent et de cuivre (SRD). Leur nom local ? Frappées à l'oiseau doré [S-01] ?
 5. **Les brigands** : des pirates (le SRD dit que les pirates sont « les bandits des mers ») ? Pour qui

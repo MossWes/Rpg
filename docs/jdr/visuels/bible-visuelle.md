@@ -94,3 +94,12 @@ mêmes ouvertures, même place pour chaque meuble fixe.
   - **au repos** (`heroine-figurine.png`) : déplacements et scènes hors combat ;
   - **en combat** (`heroine-figurine-combat.png`, fond transparent) : arme en main, selon la classe (archère qui tend son arc avec une flèche encochée, guerrier qui
     charge l'épée levée, magicien qui lance un sort…). Le jeu change de figurine quand le combat commence.
+
+## À faire : la cité naine [L-12] (lore de Greg, 2026-12-05)
+- **Parent** : la carte du monde (`carte-monde-v3.png`), nord du continent de l'est : volcan actif, coulées de lave,
+  terres cendrées, château noir aux flèches pointues.
+- **La grande porte** : façade taillée dans la falaise, immenses portes ornées, deux statues de nains-gardiens,
+  escalier, pont de pierre, cascades.
+- **La ville de surface** : serrée au pied de la montagne, autour du château noir, façade de la montagne sculptée.
+- **Couleurs imposées** : roche sombre, cendres, lueur orange de la lave ; l'eau des cascades fume. Les images de
+  référence de Greg (pierre claire, vallées vertes) servent pour la composition seulement.
