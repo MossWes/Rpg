@@ -52,6 +52,11 @@
 - **Cohérence d'abord** : monde, région, ville, lieux et plans doivent se correspondre (relief, côtes, bâtiments, blason).
   Chaque image gardée devient une référence, décrite dans `visuels/bible-visuelle.md` ; on joint toujours l'image parent.
 
+## Le lore (2026-12-04, Wesley)
+- **Une seule référence** : `lore/prototype.md` (versionné, codes [L-…] pour chaque élément). Les cartes font foi.
+- Greg développe le lore avec son Claude (`lore/projet-greg.md`), envoie un fichier d'apport ; le Claude de Wesley le
+  fusionne et signale les contradictions (procédure : `lore/README.md`).
+
 ## Idées tirées des commentaires (2026-12-04, pas encore décidées)
 > Relues dans les réponses détaillées de Wesley et Greg. À reprendre quand on construira la partie concernée.
 - **Dés visibles par tous, avec des couleurs** (Wesley et Greg) : chaque joueur voit les dés des autres rouler ;
