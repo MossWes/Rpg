@@ -64,21 +64,19 @@ pensifs ou agacés. Personne ne sourit au spectateur.
   nuit fermée et vide (`auberge-nuit.png`). Tous les moments de l'auberge sont faits.
 - **Le chat** : un chat tigré gris qui dort sur les tonneaux près du comptoir (matin, nuit). Habitant fixe de l'auberge.
 
-## Le plan de l'auberge — `plan-auberge.png` (v1, à corriger)
-**Règle** : un plan doit reprendre la disposition de **toutes** les vues du lieu (intérieur, façade) : mêmes pièces,
-mêmes ouvertures, même place pour chaque meuble fixe. Écarts de la v1 avec l'intérieur :
-- il manque, au fond sous la galerie, **les arches vers la seconde salle** ;
-- l'escalier est au centre ; sur l'intérieur, il part **à droite du centre, à côté du comptoir**, et monte vers le fond ;
-- la galerie doit passer aussi **au-dessus du comptoir** ;
-- les tapis sont **alignés dans l'allée** de l'entrée vers l'escalier, pas en diagonale.
-- À noter : la salle (environ 22 m sur 10) est plus grande que ne le laisse penser la façade sur la rue ;
-  on admet que le bâtiment s'étend loin vers l'arrière.
-
+## Le plan de l'auberge — `plan-auberge-v2.png` (la v1 est écartée)
+**Règle** : un plan reprend la disposition de **toutes** les vues du lieu (intérieur, façade) : mêmes pièces,
+mêmes ouvertures, même place pour chaque meuble fixe.
 - Vu de dessus, très légèrement incliné ; sol de dalles carrées ; aucune grille dessinée (le jeu la pose).
-- **Mur de gauche** : la cheminée allumée, tête de cerf, épées croisées, deux bannières au blason.
-- **Mur du fond (haut)** : la galerie en hauteur tout le long, l'escalier central qui y monte.
-- **Mur de droite** : le comptoir en L, chopes de cuivre, étagères de bouteilles, tonneau ; 5 tonneaux en bas à droite.
+- **Mur de gauche** : la cheminée, tête de cerf, épées croisées, deux bannières ; fenêtres de chaque côté.
+- **Fond** : la galerie en hauteur ; dessous, **trois arches de pierre** vers la **seconde salle** (4 petites tables,
+  une porte au fond vers la cuisine).
+- **À droite du centre** : l'escalier, contre le comptoir, qui monte vers le fond jusqu'à la galerie ; la galerie
+  s'élargit en plateforme au-dessus du coin du comptoir.
+- **Mur de droite** : le comptoir en L, chopes de cuivre, bouteilles, tonneau ; 5 tonneaux en bas à droite.
 - **Mur du bas** : la porte d'entrée à double battant au centre, fenêtres et bacs de fleurs rouges, deux lanternes.
-- **Au milieu** : 8 tables (rondes et carrées) avec leurs chaises, deux tapis rouges en diagonale.
-- Pour le combat : l'entrée est un goulet, les tables servent d'abri, la galerie est une hauteur (tir à l'arc),
-  l'escalier le seul passage vers elle, le comptoir une barricade.
+- **Au milieu** : 7 tables (rondes et carrées), deux tapis rouges alignés dans l'allée, de la porte vers les arches.
+- **Pour le combat** : l'entrée est un goulet, les tables servent d'abri, la galerie est une hauteur (tir à l'arc),
+  l'escalier le seul passage vers elle, le comptoir une barricade, les arches un second front (cuisine).
+- À noter : la salle (environ 22 m sur 10) est plus grande que ne le laisse penser la façade ; on admet que le
+  bâtiment s'étend loin vers l'arrière.
