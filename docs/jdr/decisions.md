@@ -42,6 +42,14 @@
 1. **Le direct** : on commence par **chacun chez soi**. L'écran de table (TV + téléphones en accessoires) viendra plus tard.
 2. **Le nom** : *Sk'AI_Land* (proposition de Greg) **pour l'instant** ; le nom définitif sera choisi plus tard.
 
+## Images (2026-12-04, Wesley)
+- **Style fixé** : peinture numérique détaillée, couleurs chaudes, relief, bords de parchemin (celui de `visuels/essais/2026-12-04-carte-monde-v3.png`).
+  Il remplace « un style par monde, plus tard » pour le premier monde. Plus de variantes de style.
+- **Un lieu, plusieurs moments** : chaque lieu a plusieurs images avec le même décor et le même cadrage (matin calme,
+  après-midi, soirée animée, nuit vide…). Le jeu montre celle qui va avec l'heure et la situation dans l'histoire.
+- **Foules variées** : peuples, âges, sexes, peaux et visages tous différents dans les images avec du monde.
+- **Scènes spécifiques** (bagarre, fin de chapitre…) : faites au besoin de l'histoire.
+
 ## Idées tirées des commentaires (2026-12-04, pas encore décidées)
 > Relues dans les réponses détaillées de Wesley et Greg. À reprendre quand on construira la partie concernée.
 - **Dés visibles par tous, avec des couleurs** (Wesley et Greg) : chaque joueur voit les dés des autres rouler ;
