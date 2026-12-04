@@ -42,5 +42,23 @@
 1. **Le direct** : on commence par **chacun chez soi**. L'écran de table (TV + téléphones en accessoires) viendra plus tard.
 2. **Le nom** : *Sk'AI_Land* (proposition de Greg) **pour l'instant** ; le nom définitif sera choisi plus tard.
 
+## Idées tirées des commentaires (2026-12-04, pas encore décidées)
+> Relues dans les réponses détaillées de Wesley et Greg. À reprendre quand on construira la partie concernée.
+- **Dés visibles par tous, avec des couleurs** (Wesley et Greg) : chaque joueur voit les dés des autres rouler ;
+  la couleur indique la capacité ou la technique utilisée ; le bon dé selon l'action (d20, d100, plusieurs d6…).
+  C'est toujours le joueur qui appuie pour lancer.
+- **Récap de fin de journée** (Greg) : en mode décalé, chacun fait ses actions quand il peut, sans attendre les autres ;
+  le soir, un petit résumé montre où en est l'histoire.
+- **Grosses séances et petites actions** (Wesley et Greg) : des moments intenses d'environ 30 min ensemble, et
+  le reste de la journée 2 ou 3 actions seul (s'équiper, parler à quelqu'un, avancer une enquête).
+- **Voyage réaliste, plus tard** (Wesley) : se déplacer librement hors des routes (forêt, camp la nuit),
+  avec une distance par jour qui dépend du moyen de transport (à pied, charrette, cheval, créature).
+- **Attaques selon l'angle** (Wesley) : un petit bonus quand on attaque de côté ou de dos, et tenir une ligne
+  contre plus nombreux. Vérifier d'abord ce que prévoit la 5e (règle optionnelle de prise en tenaille) avant une règle maison.
+  Lié à l'éventuel passage aux hexagones (vote de Wesley et Greg au tour 1).
+- **Images gardées, pas régénérées** (Wesley) : on stocke les images d'un scénario ; la carte du monde évolue
+  à certaines étapes de l'histoire.
+- **Le nom définitif** : il doit évoquer « monde » (Wesley) et contenir « IA » (Greg).
+
 ## À noter
 - Création complète dès le prototype + budget 0 € : le prototype sera plus long à construire qu'avec des héros prêts à jouer. Pas un problème, juste à savoir.
