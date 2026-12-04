@@ -59,6 +59,9 @@
 - **Images gardées, pas régénérées** (Wesley) : on stocke les images d'un scénario ; la carte du monde évolue
   à certaines étapes de l'histoire.
 - **Le nom définitif** : il doit évoquer « monde » (Wesley) et contenir « IA » (Greg).
+- **Le monde a plusieurs terres** (Wesley, 2026-12-04) : îles et grands continents entourés d'eau. La première carte générée
+  (`visuels/essais/2026-12-04-carte-region-v2.png`, port au sud et 4 villages) est **une région** de ce monde.
+  On aurait donc : monde → région → lieu → plan de la scène. À confirmer avec Greg.
 
 ## À noter
 - Création complète dès le prototype + budget 0 € : le prototype sera plus long à construire qu'avec des héros prêts à jouer. Pas un problème, juste à savoir.
