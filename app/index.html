@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sk'AI_Land — prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@700&family=Alegreya:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : un jeu, chaud et feutré comme une soirée à la chandelle
+   IDEA la table du conteur : un tableau peint encadré à gauche, un livre ouvert à droite
+   PICTURE l'image du lieu, en grand, qui change avec l'heure ; la carte en zoom monde → auberge
+   COLOUR nuit brune #17110c, parchemin #efe3c8, or #d9a441, rouge blason #a8322a
+   TYPE Alegreya SC (titres) + Alegreya (récit)
+   LAYOUT paysage : image 65 % | livre 35 %, bandeau des héros en bas ; téléphone en portrait : image, puis livre */
+:root{color-scheme:dark;--bg:#17110c;--wood:#241a12;--ink:#efe3c8;--mut:#c4b293;--gold:#d9a441;--red:#a8322a;--line:#4a3826;--page:#2c2118}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Alegreya,Georgia,serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{height:100%;display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);grid-template-rows:minmax(0,1fr) auto;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:10px}
+.scene{position:relative;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:#000}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s ease}
+.scene img.off{opacity:0}
+.titre{position:absolute;left:10px;top:10px;background:rgba(23,17,12,.82);border:1px solid var(--line);border-radius:4px;padding:4px 12px;font:700 17px/1.3 "Alegreya SC",Georgia,serif;color:var(--gold)}
+.heures{position:absolute;right:10px;top:10px;display:flex;gap:4px;background:rgba(23,17,12,.82);border:1px solid var(--line);border-radius:4px;padding:3px}
+.heures button{white-space:nowrap;background:none;border:0;border-radius:3px;padding:6px 10px;font-size:15px;color:var(--mut);min-height:36px}
+.heures button[aria-pressed=true]{background:var(--gold);color:#1b130c;font-weight:600}
+.livre{display:flex;flex-direction:column;background:var(--page);border:2px solid var(--line);border-radius:6px;overflow:hidden}
+.recit{flex:1;overflow-y:auto;padding:14px 16px 6px}
+.recit p{margin:0 0 10px}
+.recit .moi{color:var(--gold);font-style:italic}
+.recit .note{color:var(--mut);font-size:14px}
+.choix{display:grid;gap:6px;padding:6px 12px}
+.choix button{display:flex;gap:8px;align-items:baseline;text-align:left;background:var(--wood);border:1px solid var(--line);border-radius:5px;padding:8px 10px;font-size:16px;min-height:44px}
+.choix button:hover,.choix button:focus-visible{border-color:var(--gold);outline:none}
+.choix b{color:var(--gold);font-family:"Alegreya SC",Georgia,serif}
+.choix button span{flex:1}
+.risque{display:block;font-size:13px;color:var(--mut)}
+form{display:flex;gap:6px;padding:6px 12px 12px}
+#libre{flex:1;font:16px Alegreya,Georgia,serif;background:#1d150f;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:9px 10px;min-height:44px}
+#libre:focus{outline:2px solid var(--gold);outline-offset:-1px}
+.btn{background:var(--gold);color:#1b130c;border:0;border-radius:5px;padding:0 14px;font-weight:600;min-height:44px}
+.bandeau{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.heros{display:flex;gap:8px;flex:1;flex-wrap:wrap}
+.hero{display:flex;gap:8px;align-items:center;background:var(--wood);border:1px solid var(--line);border-radius:6px;padding:4px 10px 4px 4px}
+.hero.actif{border-color:var(--gold)}
+.hero img{width:40px;height:40px;border-radius:4px;object-fit:cover;object-position:50% 15%}
+.hero .vide{width:40px;height:40px;border-radius:4px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mut)}
+.hero .nom{font-size:15px;line-height:1.2}
+.hero small{display:block;color:var(--mut);font-size:13px}
+.pv{width:90px;height:6px;background:#3a2c20;border-radius:3px;margin-top:3px;overflow:hidden}
+.pv i{display:block;height:100%;background:#6fa35a}
+.outils{display:flex;gap:6px}
+.outils button{background:var(--wood);border:1px solid var(--line);border-radius:5px;padding:0 14px;min-height:44px}
+.outils button:hover{border-color:var(--gold)}
+.outils .btn{background:var(--gold);color:#1b130c;border-color:var(--gold);font-weight:600}
+.outils button:disabled{opacity:.4;cursor:default}
+.voile{position:fixed;inset:0;background:rgba(10,7,4,.88);display:none;z-index:10}
+.voile.ouvert{display:grid}
+.carte{place-items:center;padding:12px}
+.carte>div{width:min(100%,calc((100svh - 110px)*16/9))}
+.carte .cadre{position:relative;width:min(100%,calc((100svh - 110px)*16/9));aspect-ratio:16/9;overflow:hidden;border:2px solid var(--line);border-radius:6px;background:#000}
+.carte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s ease-in,opacity .6s ease}
+.carte .pied{display:flex;gap:8px;align-items:center;justify-content:space-between;width:min(100%,calc((100svh - 110px)*16/9));margin-top:8px;flex-wrap:wrap}
+.fil{display:flex;gap:4px;flex-wrap:wrap;font-size:15px;color:var(--mut)}
+.fil span[aria-current]{color:var(--gold);font-weight:600}
+.legende{position:absolute;left:10px;bottom:10px;max-width:70%;background:rgba(23,17,12,.85);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:15px}
+.tiroir{justify-items:end}
+.tiroir .feuille{width:min(440px,100%);height:100%;background:var(--page);border-left:2px solid var(--line);padding:18px;overflow-y:auto}
+.feuille h2{font:700 24px/1.1 "Alegreya SC",Georgia,serif;color:var(--gold);margin:0 0 12px}
+.feuille h3{font:700 17px "Alegreya SC",Georgia,serif;color:var(--gold);margin:16px 0 6px}
+.feuille ul{padding-left:18px;margin:0}
+.feuille li{margin-bottom:6px}
+.feuille .fermer{float:right}
+.exemple{font-size:13px;color:var(--mut);padding:0 16px 4px}
+@media (max-width:700px) and (orientation:portrait){
+  body{overflow:auto}
+  .app{height:auto;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+  .scene{aspect-ratio:16/10}
+  .livre{min-height:60svh}
+  .heures button{padding:6px 7px;font-size:14px}
+  .heures{top:auto;bottom:10px;right:50%;transform:translateX(50%)}
+}
+@media (max-height:480px){
+  body{font-size:15px}
+  .app{gap:6px}
+  .titre{font-size:14px;padding:2px 8px}
+  .heures button{padding:3px 7px;font-size:13px;min-height:30px}
+  .recit{padding:8px 10px 4px}
+  .choix{gap:4px;padding:4px 8px}
+  .choix button{padding:4px 8px;font-size:14px;min-height:36px}
+  .risque{display:none}
+  form{padding:4px 8px 8px}
+  #libre,.btn,.outils button{min-height:36px}
+  .hero img,.hero .vide{width:32px;height:32px}
+  .hero small{display:none}
+  .exemple{display:none}
+}
+@media (prefers-reduced-motion:reduce){.scene img,.carte img{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="scene" aria-label="Le lieu">
+    <img id="img-a" alt="">
+    <img id="img-b" class="off" alt="">
+    <div class="titre" id="titre">L'auberge du port</div>
+    <div class="heures" role="group" aria-label="Heure du jeu" id="heures"></div>
+  </section>
+
+  <section class="livre" aria-label="Le narrateur">
+    <div class="recit" id="recit" aria-live="polite"></div>
+    <div class="exemple">Textes d'exemple : à l'étape 3, c'est l'IA qui racontera.</div>
+    <div class="choix" id="choix"></div>
+    <form id="form-libre">
+      <input id="libre" autocomplete="off" placeholder="Ou écris ce que fait ton héros…" aria-label="Action libre">
+      <button class="btn" type="submit">Agir</button>
+    </form>
+  </section>
+
+  <footer class="bandeau">
+    <div class="heros">
+      <div class="hero actif">
+        <img src="images/heroine-portrait.webp" alt="Portrait de l'archère">
+        <div><div class="nom">L'archère <small>demi-elfe rôdeuse · CA 14</small></div><div class="pv" title="11 PV sur 11"><i style="width:100%"></i></div></div>
+      </div>
+      <div class="hero"><div class="vide">?</div><div><div class="nom">Place libre <small>en attente de Greg</small></div></div></div>
+    </div>
+    <div class="outils">
+      <button id="b-carte" type="button">Carte</button>
+      <button id="b-carnet" type="button">Carnet</button>
+      <button id="b-apropos" type="button">À propos</button>
+    </div>
+  </footer>
+</div>
+
+<div class="voile carte" id="v-carte" role="dialog" aria-modal="true" aria-label="La carte">
+  <div>
+    <div class="cadre"><img id="c-img" alt=""><div class="legende" id="c-leg"></div></div>
+    <div class="pied">
+      <div class="fil" id="c-fil"></div>
+      <div class="outils">
+        <button id="c-prec" type="button">Précédent</button>
+        <button id="c-suiv" type="button" class="btn">Zoomer</button>
+        <button id="c-fermer" type="button">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="voile tiroir" id="v-carnet" role="dialog" aria-modal="true" aria-label="Le carnet">
+  <div class="feuille">
+    <button class="outils fermer" type="button" data-fermer>Fermer</button>
+    <h2>Le carnet</h2>
+    <p id="k-lieu"></p>
+    <h3>Ce qui s'est passé</h3>
+    <ul id="k-faits"></ul>
+    <h3>Les personnes rencontrées</h3>
+    <ul>
+      <li><b>L'aubergiste</b> (neutre) : brune, foulard rouge. Nom inconnu.</li>
+      <li><b>Le chat tigré</b> (neutre) : dort sur les tonneaux.</li>
+    </ul>
+    <p class="exemple" style="padding:12px 0 0">Carnet d'exemple : il se remplira tout seul à l'étape 7.</p>
+  </div>
+</div>
+
+<div class="voile tiroir" id="v-apropos" role="dialog" aria-modal="true" aria-label="À propos">
+  <div class="feuille">
+    <button class="outils fermer" type="button" data-fermer>Fermer</button>
+    <h2>Sk'AI_Land</h2>
+    <p>Prototype « Une soirée à l'auberge », étape 1 : l'écran de jeu, sans IA. Par Wesley et Greg, avec Claude. Nom provisoire.</p>
+    <p>Jeu compatible avec la 5e édition.</p>
+    <p style="font-size:14px;color:var(--mut)">Ce travail comprend la documentation tirée du Document de Référence du Système 5.1 (« SRD 5.1 ») par Wizards of the Coast LLC et disponible à l'adresse https://dnd.wizards.com/fr/resources/systems-reference-document. Le SRD 5.1 est distribué en vertu de la licence Creative Commons Attribution 4.0 International disponible à l'adresse https://creativecommons.org/licenses/by/4.0/legalcode.fr.</p>
+  </div>
+</div>
+
+<script>
+{
+const MOMENTS = [
+  {id:'matin', nom:'Matin', img:'auberge-matin',
+   recit:["Le soleil entre par les fenêtres du quai. La salle est presque vide : deux marins finissent leur soupe en silence, un nain compte ses pièces près de la cheminée.",
+          "Derrière le comptoir, l'aubergiste au foulard rouge essuie des chopes de cuivre. Sur les tonneaux, le chat tigré dort, une patte sur le museau."],
+   choix:[["Demander à l'aubergiste les nouvelles du port","faible"],["S'asseoir près des marins et écouter","faible"],["Examiner les bannières à l'oiseau doré","faible"]]},
+  {id:'apres-midi', nom:'Après-midi', img:'auberge-apres-midi',
+   recit:["L'après-midi s'étire. Des marchands discutent prix autour d'une table, une halfeline joue aux dés contre un demi-orc qui perd et n'aime pas ça.",
+          "L'aubergiste passe entre les tables, un plateau sur l'épaule. Elle jette un regard à la porte chaque fois qu'elle s'ouvre."],
+   choix:[["Proposer une partie de dés au demi-orc","moyen"],["Demander à l'aubergiste qui elle attend","faible"],["Observer les marchands et leurs bourses","moyen"]]},
+  {id:'soiree', nom:'Soirée', img:'auberge-soiree',
+   recit:["La nuit tombe sur le port et l'auberge est pleine. On chante près de la cheminée, sous la tête de cerf ; à la galerie, quelqu'un rit trop fort.",
+          "Tu trouves une place près du comptoir. Un homme encapuchonné, seul à une table du fond, n'a pas touché à sa bière. Il fixe la porte d'entrée."],
+   choix:[["Commander une bière et écouter les conversations","faible"],["Aborder l'homme encapuchonné","moyen"],["Monter à la galerie pour voir toute la salle","faible"]]},
+  {id:'nuit', nom:'Nuit', img:'auberge-nuit',
+   recit:["L'auberge est fermée. Les chaises sont retournées sur les tables, la cheminée ne garde que des braises. Une seule lanterne brûle au comptoir.",
+          "Le chat ouvre un œil. Quelque part au-dessus, une latte du plancher de la galerie grince, puis plus rien."],
+   choix:[["Monter l'escalier sans bruit","moyen"],["Appeler doucement l'aubergiste","faible"],["Rester dans l'ombre et attendre","faible"]]}
+];
+const CARTE = [
+  {nom:'Le monde', img:'monde', leg:"Cinq continents et, au centre, l'île sauvage que personne n'approche.", zoom:'scale(1.9)', origine:'82% 80%'},
+  {nom:'La région', img:'region', leg:"La région de départ, au sud-est : montagnes au nord, cinq villages, le port au sud.", zoom:'scale(2.1)', origine:'52% 92%'},
+  {nom:'Le port', img:'port', leg:"La ville portuaire : remparts clairs, phare à l'ouest, château en haut. L'auberge est au bord du quai.", zoom:'scale(1.8)', origine:'45% 75%'},
+  {nom:'La rue', img:'rue-soir', leg:"La rue qui descend vers le port. L'enseigne à la chope, à droite : c'est là.", zoom:'scale(1.8)', origine:'78% 55%'},
+  {nom:"L'auberge", img:'auberge-soiree', leg:"L'auberge du port. Nom et histoire à trouver avec Greg.", zoom:'scale(1)', origine:'50% 50%'}
+];
+const $ = id => document.getElementById(id);
+const etat = Object.assign({moment:2, jour:1, journal:[]}, window.claude?.hot?.data || {});
+window.claude?.hot?.snapshot?.(() => etat);
+
+/* précharge les images */
+[...MOMENTS.map(m=>m.img), ...CARTE.map(c=>c.img)].forEach(n => { const i = new Image(); i.src = `images/${n}.webp`; });
+
+let visible = 'img-a';
+function montrerImage(nom){
+  const cache = visible === 'img-a' ? 'img-b' : 'img-a';
+  const el = $(cache);
+  el.onload = () => { el.classList.remove('off'); $(visible).classList.add('off'); visible = cache; };
+  el.src = `images/${nom}.webp`;
+  el.alt = "L'intérieur de l'auberge";
+}
+function ajouter(texte, cls){
+  const p = document.createElement('p');
+  if (cls) p.className = cls;
+  p.textContent = texte;
+  $('recit').appendChild(p);
+  $('recit').scrollTop = $('recit').scrollHeight;
+}
+function afficherMoment(nouveau){
+  const m = MOMENTS[etat.moment];
+  $('titre').textContent = `L'auberge du port · Jour ${etat.jour} · ${m.nom}`;
+  [...$('heures').children].forEach((b,i) => b.setAttribute('aria-pressed', i === etat.moment));
+  montrerImage(m.img);
+  if (nouveau) $('recit').replaceChildren();
+  m.recit.forEach(t => ajouter(t));
+  $('choix').innerHTML = m.choix.map((c,i) =>
+    `<button type="button" data-i="${i}"><b>${i+1}</b><span><span class="t"></span><span class="risque">risque ${c[1]}</span></span></button>`).join('');
+  [...$('choix').children].forEach((b,i) => b.querySelector('.t').textContent = m.choix[i][0]);
+}
+function agir(texte){
+  ajouter(`Toi : ${texte}`, 'moi');
+  ajouter("(Ici, le narrateur racontera la suite et proposera 3 nouveaux choix. Ce sera l'étape 3.)", 'note');
+  etat.journal.push(`${MOMENTS[etat.moment].nom} : ${texte}`);
+}
+
+$('heures').innerHTML = MOMENTS.map((m,i) => `<button type="button" data-i="${i}">${m.nom}</button>`).join('');
+$('heures').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = +b.dataset.i; if (i === etat.moment) return;
+  if (i < etat.moment) etat.jour++;
+  etat.moment = i; afficherMoment(true);
+});
+$('choix').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  agir(MOMENTS[etat.moment].choix[+b.dataset.i][0]);
+});
+$('form-libre').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = $('libre').value.trim(); if (!t) return;
+  agir(t); $('libre').value = '';
+});
+
+/* la carte : zoom monde → auberge */
+let pas = 0, enZoom = false;
+function afficherCarte(){
+  const c = CARTE[pas], img = $('c-img');
+  img.style.transition = 'none'; img.style.transform = 'none'; img.style.opacity = 1;
+  img.src = `images/${c.img}.webp`; img.alt = c.nom;
+  $('c-leg').textContent = c.leg;
+  $('c-fil').innerHTML = CARTE.map((x,i) => `<span ${i===pas?'aria-current="step"':''}>${x.nom}</span>`).join('<span>›</span>');
+  $('c-prec').disabled = pas === 0;
+  $('c-suiv').textContent = pas === CARTE.length - 1 ? 'Entrer' : 'Zoomer';
+}
+$('c-suiv').addEventListener('click', () => {
+  if (enZoom) return;
+  if (pas === CARTE.length - 1) { fermer($('v-carte')); return; }
+  const c = CARTE[pas], img = $('c-img');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { pas++; afficherCarte(); return; }
+  enZoom = true;
+  img.style.transformOrigin = c.origine;
+  img.style.transition = 'transform 1.6s ease-in, opacity .5s ease 1.1s';
+  requestAnimationFrame(() => { img.style.transform = c.zoom; img.style.opacity = 0; });
+  setTimeout(() => { pas++; afficherCarte(); enZoom = false; }, 1600);
+});
+$('c-prec').addEventListener('click', () => { if (pas > 0 && !enZoom) { pas--; afficherCarte(); } });
+$('c-fermer').addEventListener('click', () => fermer($('v-carte')));
+
+function ouvrir(v){ v.classList.add('ouvert'); v.querySelector('button')?.focus(); }
+function fermer(v){ v.classList.remove('ouvert'); }
+$('b-carte').addEventListener('click', () => { pas = 0; afficherCarte(); ouvrir($('v-carte')); });
+$('b-carnet').addEventListener('click', () => {
+  $('k-lieu').textContent = `La ville portuaire, l'auberge du port. Jour ${etat.jour}, ${MOMENTS[etat.moment].nom.toLowerCase()}.`;
+  const faits = ["Arrivée à l'auberge du port.", ...etat.journal];
+  $('k-faits').innerHTML = faits.map(() => '<li></li>').join('');
+  [...$('k-faits').children].forEach((li,i) => li.textContent = faits[i]);
+  ouvrir($('v-carnet'));
+});
+$('b-apropos').addEventListener('click', () => ouvrir($('v-apropos')));
+document.querySelectorAll('[data-fermer]').forEach(b => b.addEventListener('click', () => fermer(b.closest('.voile'))));
+document.querySelectorAll('.voile').forEach(v => v.addEventListener('click', e => { if (e.target === v) fermer(v); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.voile.ouvert').forEach(fermer); });
+
+afficherMoment(true);
+}
+</script>
+</body>
+</html>
