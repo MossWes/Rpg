@@ -10,7 +10,8 @@
    les traits à garder de la fiche ci-dessous.
 4. **Vérifie** l'image avec la fiche. Un trait manque ou un détail contredit la référence : on corrige
    (« même image, mais remets… ») avant de la garder.
-5. **Un lieu à plusieurs moments** : même conversation, même décor, même cadrage ; seuls la lumière et les gens changent.
+5. **Un plan reprend toutes les vues du lieu** : pièces, portes, escaliers et meubles fixes au même endroit.
+6. **Un lieu à plusieurs moments** : même conversation, même décor, même cadrage ; seuls la lumière et les gens changent.
 
 ## Le style (pour toutes les images)
 Peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée,
@@ -63,7 +64,16 @@ pensifs ou agacés. Personne ne sourit au spectateur.
   nuit fermée et vide (`auberge-nuit.png`). Tous les moments de l'auberge sont faits.
 - **Le chat** : un chat tigré gris qui dort sur les tonneaux près du comptoir (matin, nuit). Habitant fixe de l'auberge.
 
-## Le plan de l'auberge — `plan-auberge.png`
+## Le plan de l'auberge — `plan-auberge.png` (v1, à corriger)
+**Règle** : un plan doit reprendre la disposition de **toutes** les vues du lieu (intérieur, façade) : mêmes pièces,
+mêmes ouvertures, même place pour chaque meuble fixe. Écarts de la v1 avec l'intérieur :
+- il manque, au fond sous la galerie, **les arches vers la seconde salle** ;
+- l'escalier est au centre ; sur l'intérieur, il part **à droite du centre, à côté du comptoir**, et monte vers le fond ;
+- la galerie doit passer aussi **au-dessus du comptoir** ;
+- les tapis sont **alignés dans l'allée** de l'entrée vers l'escalier, pas en diagonale.
+- À noter : la salle (environ 22 m sur 10) est plus grande que ne le laisse penser la façade sur la rue ;
+  on admet que le bâtiment s'étend loin vers l'arrière.
+
 - Vu de dessus, très légèrement incliné ; sol de dalles carrées ; aucune grille dessinée (le jeu la pose).
 - **Mur de gauche** : la cheminée allumée, tête de cerf, épées croisées, deux bannières au blason.
 - **Mur du fond (haut)** : la galerie en hauteur tout le long, l'escalier central qui y monte.
