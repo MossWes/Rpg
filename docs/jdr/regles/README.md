@@ -8,7 +8,7 @@
 |---|---|---|
 | `srd/SRD_CC_v5.1_FR.pdf` | Le SRD 5.1 complet en français (446 pages), tel que publié par Wizards of the Coast | Source officielle, on ne le modifie pas |
 | `regles-prototype.md` | Les règles retenues pour « Une soirée à l'auberge » : création, tests, combat, armes, brigands | Tiré du SRD, sections citées |
-| `adaptation-monde.md` | Ce qu'on change ou ajoute pour notre monde et notre jeu (règles maison, décor de l'auberge, lore à trouver) | **Propositions à valider** |
+| `adaptation-monde.md` | Ce qu'on change ou ajoute pour notre monde et notre jeu (règles maison, décor de l'auberge, lore à trouver) | Validé le 2026-12-04, sauf la partie 8 (lore, avec Greg) |
 
 ## D'où viennent les règles
 - **Source** : https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1_FR.pdf (version anglaise :

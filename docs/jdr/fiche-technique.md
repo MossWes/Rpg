@@ -1,6 +1,6 @@
 # Fiche technique du prototype — « Une soirée à l'auberge »
 
-> Rédigée le 2026-12-04 par Claude. **Brouillon à valider** : les choix marqués 🗳 sont sur la page de vote.
+> Rédigée le 2026-12-04 par Claude. **Validée par Wesley le 2026-12-04** (page de vote) : toutes les recommandations retenues.
 > Elle respecte `decisions.md`, `visuels/bible-visuelle.md` et `lore/prototype.md`.
 
 ## En bref
@@ -10,10 +10,10 @@
 - **Le principe** : **le code applique les règles** (dés, déplacements, points de vie), **l'IA raconte et met en
   scène** (récit, 3 choix, choix de l'image, sortie du plan). L'IA ne lance jamais un dé et ne change jamais un
   chiffre elle-même.
-- **Recommandation techno** 🗳 : d'abord un **artifact Claude** (0 €, l'IA est le Claude de chacun, pas de serveur),
+- **Techno retenue** : d'abord un **artifact Claude** (0 €, l'IA est le Claude de chacun, pas de serveur),
   avec le code rangé dans ce dépôt. Si le prototype plaît, on passe à une vraie app web avec Supabase.
 
-## 1. La techno 🗳
+## 1. La techno
 
 | | A. Artifact Claude ⭐ | B. App web + Supabase | C. Serveur sur le VPS |
 |---|---|---|---|
@@ -45,7 +45,7 @@ Quatre blocs séparés : on peut changer l'un sans toucher aux autres.
   Aucune IA dedans.
 - **MJ IA** : il reçoit l'état utile et l'action du joueur, et répond en **JSON structuré** (voir 5). Le code vérifie
   la réponse avant de l'appliquer.
-- **L'hôte** 🗳 : un seul appareil fait tourner le MJ et le moteur (celui de Wesley pour le prototype). Les autres
+- **L'hôte** : un seul appareil fait tourner le MJ et le moteur (celui de Wesley pour le prototype). Les autres
   envoient leurs actions et reçoivent l'état. C'est simple et sans conflit. Si l'hôte part, la partie se met en pause.
 
 ## 3. Les écrans (paysage, ordinateur et téléphone)
@@ -142,10 +142,10 @@ l'IA par tour (comme aiga_ : « tout en une passe »). Le texte libre peut en de
   une action (attaquer, foncer, se désengager, esquiver, aider, se cacher), et une action bonus si sa classe en a une.
 - **Les attaques** : d20 + modificateur + maîtrise contre la CA ; dégâts selon l'arme. Une table donne une
   **demi-couverture** (+2 à la CA). Attaque d'opportunité quand on quitte le contact d'un ennemi.
-- **Bagarre d'auberge** 🗳 : on frappe pour **assommer**. La règle SRD le permet : un coup de mêlée qui fait tomber
+- **Bagarre d'auberge** : on frappe pour **assommer**. La règle SRD le permet : un coup de mêlée qui fait tomber
   un ennemi à 0 PV peut le laisser inconscient au lieu de le tuer. Les brigands n'achèvent personne. Ça colle à une
   première soirée et garde des prisonniers à interroger.
-- **Les brigands** 🗳 : des bandits et un malfrat (fiches SRD), en nombre selon les joueurs (tableau dans
+- **Les brigands** : des bandits et un malfrat (fiches SRD), en nombre selon les joueurs (tableau dans
   `regles/adaptation-monde.md`, partie 4), à ajuster après le premier essai.
 - **Les angles d'attaque** (bonus de côté ou de dos) : pas dans le prototype. On tranchera la question des
   hexagones à ce moment-là.
@@ -159,7 +159,7 @@ l'IA par tour (comme aiga_ : « tout en une passe »). Le texte libre peut en de
   sur un 1 naturel. Détail et exemple : `regles/adaptation-monde.md`, partie 6.
 - **En combat** : les règles du SRD (toucher la CA, critique sur 20, raté sur 1).
 
-## 8. Les règles SRD retenues pour le prototype 🗳
+## 8. Les règles SRD retenues pour le prototype
 > Le détail des règles (chiffres, sorts, armes, brigands) est dans `regles/regles-prototype.md` ;
 > l'adaptation à notre monde (décor de l'auberge, historiques, questions de lore) dans `regles/adaptation-monde.md`.
 

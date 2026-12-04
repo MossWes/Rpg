@@ -22,6 +22,18 @@
   En combat, règles du SRD. Détail : `regles/adaptation-monde.md`, partie 6. **Greg à informer.**
 - **Création guidée complète dès le prototype** (race, classe, caractéristiques), avant la partie ; chacun garde sa collection de héros.
 
+### La fiche technique du prototype (Wesley, 2026-12-04)
+> Vote sur la page de vote ; détail dans `fiche-technique.md` et `regles/`. **Greg à informer.**
+- **Techno** : une page Claude (artifact), 0 €, l'IA est le Claude de l'hôte ; le code reste dans ce dépôt (`app/`).
+- **Hôte** : l'appareil de Wesley fait tourner la partie ; les autres envoient leurs actions.
+- **Bagarre** : on assomme, personne ne meurt ; les brigands fuient quand la moitié est à terre ; l'aubergiste aide une fois par combat.
+- **Brigands** selon le nombre de joueurs : 2 joueurs, 3 bandits ; 3 joueurs, 3 bandits et un malfrat ; 4 joueurs, 4 bandits et un malfrat.
+- **Règles** : SRD 5.1 français ; 7 peuples, 4 classes (guerrier, rôdeur, roublard, clerc ; magicien plus tard), niveau 1,
+  caractéristiques fixes 15, 14, 13, 12, 10, 8 ; 5 historiques maison + l'Acolyte.
+- **Décor de l'auberge en règles** (abris, galerie, escalier, chopes lancées) ; **lumière selon l'heure** ;
+  rôdeur : ennemi juré = deux peuples, terrain = littoral.
+- **Ordre de construction en 7 étapes** validé (première : l'écran de jeu sans IA).
+
 ### Le monde et les cartes
 - **Fantasy médiévale** d'abord ; d'autres univers ensuite (science-fiction, choix à la création du monde).
 - **Un style graphique par monde**, qui correspond à son ambiance (plus tard ; le prototype en a un seul).

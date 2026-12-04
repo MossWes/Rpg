@@ -1,7 +1,7 @@
 # L'adaptation des règles à notre monde
 
-> Créé le 2026-12-04. **Tout ce fichier est une proposition** : rien n'est fixé avant le vote de Wesley (et l'accord
-> de Greg pour ce qui touche au lore). Les règles de base sont dans `regles-prototype.md`.
+> Créé le 2026-12-04. **Parties 1 à 7 validées par Wesley le 2026-12-04** (page de vote). La partie 8 reste
+> ouverte : ce sont des questions de lore, à trancher avec Greg. Les règles de base sont dans `regles-prototype.md`.
 > Trois sortes d'adaptations : **[Maison]** une règle à nous, **[Décor]** une règle tirée de l'auberge,
 > **[Lore]** une question de monde à trancher avec Greg (elle passe par `../lore/prototype.md`).
 
@@ -48,7 +48,7 @@ Calé sur `../visuels/essais/2026-12-04-plan-auberge-v2.png` et la bible visuell
 
 - **On assomme** : dans une bagarre d'auberge, les héros et les brigands frappent pour assommer (règle SRD
   « Assommer une créature »). Les brigands ne tuent personne : ils veulent quelque chose, pas un massacre.
-  **À voter** (déjà sur la page de vote de la fiche technique).
+  **Validé le 2026-12-04.**
 - **Le moral** : quand la moitié des brigands est hors de combat, les autres **s'enfuient** (pas de jet).
   Un brigand en fuite provoque quand même les attaques d'opportunité.
 - **L'aubergiste [P-01]** ne se bat pas. Une fois par combat, elle peut **aider** un héros (il a l'avantage à
@@ -126,7 +126,7 @@ Ces questions ne changent pas les règles, mais le jeu doit pouvoir les nommer :
    tieffelin.
 
 ## 9. Ce qui reste à faire
-- [ ] Wesley vote les points marqués « À voter » et les adaptations ci-dessus.
+- [x] Wesley a validé les parties 1 à 7 (2026-12-04).
 - [ ] Greg répond aux questions de la partie 8 (par un fichier d'apport, `../lore/apports/`).
 - [ ] Wesley envoie ses fichiers D&D (dans `regles/`) : on vérifie s'ils changent quelque chose.
 - [ ] Claude transforme les règles validées en données pour le code (`app/donnees/`, étape 2 de la fiche technique).
