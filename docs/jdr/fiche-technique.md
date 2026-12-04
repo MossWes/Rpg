@@ -145,7 +145,8 @@ l'IA par tour (comme aiga_ : « tout en une passe »). Le texte libre peut en de
 - **Bagarre d'auberge** 🗳 : on frappe pour **assommer**. La règle SRD le permet : un coup de mêlée qui fait tomber
   un ennemi à 0 PV peut le laisser inconscient au lieu de le tuer. Les brigands n'achèvent personne. Ça colle à une
   première soirée et garde des prisonniers à interroger.
-- **Les brigands** 🗳 : 2 « bandits » et 1 « malabar » (fiches SRD Bandit et Thug), à ajuster après le premier essai.
+- **Les brigands** 🗳 : des bandits et un malfrat (fiches SRD), en nombre selon les joueurs (tableau dans
+  `regles/adaptation-monde.md`, partie 4), à ajuster après le premier essai.
 - **Les angles d'attaque** (bonus de côté ou de dos) : pas dans le prototype. On tranchera la question des
   hexagones à ce moment-là.
 
