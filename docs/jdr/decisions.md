@@ -62,7 +62,7 @@
 - **Le monde a plusieurs terres** (Wesley, 2026-12-04) : îles et grands continents entourés d'eau. La première carte générée
   (`visuels/essais/2026-12-04-carte-region-v2.png`, port au sud et 4 villages) est **une région** de ce monde.
   On aurait donc : monde → région → lieu → plan de la scène. À confirmer avec Greg.
-  Carte du monde gardée par Wesley comme base (à montrer à Greg) : `visuels/essais/2026-12-04-carte-monde-v2.png` (5 continents :
+  Carte du monde gardée par Wesley comme base (à montrer à Greg) : `visuels/essais/2026-12-04-carte-monde-v3.png` (v2 + l'île sauvage au centre) (5 continents :
   glace et prairies à l'ouest, grande forêt au nord, volcan au nord-est, désert au sud, région de départ au sud-est).
 - **Une terre sauvage et isolée** (Wesley, 2026-12-04) : une île sans ville, coupée du reste du monde, avec des monstres,
   une cité abandonnée et des aventures à part. Son histoire (lore) reste à écrire.
