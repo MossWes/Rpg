@@ -62,6 +62,8 @@
 - **Le monde a plusieurs terres** (Wesley, 2026-12-04) : îles et grands continents entourés d'eau. La première carte générée
   (`visuels/essais/2026-12-04-carte-region-v2.png`, port au sud et 4 villages) est **une région** de ce monde.
   On aurait donc : monde → région → lieu → plan de la scène. À confirmer avec Greg.
+  Carte du monde retenue comme base par Wesley : `visuels/essais/2026-12-04-carte-monde-v2.png` (5 continents :
+  glace et prairies à l'ouest, grande forêt au nord, volcan au nord-est, désert au sud, région de départ au sud-est).
 
 ## À noter
 - Création complète dès le prototype + budget 0 € : le prototype sera plus long à construire qu'avec des héros prêts à jouer. Pas un problème, juste à savoir.
