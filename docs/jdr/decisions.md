@@ -16,6 +16,10 @@
 ### Règles
 - **D&D 5e allégée**, à partir des règles libres (SRD 5.1 / 5.2, CC-BY 4.0), plus les idées d'aiga_.
 - **Les dés sont lancés par le jeu**, animés à l'écran.
+- **Tests hors combat en 5 paliers** (Wesley, 2026-12-04) : 20 naturel = réussite critique, 1 naturel = échec
+  critique, toujours ; entre les deux, réussite, « presque » (réussite avec inconvénient, marge selon l'aptitude) ou
+  échec simple jamais bloquant (on ne sait pas ce qu'on a manqué, le narrateur oriente autrement).
+  En combat, règles du SRD. Détail : `regles/adaptation-monde.md`, partie 6. **Greg à informer.**
 - **Création guidée complète dès le prototype** (race, classe, caractéristiques), avant la partie ; chacun garde sa collection de héros.
 
 ### Le monde et les cartes

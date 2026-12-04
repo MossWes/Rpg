@@ -150,13 +150,14 @@ l'IA par tour (comme aiga_ : « tout en une passe »). Le texte libre peut en de
 - **Les angles d'attaque** (bonus de côté ou de dos) : pas dans le prototype. On tranchera la question des
   hexagones à ce moment-là.
 
-## 7. Les dés 🗳
+## 7. Les dés
 - **Le jeu lance**, et le joueur appuie pour lancer. Le dé roule à l'écran, visible par tous les joueurs, dans
   la couleur du joueur.
 - **Le d20 de D&D** pour les tests et les attaques, contre une difficulté (DD) ou une CA.
-- **Option « presque »** (idée d'aiga_) : un test raté de 1 à 3 points devient une **réussite avec un prix**
-  (bruit, temps perdu, objet abîmé). Le jeu ne tombe ainsi jamais dans un cul-de-sac. Ça vaut pour les tests hors
-  combat seulement.
+- **Hors combat, 5 paliers** (décidé par Wesley le 2026-12-04) : réussite critique sur un 20 naturel, réussite,
+  « presque » (réussite avec un inconvénient, marge selon l'aptitude), échec simple jamais bloquant, échec critique
+  sur un 1 naturel. Détail et exemple : `regles/adaptation-monde.md`, partie 6.
+- **En combat** : les règles du SRD (toucher la CA, critique sur 20, raté sur 1).
 
 ## 8. Les règles SRD retenues pour le prototype 🗳
 > Le détail des règles (chiffres, sorts, armes, brigands) est dans `regles/regles-prototype.md` ;

@@ -74,9 +74,29 @@ Les images de l'auberge existent à 4 moments. La règle suit l'image :
   noir (nain, elfe, demi-elfe, demi-orc, tieffelin) voient normalement ; les humains et les halfelins ont le
   désavantage en Perception. Souffler une lanterne (action) plonge une zone dans le noir.
 
-## 6. Les dés — [Maison]
-- **« Presque »** (idée d'aiga_, adaptée au d20) : hors combat, un test raté de 1 à 3 points devient une **réussite
-  avec un prix** (bruit, temps perdu, objet abîmé, PNJ vexé). L'IA choisit le prix. **À voter.**
+## 6. Les dés — [Maison], décidé
+- **Les tests hors combat, en 5 paliers** (décidé par Wesley le 2026-12-04, règle maison) :
+
+  | Résultat | Ce qui se passe |
+  |---|---|
+  | **20 naturel** | **Réussite critique**, toujours, même si le total est sous le DD : on réussit, avec un bonus (un détail en plus, du temps gagné, l'avantage au test suivant) |
+  | Total ≥ DD | **Réussite** |
+  | Total sous le DD, de peu | **Presque** : on réussit à moitié, avec un inconvénient qui dépend de la situation (on fait du bruit, on trébuche, on perd du temps, le PNJ se méfie) |
+  | Total plus bas | **Échec simple, jamais bloquant** : on rate, mais l'histoire continue. Pour observer, chercher ou se souvenir, on ne voit pas le détail, et **on ne sait pas qu'on l'a manqué** : le narrateur n'en parle pas et oriente l'histoire autrement |
+  | **1 naturel** | **Échec critique**, toujours, même avec un gros bonus : on se plante totalement, avec une complication (on casse son crochet, on renverse la table, on se fait repérer) |
+
+  - **La marge du « presque » dépend de l'aptitude** : 3 points de base ; 5 si on maîtrise la compétence
+    (3 + bonus de maîtrise) ; 7 avec l'Expertise du roublard. Plus on est doué, plus on « rattrape » ses ratés.
+    À ajuster après les premiers essais.
+  - **Exemple** : l'héroïne cherche des yeux une arme cachée (Perception +4, maîtrisée, DD 15, marge 5).
+    Elle fait 12 au dé, total 16 : elle voit la dague. Elle fait 8, total 12 : « presque », elle la voit, mais
+    le brigand la voit regarder. Elle fait 4, total 8 : le narrateur ne parle pas de la dague. Elle fait 1 :
+    elle bouscule une chaise, toute la salle se retourne.
+  - **En combat, on garde le SRD** : une attaque touche si elle atteint la CA, sinon elle rate (la cible s'est
+    défendue). 20 naturel = coup critique (dés de dégâts doublés), 1 naturel = raté. Pas de « presque » sur les
+    attaques, ni sur les tests opposés (lutte, tirer le tapis sous quelqu'un), ni sur les jets de sauvegarde.
+  - **Note** : dans le SRD, le 20 et le 1 automatiques ne valent que pour les attaques. Les appliquer aux tests
+    est notre règle maison.
 - **Les couleurs des dés** (idée de Wesley et Greg) : chaque joueur a sa couleur ; le d20 roule pour les tests et
   les attaques, le dé de dégâts ensuite (d4, d6, d8, d10).
 
