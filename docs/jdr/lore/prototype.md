@@ -151,7 +151,8 @@ Image : on la voit sur `carte-monde-v3.png` (au centre) et sur `region-a-incline
   souriante. Elle est présente sur toutes les images de l'auberge. **À trouver** : son nom, son passé, ce qu'elle sait
   de la ville et de l'île.
 - **Les héros** : ce sont les joueurs qui les créent (race, classe, caractéristiques). L'héroïne qui sert d'exemple
-  pour les images est une demi-elfe rôdeuse en cape verte, avec un arc. Ce n'est pas une héroïne imposée.
+  pour les images (`heroine-portrait.png`, `heroine-figurine.png`) est une demi-elfe rôdeuse aux cheveux roux tressés,
+  cape verte brodée de feuilles dorées, arc long. Ce n'est pas une héroïne imposée ; elle n'a pas de nom.
 - **À créer** : les brigands de la bagarre (qui sont-ils, pour qui travaillent-ils ?), un garde de la ville, un ou
   deux habitués de l'auberge.
 

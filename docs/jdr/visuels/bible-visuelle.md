@@ -80,3 +80,13 @@ mêmes ouvertures, même place pour chaque meuble fixe.
   l'escalier le seul passage vers elle, le comptoir une barricade, les arches un second front (cuisine).
 - À noter : la salle (environ 22 m sur 10) est plus grande que ne le laisse penser la façade ; on admet que le
   bâtiment s'étend loin vers l'arrière.
+
+## L'héroïne d'exemple — `heroine-portrait.png`, `heroine-figurine.png`
+- Demi-elfe rôdeuse : longs cheveux roux-auburn bouclés avec une grosse tresse, oreilles pointues, taches de rousseur.
+- Cape verte à capuche brodée de feuilles dorées, fermée par une broche ronde dorée en forme de soleil.
+- Corset de cuir à boucles, chemise crème, ceinture rouge en écharpe, sacoches, dague à la hanche, brassards de cuir,
+  hautes bottes lacées. Arc long et carquois dans le dos.
+- **La figurine** : vue de dessus en trois-quarts, sur un socle rond en bois doré décoré de cailloux et de feuilles
+  mortes. Elle déborde un peu du socle (cape, arc). Fond blanc : pour le jeu, il faudra un fond transparent.
+- Les cheveux sont un peu plus rouges sur la figurine que sur le portrait : écart accepté.
+- **Règle pour toutes les figurines** : même socle rond en bois doré, même angle de vue, mêmes couleurs que le portrait.
