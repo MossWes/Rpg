@@ -92,5 +92,5 @@ mêmes ouvertures, même place pour chaque meuble fixe.
 - **Règle pour toutes les figurines** : même socle rond en bois doré, même angle de vue, mêmes couleurs que le portrait.
 - **Deux postures par figurine** :
   - **au repos** (`heroine-figurine.png`) : déplacements et scènes hors combat ;
-  - **en combat** : arme en main, selon la classe (archère qui tend son arc avec une flèche encochée, guerrier qui
+  - **en combat** (`heroine-figurine-combat.png`, fond transparent) : arme en main, selon la classe (archère qui tend son arc avec une flèche encochée, guerrier qui
     charge l'épée levée, magicien qui lance un sort…). Le jeu change de figurine quand le combat commence.
