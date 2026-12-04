@@ -73,6 +73,8 @@
 - **Attaques selon l'angle** (Wesley) : un petit bonus quand on attaque de côté ou de dos, et tenir une ligne
   contre plus nombreux. Vérifier d'abord ce que prévoit la 5e (règle optionnelle de prise en tenaille) avant une règle maison.
   **Décidé le 2026-12-04** : cases carrées pour le prototype ; la question des hexagones se tranchera quand on codera les angles d'attaque.
+  **Vérifié le 2026-12-04** : le SRD 5.1 n'a pas de règle de prise en tenaille (elle est dans le Guide du maître, pas libre).
+  Une règle d'angle sera donc une règle maison (`regles/adaptation-monde.md`, partie 7).
 - **Images gardées, pas régénérées** (Wesley) : on stocke les images d'un scénario ; la carte du monde évolue
   à certaines étapes de l'histoire.
 - **Le nom définitif** : il doit évoquer « monde » (Wesley) et contenir « IA » (Greg).

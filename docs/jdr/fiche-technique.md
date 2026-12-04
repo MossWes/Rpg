@@ -158,6 +158,9 @@ l'IA par tour (comme aiga_ : « tout en une passe »). Le texte libre peut en de
   combat seulement.
 
 ## 8. Les règles SRD retenues pour le prototype 🗳
+> Le détail des règles (chiffres, sorts, armes, brigands) est dans `regles/regles-prototype.md` ;
+> l'adaptation à notre monde (décor de l'auberge, historiques, questions de lore) dans `regles/adaptation-monde.md`.
+
 Les règles viennent du SRD 5.1 (CC-BY 4.0), qui est le seul à avoir le demi-elfe et le demi-orc de nos images.
 - **Peuples (7)** : humain, nain, elfe, halfelin, demi-elfe, demi-orc, tieffelin. Ce sont les peuples visibles
   sur nos images.
