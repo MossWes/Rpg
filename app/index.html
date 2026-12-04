@@ -81,6 +81,16 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
   .livre{min-height:60svh}
   .heures button{padding:6px 7px;font-size:14px}
   .heures{top:auto;bottom:10px;right:50%;transform:translateX(50%)}
+  .app{padding-top:max(84px,env(safe-area-inset-top))}
+  .bandeau{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+  .heros{display:contents}
+  .hero{padding:6px 8px 6px 6px}
+  .hero>div:last-child{flex:1}
+  .hero .nom{font-size:15px}
+  .hero small{font-size:13px}
+  .pv{width:100%}
+  .outils{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .outils button{padding:0 6px}
 }
 @media (max-height:480px){
   body{font-size:15px}
@@ -123,7 +133,7 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
     <div class="heros">
       <div class="hero actif">
         <img src="images/heroine-portrait.webp" alt="Portrait de l'archère">
-        <div><div class="nom">L'archère <small>demi-elfe rôdeuse · CA 14</small></div><div class="pv" title="11 PV sur 11"><i style="width:100%"></i></div></div>
+        <div><div class="nom">L'archère <small>Demi-elfe rôdeuse<br>CA 14 · PV 11</small></div><div class="pv" title="11 PV sur 11"><i style="width:100%"></i></div></div>
       </div>
       <div class="hero"><div class="vide">?</div><div><div class="nom">Place libre <small>en attente de Greg</small></div></div></div>
     </div>
