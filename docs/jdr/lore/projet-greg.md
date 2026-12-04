@@ -1,7 +1,7 @@
 # Projet Sk'AI_Land — l'atelier du lore de Greg
 
 > Fichier à mettre dans les fichiers du projet Claude de Greg. Il explique à Claude son rôle dans ce projet.
-> Rédigé le 2026-12-04 par Wesley et Claude. Version 1.
+> Rédigé le 2026-12-04 par Wesley et Claude. Version 2 : le monde fixé est maintenant dans `prototype.md`.
 
 ## Le projet en bref
 Sk'AI_Land (nom provisoire) est un jeu de rôle en ligne où une IA est le maître du jeu. Elle raconte et met en scène,
@@ -47,7 +47,7 @@ Règles pour ce fichier :
 <l'idée principale>
 
 ## Où ça se passe
-<continent, région, lieu ; lien avec la carte du monde>
+<continent, région, lieu ; avec les noms de travail de `prototype.md`>
 
 ## Ce que Greg propose
 ### Lieux
@@ -74,37 +74,11 @@ Règles pour ce fichier :
 - <lieux ou scènes qui mériteraient une image, avec ce qu'on doit y voir>
 ```
 
-## Le monde tel qu'il est fixé (au 2026-12-04)
-> Ce qui suit est déjà décidé et dessiné. Les idées doivent s'y accorder. Les noms ne sont pas encore choisis :
-> Greg peut en proposer.
-
-### La carte du monde
-Cinq continents séparés par l'océan, plus une île au centre.
-- **Nord-ouest** : glaces et montagnes, avec une forteresse aux bannières rouges. Plus au sud, des prairies, des forêts
-  et une grande cité fortifiée.
-- **Nord, au centre** : une immense forêt avec un arbre géant, une cité ronde entourée d'un mur, des cascades.
-- **Nord-est** : un volcan actif, des coulées de lave, un château noir.
-- **Sud** : un désert avec des dunes, des oasis, et une cité blanche à coupole.
-- **Sud-est** : la région de départ (voir plus bas).
-- **Centre : l'île sauvage.** Coupée du monde par la brume, des récifs et une mer sombre. Aucune ville habitée, aucune
-  route. On y voit les ruines d'une grande cité abandonnée, une tour effondrée, des nids géants, un énorme crâne et
-  la silhouette d'un dragon. Un lieu d'aventures à part, monstres et secrets compris. **Son histoire est à écrire :
-  c'est un bon premier sujet pour Greg.**
-
-### La région de départ (continent du sud-est)
-- Des montagnes enneigées au nord, un lac au nord-est, une rivière avec des cascades et des ponts de pierre.
-- Des champs, quatre villages aux toits rouges, une tour de garde sur une colline à l'ouest.
-- Des côtes en falaises avec beaucoup d'îlots. On voit l'île sauvage au loin, au nord-ouest.
-- **La ville portuaire, au sud** : remparts de pierre claire, tours rondes aux toits rouges, un phare sur un rocher,
-  un château en haut de la ville, des montagnes et une cascade derrière.
-  **Son blason : un oiseau doré sur fond rouge.** On le voit sur les bannières et les gardes.
-
-### L'auberge (le lieu du premier prototype)
-- Elle est au bord du quai : colombages, toit rouge, fleurs rouges, enseigne en forme de chope.
-- À l'intérieur : une grande cheminée avec une tête de cerf, une galerie à l'étage, un escalier, un long comptoir et
-  des tonneaux. Les clients viennent de tous les peuples.
-- **L'aubergiste** est une femme aux cheveux bruns bouclés, avec un foulard rouge, toujours souriante.
-  Son nom et son histoire sont à trouver.
+## Le monde tel qu'il est fixé
+Tout ce qui est déjà décidé et dessiné pour la première aventure est dans l'autre fichier du projet, **`prototype.md`**.
+C'est le fil conducteur. Il contient les lieux, les personnages, le vocabulaire commun (les noms de travail et
+leurs autres noms) et la scène d'ouverture. Lis-le avant de répondre. Quand Greg parle d'un lieu ou d'un personnage,
+retrouve-le dans ce fichier. Les idées doivent s'y accorder. Les noms ne sont pas encore choisis : Greg peut en proposer.
 
 ### Ce qu'on cherche en priorité
 1. L'histoire de l'île sauvage : la cité en ruines, le dragon, pourquoi personne n'y va.
