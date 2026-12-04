@@ -30,7 +30,7 @@ bords de parchemin brûlé. Aucun texte. Foules variées (peuples, âges, sexes,
 ## La région de départ — `region-a-inclinee.png`
 - Continent du sud-est. Chaîne de montagnes enneigées au **nord**, un lac au nord-est.
 - Une rivière descend du nord avec cascades et **ponts de pierre** vers la mer.
-- Champs au centre, **4 villages** aux toits rouges reliés par des routes, une **tour de garde** sur une colline à l'ouest.
+- Champs au centre, **5 villages** aux toits rouges reliés par des routes, une **tour de garde** sur une colline à l'ouest.
 - Côte en falaises découpées, nombreux îlots rocheux.
 - **Ville portuaire fortifiée au sud** : port en arc protégé par des remparts, tours, bateaux.
 - L'île sauvage visible au **nord-ouest**, dans la brume, avec le dragon.

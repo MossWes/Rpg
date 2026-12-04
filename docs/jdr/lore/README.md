@@ -14,6 +14,8 @@
 1. **Une seule référence** : `prototype.md`. Ce qui n'y est pas n'est pas fixé.
 2. **Les cartes font foi** : tout lieu est placé sur la carte du monde ou de la région ; il ne contredit pas ce
    qu'elles montrent (relief, côtes, climat, villes).
+   Le Claude de Greg ne voit pas les cartes : la partie 3 de `prototype.md` les décrit en mots. **À chaque nouvelle
+   carte ou image gardée, mettre cette description à jour**, sinon Greg travaille sur une carte fausse.
 3. **Les codes ne changent jamais** : un élément garde son code même quand il reçoit son vrai nom.
 4. **Fixé ne bouge pas en passant** : pour le changer, une demande de changement explicite, validée par les deux.
 5. **Les idées de Wesley suivent le même chemin** que celles de Greg : vérifiées contre `prototype.md`, puis ajoutées.

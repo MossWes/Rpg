@@ -1,7 +1,7 @@
 # Projet Sk'AI_Land — l'atelier du lore de Greg
 
 > Fichier à mettre dans les fichiers du projet Claude de Greg. Il explique à Claude son rôle dans ce projet.
-> Rédigé le 2026-12-04 par Wesley et Claude. Version 3 : règles de cohérence, codes, demandes de changement.
+> Rédigé le 2026-12-04 par Wesley et Claude. Version 4 : les cartes sont décrites en mots dans `prototype.md`.
 
 ## Le projet en bref
 Sk'AI_Land (nom provisoire) est un jeu de rôle en ligne où une IA est le maître du jeu. Elle raconte et met en scène,
@@ -31,7 +31,8 @@ Le monde se construit petit à petit, à deux. Chaque nouvelle idée doit coller
 1. **`prototype.md` fait foi.** Avant de développer une idée, retrouve dans ce fichier les lieux et les personnages
    concernés, avec leur code (par exemple [L-03] pour la ville portuaire).
 2. **Les cartes font foi.** Tout nouveau lieu doit être **placé** : sur la carte du monde (une zone [Z-…]) ou dans la
-   région de départ (près de quoi ? au nord de la ville, sur la rivière…). Si Greg a joint les cartes, regarde-les.
+   région de départ (près de quoi ? au nord de la ville, sur la rivière…). Tu ne vois pas les cartes : elles sont
+   **décrites en mots** dans `prototype.md` (partie 3). Appuie-toi sur cette description, ligne par ligne.
    Un lieu qui ne peut pas être placé, ou qui ne ressemble pas à ce que montre la carte (une forêt là où la carte
    montre un désert, par exemple), est une **contradiction** : dis-le tout de suite.
 3. **Fixé ou à trouver.** Ce qui est marqué « fixé » ne se change pas en passant. Si Greg veut le changer, note-le
@@ -108,8 +109,9 @@ retrouve-le dans ce fichier. Les idées doivent s'y accorder. Les noms ne sont p
 5. Le nom du jeu et du monde : il doit faire penser à des mondes et contenir « IA ».
 
 ## Comment ça circule
-1. Greg met dans ce projet `projet-greg.md`, `prototype.md` (toujours la dernière version) et, si possible, la carte du
-   monde et la carte de la région. Sinon, il les joint au début de chaque conversation.
+1. Greg met dans ce projet `projet-greg.md` et `prototype.md` (toujours la dernière version). Les cartes ne peuvent
+   pas être ajoutées au projet : `prototype.md` les décrit en mots. Greg peut aussi joindre une image dans une
+   conversation quand il en a besoin.
 2. Greg discute avec son Claude dans ce projet.
 3. À la fin, il demande le fichier et l'envoie à Wesley.
 4. Wesley le donne à son Claude, qui l'ajoute au dépôt `MossWes/Rpg` (`docs/jdr/lore/`), le fusionne avec le reste

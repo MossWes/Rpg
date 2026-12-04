@@ -4,7 +4,7 @@
 > première aventure : quand Greg ou Wesley parlent d'un lieu, d'un personnage ou d'une image, Claude sait tout de suite
 > de quoi il s'agit. Seul le Claude de Wesley le modifie, après validation des deux.
 
-**Version : 2 — 2026-12-04.** Chaque apport indique la version sur laquelle il s'appuie.
+**Version : 3 — 2026-12-04.** Chaque apport indique la version sur laquelle il s'appuie.
 
 ## 0. Comment lire ce fichier
 - **Fixé** : décidé et/ou dessiné. On ne le contredit pas ; pour le changer, on le propose explicitement.
@@ -28,13 +28,13 @@
 | Code | Nom de travail | Autres noms possibles | Ce que c'est |
 |---|---|---|---|
 | [L-01] | **Le monde** | la carte du monde | Le monde entier : 5 continents et l'île sauvage |
-| [Z-NO] [Z-N] [Z-NE] [Z-S] [Z-SE] [Z-C] | **Les zones du monde** | nord-ouest, nord, nord-est, sud, sud-est, centre | Les 6 terres de la carte du monde (voir 3) |
+| [Z-NO] [Z-N] [Z-NE] [Z-S] [Z-SE] [Z-C] | **Les terres du monde** | continent de l'ouest (glacé au nord), du nord (forêt), de l'est (volcan), du sud (désert), du sud-est, l'île du centre | Les 6 terres de la carte du monde (voir 3) |
 | [L-02] | **La région de départ** | le continent du sud-est, la région | Là où commence l'aventure ; c'est [Z-SE] |
 | [L-03] | **La ville portuaire** | le port, la cité du port, l'île portuaire* | La grande ville fortifiée au sud de la région de départ |
 | [L-04] | **L'auberge** | l'auberge du port, l'auberge à la chope | L'auberge au bord du quai, lieu de la scène d'ouverture |
 | [L-05] | **L'île sauvage** | l'île au dragon, l'île maudite, l'île du centre | L'île coupée du monde ; c'est [Z-C] |
 | [L-06] | **La tour de garde** | la tour de l'ouest | Sur une colline à l'ouest de la région de départ |
-| [L-07] à [L-10] | **Les 4 villages** | les villages de la région | Villages aux toits rouges de la région de départ ; à nommer |
+| [L-07] à [L-11] | **Les 5 villages** | village du nord-ouest, du centre, du lac, de l'est, du sud-ouest | Villages aux toits rouges de la région de départ ; à nommer (voir 3) |
 | [P-01] | **L'aubergiste** | la patronne | La femme au foulard rouge qui tient l'auberge |
 | [S-01] | **L'oiseau doré** | le blason, le phénix, l'aigle | Le blason de la ville portuaire |
 
@@ -43,25 +43,70 @@ du sud-est.*
 
 ## 3. Les lieux
 
-### Le monde [L-01] — fixé
-Image : `carte-monde-v3.png`. Cinq continents séparés par l'océan :
-- **Nord-ouest [Z-NO]** : glaces, montagnes, une forteresse aux bannières rouges. Au sud, des prairies, des forêts et une
-  grande cité fortifiée.
-- **Nord, au centre [Z-N]** : une immense forêt, un arbre géant, une cité ronde entourée d'un mur.
-- **Nord-est [Z-NE]** : un volcan actif, des coulées de lave, un château noir.
-- **Sud [Z-S]** : un désert, des oasis, une cité blanche à coupole.
-- **Sud-est [Z-SE]** : la région de départ.
-- **Centre [Z-C]** : l'île sauvage.
+> Les cartes ne peuvent pas être jointes au projet de Greg : **ce texte les remplace**. Il décrit ce qu'on voit,
+> sans rien ajouter. Le nord est en haut. Les distances (en jours de voyage) ne sont pas encore fixées.
 
-### La région de départ [L-02] — fixé
-Image : `region-a-inclinee.png`.
-- Des montagnes enneigées au nord, un lac au nord-est.
-- Une rivière qui descend vers la mer, avec des cascades et des ponts de pierre.
-- Des champs au centre, **4 villages** aux toits rouges reliés par des routes, une **tour de garde** sur une colline
-  à l'ouest.
-- Des côtes en falaises, beaucoup d'îlots rocheux.
-- **La ville portuaire** au sud.
-- Au nord-ouest, au loin dans la brume : **l'île sauvage**, avec la silhouette du dragon.
+### Le monde [L-01] — fixé (carte `carte-monde-v3.png`)
+Une carte en paysage, sur parchemin aux bords brûlés, vue de haut légèrement inclinée. Six terres séparées par un
+océan bleu-vert sombre ; de larges bras de mer entre chaque terre, quelques bateaux le long des côtes.
+Disposition, comme une grille de 3 colonnes sur 3 rangées :
+
+| | Ouest | Centre | Est |
+|---|---|---|---|
+| **Haut** | [Z-NO] continent de l'ouest (nord glacé) | [Z-N] continent du nord (forêt) | [Z-NE] continent de l'est (volcan) |
+| **Milieu** | [Z-NO] suite | [Z-C] l'île sauvage | [Z-NE] suite |
+| **Bas** | [Z-NO] pointe sud | [Z-S] continent du sud (désert) | [Z-SE] région de départ |
+
+- **[Z-NO] Le continent de l'ouest** — le plus grand ; il occupe tout le tiers gauche, du haut jusqu'en bas.
+  - **Au nord** : une calotte de glace et des montagnes enneigées, une grande **forteresse de glace** aux bannières
+    rouges et un second fort plus petit, un phare sur la côte.
+  - **Au centre** : des forêts, des lacs, une **grande cité fortifiée** aux tours à toits rouges et bannières
+    rouges (la plus grande ville de l'ouest), plusieurs villes, un long pont de pierre sur la côte ouest.
+  - **Sur la côte est** : des falaises avec des cascades qui tombent dans le bras de mer face à l'île sauvage.
+  - **Au sud** : des villes côtières, un phare à la pointe, des ports et des bateaux.
+- **[Z-N] Le continent du nord** — en haut au centre. Une forêt dense de grands arbres. Au nord, un **arbre géant**.
+  Au centre, une **cité ronde entourée d'un mur**. Des cascades sur les falaises du sud, un grand pont de pierre
+  à arches à l'ouest, quelques villages et une tour sur la côte est.
+- **[Z-NE] Le continent de l'est** — de haut à droite jusqu'au milieu droit.
+  - **Au nord** : un **volcan actif** qui fume, des coulées de lave, des terres sombres et cendrées, et un
+    **château noir** aux flèches pointues au pied du volcan.
+  - **Au sud** : des vallées vertes, des montagnes, une forteresse sombre, plusieurs villes, une rivière qui descend
+    en cascades vers la côte est.
+- **[Z-S] Le continent du sud** — en bas, du bord gauche jusqu'au centre.
+  - Des dunes de sable, des montagnes rocheuses au sud et à l'ouest, une **oasis** avec des palmiers et une rivière.
+  - Au centre, une **cité blanche à coupole** entourée de remparts blancs.
+  - Sur la côte sud-est, une seconde ville blanche avec un port et des bateaux, et des villages sur la côte ouest.
+  - Un pont de pierre à l'ouest.
+- **[Z-SE] La région de départ** — en bas à droite, détaillée plus bas. Vue d'ici : des montagnes enneigées au nord,
+  de la verdure, des villages, et la ville portuaire fortifiée sur la côte sud.
+- **[Z-C] L'île sauvage** — au centre exact de la carte, entourée par les cinq autres terres :
+  - au nord de la région de départ et à l'est du désert ;
+  - au sud de la forêt et à l'ouest du volcan.
+  Elle est plongée dans une brume grise et entourée de récifs pointus et d'une mer agitée. On y voit :
+  - au nord, les **ruines d'une cité** à arches et la **silhouette d'un dragon** dans la brume ;
+  - à l'est, deux **nids géants** sur les falaises ;
+  - au centre, une **tour effondrée**, des arbres morts et des marais ;
+  - sur la plage sud, un **énorme crâne** de bête.
+
+### La région de départ [L-02] — fixé (carte `region-a-inclinee.png`)
+Zoom sur [Z-SE]. Une terre arrondie entourée de mer à l'ouest, au sud et à l'est, aux côtes en falaises, avec des
+grottes marines, des arches de pierre et beaucoup d'îlots rocheux.
+- **Au nord** : une grande **chaîne de montagnes enneigées**, dans les nuages, d'ouest en est.
+- **Au nord-est** : un **lac** au pied des montagnes.
+- **Au loin, au nord-ouest**, de l'autre côté de la mer : **l'île sauvage** dans la brume, avec ses ruines et le dragon.
+- **Les rivières** :
+  - une rivière naît dans les montagnes (cascade au centre-nord) et descend vers le sud-ouest puis le sud jusqu'à la
+    ville portuaire, avec **deux ponts de pierre** ;
+  - une seconde rivière, à l'est, descend en cascades vers la côte est.
+- **Au centre** : des champs cultivés et des prés.
+- **Une tour de garde [L-06]** sur une colline boisée à l'ouest du centre, avec une bannière rouge.
+- **Les 5 villages** aux toits rouges, tous reliés par des routes de terre qui mènent à la ville portuaire :
+  - **[L-07] le village du nord-ouest** : dans une clairière de la forêt, avec un haut clocher ;
+  - **[L-08] le village du centre** : au milieu des champs, avec une tour ;
+  - **[L-09] le village du lac** : au nord-est, près du lac et des montagnes ;
+  - **[L-10] le village de l'est** : sur la côte est, près de la seconde rivière ;
+  - **[L-11] le village du sud-ouest** : sur la côte ouest, près des arches de pierre.
+- **Au sud, au milieu de la côte : la ville portuaire [L-03].**
 
 ### La ville portuaire [L-03] — fixé (nom et histoire à trouver)
 Images : `lieu-a-port.png` (vue depuis la mer), `lieu-b-rue-auberge.png` (la rue), `rue-nuit-pluie.png` (la rue la nuit).
@@ -136,5 +181,6 @@ Toutes les images sont dans le dépôt GitHub `MossWes/Rpg`, dans `docs/jdr/visu
 `2026-12-04-` devant leur nom. Greg peut les joindre à une conversation pour que Claude les voie.
 
 ## 8. Journal des versions
+- **v3 — 2026-12-04** : les cartes décrites en mots (elles ne peuvent pas être jointes) ; la région compte 5 villages, pas 4.
 - **v2 — 2026-12-04** : codes des éléments, règle « les cartes font foi », statuts fixé / à trouver.
 - **v1 — 2026-12-04** : première version (monde, région, ville portuaire, auberge, île sauvage, scène d'ouverture).
