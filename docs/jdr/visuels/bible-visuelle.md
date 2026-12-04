@@ -15,6 +15,8 @@
 ## Le style (pour toutes les images)
 Peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée,
 bords de parchemin brûlé. Aucun texte. Foules variées (peuples, âges, sexes, peaux, visages tous différents).
+Attitudes variées : surtout des gens occupés à leurs affaires, quelques rieurs, et aussi des fatigués, méfiants,
+pensifs ou agacés. Personne ne sourit au spectateur.
 
 ## Le monde — `carte-monde-v3.png`
 - 5 continents séparés par l'océan, plus l'île sauvage au centre.

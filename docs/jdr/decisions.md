@@ -48,6 +48,7 @@
 - **Un lieu, plusieurs moments** : chaque lieu a plusieurs images avec le même décor et le même cadrage (matin calme,
   après-midi, soirée animée, nuit vide…). Le jeu montre celle qui va avec l'heure et la situation dans l'histoire.
 - **Foules variées** : peuples, âges, sexes, peaux et visages tous différents dans les images avec du monde.
+  Attitudes variées aussi : surtout des gens occupés, pas tous souriants (fatigués, méfiants, pensifs, agacés).
 - **Scènes spécifiques** (bagarre, fin de chapitre…) : faites au besoin de l'histoire.
 - **Cohérence d'abord** : monde, région, ville, lieux et plans doivent se correspondre (relief, côtes, bâtiments, blason).
   Chaque image gardée devient une référence, décrite dans `visuels/bible-visuelle.md` ; on joint toujours l'image parent.

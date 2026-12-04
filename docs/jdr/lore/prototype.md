@@ -170,6 +170,8 @@ Ce qui est prévu pour le jeu :
 ## 6. Les règles du monde à respecter
 - **Ton** : une fantasy médiévale chaleureuse et vivante, avec des zones sombres et dangereuses.
 - **Peuples variés** dans toutes les scènes et toutes les images : aucun visage ne se répète.
+- **Attitudes variées** : la plupart des gens sont occupés à leurs affaires ; quelques-uns rient, d'autres sont
+  fatigués, méfiants, pensifs ou agacés. Un monde vivant, pas une foule qui pose.
 - **Cohérence visuelle** : une nouvelle image doit respecter les images déjà gardées (relief, côtes, bâtiments,
   blason). Le détail est dans `docs/jdr/visuels/bible-visuelle.md`, dans le dépôt.
 - **Un lieu, plusieurs moments** : le même décor existe le matin, l'après-midi, le soir et la nuit, avec plus ou
