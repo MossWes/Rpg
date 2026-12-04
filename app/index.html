@@ -72,7 +72,7 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
 .feuille h3{font:700 17px "Alegreya SC",Georgia,serif;color:var(--gold);margin:16px 0 6px}
 .feuille ul{padding-left:18px;margin:0}
 .feuille li{margin-bottom:6px}
-.feuille .fermer{float:right}
+.feuille .fermer{float:right;background:var(--wood);border:1px solid var(--line);border-radius:5px;padding:0 14px;min-height:44px}
 .exemple{font-size:13px;color:var(--mut);padding:0 16px 4px}
 @media (max-width:700px) and (orientation:portrait){
   body{overflow:auto}
@@ -89,7 +89,7 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
   .hero .nom{font-size:15px}
   .hero small{font-size:13px}
   .pv{width:100%}
-  .outils{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .outils{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .outils button{padding:0 6px}
 }
 @media (max-height:480px){
@@ -107,6 +107,62 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
   .hero small{display:none}
   .exemple{display:none}
 }
+.hero{cursor:pointer}
+.embleme{display:inline-grid;place-items:center;border-radius:4px;color:#fff3dc;font:700 1em "Alegreya SC",Georgia,serif;flex:none}
+.feuille .mut,.mut{color:var(--mut);font-size:15px}
+.feuille p{margin:0 0 8px}
+.lien{background:none;border:0;color:var(--gold);padding:6px 0;text-decoration:underline;min-height:36px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.actions button{background:var(--wood);border:1px solid var(--line);border-radius:5px;padding:0 16px;min-height:44px}
+.actions .btn{background:var(--gold);color:#1b130c;border-color:var(--gold)}
+.liste{display:grid;gap:8px;margin-top:10px}
+.carte-heros{display:flex;gap:10px;align-items:center;text-align:left;background:var(--wood);border:1px solid var(--line);border-radius:6px;padding:8px}
+.carte-heros.actif{border-color:var(--gold)}
+.carte-heros small{display:block;color:var(--mut);font-size:14px}
+.fiche-tete{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.fiche-tete h2{margin:0}
+.chiffres{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}
+.chiffres div{background:var(--wood);border:1px solid var(--line);border-radius:6px;text-align:center;padding:6px 2px}
+.chiffres span{display:block;font-size:13px;color:var(--mut)}
+.chiffres b{font-size:20px;white-space:nowrap}
+.caracs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:8px 0}
+.carac{text-align:center;border:1px solid var(--line);border-radius:6px;padding:4px 0}
+.carac b{display:block;font:700 13px "Alegreya SC",Georgia,serif;color:var(--gold)}
+.carac span{font-size:19px}
+.carac i{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+.alerte{color:#f0a27a;font-size:15px}
+.creer .feuille{width:min(720px,100%);display:flex;flex-direction:column;padding:0}
+#w-corps{flex:1;overflow-y:auto;padding:16px 18px}
+.etapes{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mut);margin-bottom:6px}
+.etapes .ici{color:var(--gold);font-weight:600}
+.etapes .fait{color:var(--ink)}
+.choix-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.opt{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--wood);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:15px}
+.opt b{font:700 17px "Alegreya SC",Georgia,serif;color:var(--gold)}
+.opt span{color:var(--mut);font-size:14px;line-height:1.4}
+.opt.pris{border-color:var(--gold);background:#3a2b1a;box-shadow:inset 0 0 0 1px var(--gold)}
+.repart{display:grid;gap:6px;margin-top:6px}
+.ligne{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;gap:8px;align-items:center}
+.vals{display:flex;gap:4px;flex-wrap:wrap}
+.val{background:var(--wood);border:1px solid var(--line);border-radius:5px;min-width:40px;min-height:40px}
+.val.pris{background:var(--gold);color:#1b130c;font-weight:600}
+.val:disabled{opacity:.3;cursor:default}
+.tot{text-align:right;font-size:18px;white-space:nowrap}
+.tot i{font-style:normal;color:var(--mut);font-size:14px}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px}
+.case{display:flex;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--wood);font-size:15px;cursor:pointer}
+.case input{width:18px;height:18px;accent-color:var(--gold);flex:none}
+.case.deja{opacity:.6}
+.case i{color:var(--mut);font-size:13px}
+.champ{display:grid;gap:4px;margin-bottom:12px}
+.champ input,.champ textarea{font:16px Alegreya,Georgia,serif;background:#1d150f;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:9px 10px}
+.champ textarea{min-height:80px}
+.creer .pied-c{display:flex;gap:8px;align-items:center;padding:10px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+#w-aide{flex:1;color:var(--mut);font-size:14px}
+.pied-c button{background:var(--wood);border:1px solid var(--line);border-radius:5px;padding:0 16px;min-height:44px}
+.pied-c .btn{background:var(--gold);color:#1b130c;border-color:var(--gold)}
+.pied-c button:disabled{opacity:.4;cursor:default}
+@media (max-width:520px){.ligne{grid-template-columns:minmax(0,1fr) 56px}.ligne .vals{grid-column:1/-1;grid-row:2}.chiffres b{font-size:17px}.caracs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.scene img,.carte img{transition:none}}
 </style>
 </head>
@@ -131,13 +187,11 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
 
   <footer class="bandeau">
     <div class="heros">
-      <div class="hero actif">
-        <img src="images/heroine-portrait.webp" alt="Portrait de l'archère">
-        <div><div class="nom">L'archère <small>Demi-elfe rôdeuse<br>CA 14 · PV 11</small></div><div class="pv" title="11 PV sur 11"><i style="width:100%"></i></div></div>
-      </div>
+      <div class="hero actif"></div>
       <div class="hero"><div class="vide">?</div><div><div class="nom">Place libre <small>en attente de Greg</small></div></div></div>
     </div>
     <div class="outils">
+      <button id="b-heros" type="button">Héros</button>
       <button id="b-carte" type="button">Carte</button>
       <button id="b-carnet" type="button">Carnet</button>
       <button id="b-apropos" type="button">À propos</button>
@@ -161,7 +215,7 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
 
 <div class="voile tiroir" id="v-carnet" role="dialog" aria-modal="true" aria-label="Le carnet">
   <div class="feuille">
-    <button class="outils fermer" type="button" data-fermer>Fermer</button>
+    <button class="fermer" type="button" data-fermer>Fermer</button>
     <h2>Le carnet</h2>
     <p id="k-lieu"></p>
     <h3>Ce qui s'est passé</h3>
@@ -177,11 +231,30 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
 
 <div class="voile tiroir" id="v-apropos" role="dialog" aria-modal="true" aria-label="À propos">
   <div class="feuille">
-    <button class="outils fermer" type="button" data-fermer>Fermer</button>
+    <button class="fermer" type="button" data-fermer>Fermer</button>
     <h2>Sk'AI_Land</h2>
     <p>Prototype « Une soirée à l'auberge », étape 1 : l'écran de jeu, sans IA. Par Wesley et Greg, avec Claude. Nom provisoire.</p>
     <p>Jeu compatible avec la 5e édition.</p>
     <p style="font-size:14px;color:var(--mut)">Ce travail comprend la documentation tirée du Document de Référence du Système 5.1 (« SRD 5.1 ») par Wizards of the Coast LLC et disponible à l'adresse https://dnd.wizards.com/fr/resources/systems-reference-document. Le SRD 5.1 est distribué en vertu de la licence Creative Commons Attribution 4.0 International disponible à l'adresse https://creativecommons.org/licenses/by/4.0/legalcode.fr.</p>
+  </div>
+</div>
+
+<div class="voile tiroir" id="v-heros" role="dialog" aria-modal="true" aria-label="Mes héros">
+  <div class="feuille">
+    <button class="fermer" type="button" data-fermer>Fermer</button>
+    <div id="h-corps"></div>
+  </div>
+</div>
+
+<div class="voile tiroir creer" id="v-creer" role="dialog" aria-modal="true" aria-label="Créer un héros">
+  <div class="feuille">
+    <div id="w-corps"></div>
+    <div class="pied-c">
+      <span id="w-aide" aria-live="polite"></span>
+      <button type="button" id="w-fermer">Fermer</button>
+      <button type="button" id="w-prec">Précédent</button>
+      <button type="button" id="w-suiv" class="btn">Suivant</button>
+    </div>
   </div>
 </div>
 
@@ -311,5 +384,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') document.que
 afficherMoment(true);
 }
 </script>
+<script src="regles/regles.js"></script>
+<script src="creation.js"></script>
 </body>
 </html>
