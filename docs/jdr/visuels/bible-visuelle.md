@@ -57,8 +57,9 @@ bords de parchemin brûlé. Aucun texte. Foules variées (peuples, âges, sexes,
 - Sol de dalles, **tapis rouges**, lanternes, vigne qui pend des poutres.
 - **L'aubergiste** : une femme brune aux cheveux bouclés, foulard rouge, gilet de cuir, souriante. Elle revient dans
   toutes les images de l'auberge : c'est un personnage fixe (nom à trouver).
-- Moments faits : soirée animée (v2), matin calme (`auberge-matin.png`), après-midi (`auberge-apres-midi.png`).
-  Reste : la nuit, fermée et vide.
+- Moments faits : soirée animée (v2), matin calme (`auberge-matin.png`), après-midi (`auberge-apres-midi.png`),
+  nuit fermée et vide (`auberge-nuit.png`). Tous les moments de l'auberge sont faits.
+- **Le chat** : un chat tigré gris qui dort sur les tonneaux près du comptoir (matin, nuit). Habitant fixe de l'auberge.
 
 ## Le plan de l'auberge (à faire)
 Doit reprendre exactement l'intérieur : cheminée sur le mur de gauche, comptoir et tonneaux à droite,

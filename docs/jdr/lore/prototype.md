@@ -118,7 +118,7 @@ Images : `lieu-a-port.png` (vue depuis la mer), `lieu-b-rue-auberge.png` (la rue
 - **À trouver** : le nom de la ville, son seigneur, ce qu'elle commerce, ce que représente l'oiseau doré.
 
 ### L'auberge [L-04] — fixé (nom et histoire à trouver)
-Images : `lieu-c-interieur-auberge-v2.png` (soirée animée), `auberge-matin.png`, `auberge-apres-midi.png`.
+Images : `lieu-c-interieur-auberge-v2.png` (soirée animée), `auberge-matin.png`, `auberge-apres-midi.png`, `auberge-nuit.png`.
 - **Dehors** : au bord du quai, des colombages, un toit rouge, des fleurs rouges aux fenêtres, une enseigne en forme
   de chope.
 - **Dedans** :
