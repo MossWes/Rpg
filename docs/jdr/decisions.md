@@ -34,6 +34,24 @@
   rôdeur : ennemi juré = deux peuples, terrain = littoral.
 - **Ordre de construction en 7 étapes** validé (première : l'écran de jeu sans IA).
 
+### Le temps qui avance (Wesley, 2026-12-05)
+> Vote sur la page de vote ; détail dans `fiche-technique.md`, partie 4. **Greg à informer.**
+- **Moments à actions comptées** : la journée a 4 moments (matin, après-midi, soirée, nuit) ; **3 actions par moment**,
+  affichées en pastilles. Quand la dernière est jouée, on passe au moment suivant et l'image change.
+- **Une action = une scène** : aborder quelqu'un (la conversation continue avec lui jusqu'à 3 échanges sans coût de plus),
+  aller dans un lieu, acheter, fouiller ou enquêter. Gratuit : carte, carnet, fiche, regarder autour de soi.
+- **La nuit** sert au repos (PV et sorts reviennent, repos long du SRD) ; on peut veiller pour une scène de nuit.
+- **En groupe**, chacun a ses actions ; le moment passe quand tout le monde a fini ou a touché « Passer ».
+- **Lieux** : le système est codé dès l'étape 3 sur l'auberge (la soirée : 3 actions, puis les brigands entrent).
+  La journée en ville (choisir où aller : marché, forge, armurerie, port) devient l'**étape 8**, juste après le prototype.
+
+### Un peuple bestial (Wesley, 2026-12-05, demande de Greg)
+- Ni le lore ni le SRD 5.1 n'ont de peuple félin ; les félins de D&D sont dans des livres payants : ce sera un **peuple maison**.
+- **Plus tard**, un peuple bestial à **plusieurs lignées** (félin, loup, ours…), sur le modèle nain des collines / haut-elfe.
+- **Lignée féline, base validée** : Dex +2, Sag +1 ; 9 m ; vision dans le noir 18 m ; griffes (mains nues 1d4 + For, tranchant) ;
+  maîtrise de Perception ; retombe sur ses pattes (aucun dégât de chute jusqu'à 6 m s'il n'est pas neutralisé) ;
+  commun + langue féline. Greg écrit l'histoire, les autres lignées et le nom.
+
 ### Le monde et les cartes
 - **Fantasy médiévale** d'abord ; d'autres univers ensuite (science-fiction, choix à la création du monde).
 - **Un style graphique par monde**, qui correspond à son ambiance (plus tard ; le prototype en a un seul).

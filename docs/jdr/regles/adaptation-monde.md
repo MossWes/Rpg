@@ -125,6 +125,8 @@ Ces questions ne changent pas les règles, mais le jeu doit pouvoir les nommer :
    travaillent-ils ? Ce qu'ils cherchent et l'indice restent à écrire (`../lore/prototype.md`, partie 5).
 6. **La magie** : est-elle courante, rare, mal vue ? Ça change la façon dont les PNJ réagissent au clerc et au
    tieffelin.
+7. **Le peuple bestial** (demande de Greg, vote du 2026-12-05) : son nom, d'où il vient, sa place dans la ville
+   portuaire, et ses lignées (félin, loup, ours… ; la lignée féline a déjà ses règles, `../decisions.md`).
 
 ## 9. Ce qui reste à faire
 - [x] Wesley a validé les parties 1 à 7 (2026-12-04).

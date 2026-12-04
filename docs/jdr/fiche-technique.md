@@ -101,8 +101,9 @@ Le voyage de lieu en lieu viendra après.
 3. **L'auberge, soirée animée** : chaque héros a une raison d'être là. L'IA la propose, le joueur l'accepte ou
    l'écrit lui-même.
 4. **Jeu de rôle** : les joueurs parlent à l'aubergiste, observent, écoutent les rumeurs. L'IA répond et propose
-   3 choix à chaque fois. Les tests (Perception, Persuasion…) se font au dé.
-5. **Le déclencheur** : des brigands entrent et cherchent quelqu'un ou quelque chose. Le contenu sera écrit avec
+   3 choix à chaque fois. Les tests (Perception, Persuasion…) se font au dé. Chaque héros a **3 actions** pour la
+   soirée (une action = une scène, voir le temps qui avance, partie 12).
+5. **Le déclencheur** : quand les actions de la soirée sont jouées, des brigands entrent et cherchent quelqu'un ou quelque chose. Le contenu sera écrit avec
    Greg (lore). L'IA fait monter la tension, puis le plan sort.
 6. **La bagarre** sur le plan : initiative, puis tour par tour, jusqu'à ce que les brigands soient hors de combat
    ou s'enfuient.
@@ -165,7 +166,7 @@ l'IA par tour (comme aiga_ : « tout en une passe »). Le texte libre peut en de
 
 Les règles viennent du SRD 5.1 (CC-BY 4.0), qui est le seul à avoir le demi-elfe et le demi-orc de nos images.
 - **Peuples (7)** : humain, nain, elfe, halfelin, demi-elfe, demi-orc, tieffelin. Ce sont les peuples visibles
-  sur nos images.
+  sur nos images. Un peuple bestial maison à plusieurs lignées (félin, loup, ours…) viendra plus tard (vote du 2026-12-05).
 - **Classes (4)** : guerrier, rôdeur, roublard, clerc. Pour équilibrer : un qui tape, un qui tire, un qui se faufile,
   un qui soigne. Le magicien viendra plus tard, car ses sorts demandent beaucoup de règles.
 - **Niveau 1** seulement.
@@ -217,6 +218,11 @@ Chaque étape se termine par quelque chose qu'on peut ouvrir et tester.
 | 5 | Combat complet contre les 3 brigands | Gagner ou perdre la bagarre |
 | 6 | Multijoueur : hôte, actions des autres, dés visibles par tous | Jouer à deux avec Greg |
 | 7 | Carnet, mémoires, fin de scène | Une soirée complète, de l'ouverture à l'indice |
+| 8 | La journée en ville (après le prototype) : choisir où aller (marché, forge, armurerie, port), boutique | Préparer une mission sur une journée entière |
+
+**Le temps qui avance** (vote du 2026-12-05, `decisions.md`) : 4 moments par jour, 3 actions par moment, une action = une
+scène. Codé dès l'étape 3 : la soirée a 3 actions, puis les brigands entrent. L'étape 8 demande d'abord les images des
+lieux (à chaque moment) et leur lore (Greg).
 
 ## 13. Ce que chacun doit fournir
 - **Wesley** : valider cette fiche (page de vote), envoyer ses fichiers D&D, et faire les images manquantes. Il
