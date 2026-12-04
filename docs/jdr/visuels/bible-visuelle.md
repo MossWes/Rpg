@@ -1,0 +1,61 @@
+# Bible visuelle — ce qui ne doit plus changer
+
+> Créée le 2026-12-04. Chaque image gardée devient une **référence** : les images plus précises doivent la respecter.
+> Images dans `essais/`. Si on change une référence, on met cette fiche à jour en même temps.
+
+## La méthode (à chaque nouvelle image)
+1. **Chaque image a un parent** : monde → région → ville → port / rue → auberge → plan de l'auberge.
+2. **Dans ChatGPT, joins toujours l'image parent** (et la référence du lieu s'il existe déjà).
+3. **Commence le prompt par** : « Cette image doit rester cohérente avec l'image jointe. Garde : » puis colle
+   les traits à garder de la fiche ci-dessous.
+4. **Vérifie** l'image avec la fiche. Un trait manque ou un détail contredit la référence : on corrige
+   (« même image, mais remets… ») avant de la garder.
+5. **Un lieu à plusieurs moments** : même conversation, même décor, même cadrage ; seuls la lumière et les gens changent.
+
+## Le style (pour toutes les images)
+Peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée,
+bords de parchemin brûlé. Aucun texte. Foules variées (peuples, âges, sexes, peaux, visages tous différents).
+
+## Le monde — `carte-monde-v3.png`
+- 5 continents séparés par l'océan, plus l'île sauvage au centre.
+- **Nord-ouest** : glaces et montagnes enneigées, forteresse aux bannières rouges ; plus au sud, prairies, forêts
+  et une grande cité fortifiée.
+- **Nord, au centre** : grande forêt, arbre géant, cité ronde entourée d'un mur, cascades.
+- **Nord-est** : volcan actif, coulées de lave, château noir.
+- **Sud** : désert, dunes, oasis et palmiers, cité blanche à coupole.
+- **Sud-est** : la région de départ (ci-dessous).
+- **Centre** : l'île sauvage — brume, récifs, mer sombre, ruines d'une cité, tour effondrée, nids géants,
+  énorme crâne sur la plage, silhouette de dragon. Aucune ville habitée, aucune route.
+
+## La région de départ — `region-a-inclinee.png`
+- Continent du sud-est. Chaîne de montagnes enneigées au **nord**, un lac au nord-est.
+- Une rivière descend du nord avec cascades et **ponts de pierre** vers la mer.
+- Champs au centre, **4 villages** aux toits rouges reliés par des routes, une **tour de garde** sur une colline à l'ouest.
+- Côte en falaises découpées, nombreux îlots rocheux.
+- **Ville portuaire fortifiée au sud** : port en arc protégé par des remparts, tours, bateaux.
+- L'île sauvage visible au **nord-ouest**, dans la brume, avec le dragon.
+
+## La ville portuaire — `lieu-a-port.png`
+- Remparts de pierre claire, **tours rondes aux toits coniques rouges**, porte fortifiée sur le quai.
+- **Phare** sur un rocher à l'ouest de l'entrée du port.
+- Ville en pente, maisons aux toits de tuile rouge ; **château en haut** de la ville.
+- Montagnes enneigées et cascade dans la falaise **derrière** la ville.
+- Quais en bois ; l'**auberge** au bord du quai : colombages, toit rouge, fleurs rouges, **enseigne en forme de chope**.
+- **Blason de la ville** : oiseau doré sur fond rouge (bannières, gardes, auberge). Nom et histoire à trouver.
+
+## La rue de l'auberge — `lieu-b-rue-auberge.png`
+- Rue pavée qui descend vers le port ; **arches** des remparts qui laissent voir les bateaux.
+- Façade de l'auberge à droite : colombages, toit de tuile rouge, fleurs rouges, enseigne chope dorée.
+- Étals à gauche, lanternes de fer, gardes au blason.
+
+## L'auberge, intérieur — `lieu-c-interieur-auberge-v2.png`
+- **À gauche** : grande cheminée de pierre, tête de cerf et épées croisées au-dessus, deux bannières au blason.
+- **Au fond** : galerie à l'étage tout autour, arches vers une seconde salle.
+- **Au centre-droit** : escalier de bois vers la galerie.
+- **À droite** : long comptoir, chopes de cuivre suspendues, bouteilles, tonneaux en bas à droite.
+- Sol de dalles, **tapis rouges**, lanternes, vigne qui pend des poutres.
+- Moments à faire : matin calme, après-midi, nuit fermée et vide.
+
+## Le plan de l'auberge (à faire)
+Doit reprendre exactement l'intérieur : cheminée sur le mur de gauche, comptoir et tonneaux à droite,
+escalier vers la galerie, porte d'entrée face au comptoir, tapis rouges dans l'allée.

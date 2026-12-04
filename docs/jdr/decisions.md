@@ -49,6 +49,8 @@
   après-midi, soirée animée, nuit vide…). Le jeu montre celle qui va avec l'heure et la situation dans l'histoire.
 - **Foules variées** : peuples, âges, sexes, peaux et visages tous différents dans les images avec du monde.
 - **Scènes spécifiques** (bagarre, fin de chapitre…) : faites au besoin de l'histoire.
+- **Cohérence d'abord** : monde, région, ville, lieux et plans doivent se correspondre (relief, côtes, bâtiments, blason).
+  Chaque image gardée devient une référence, décrite dans `visuels/bible-visuelle.md` ; on joint toujours l'image parent.
 
 ## Idées tirées des commentaires (2026-12-04, pas encore décidées)
 > Relues dans les réponses détaillées de Wesley et Greg. À reprendre quand on construira la partie concernée.
