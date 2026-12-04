@@ -63,6 +63,12 @@ pensifs ou agacés. Personne ne sourit au spectateur.
   nuit fermée et vide (`auberge-nuit.png`). Tous les moments de l'auberge sont faits.
 - **Le chat** : un chat tigré gris qui dort sur les tonneaux près du comptoir (matin, nuit). Habitant fixe de l'auberge.
 
-## Le plan de l'auberge (à faire)
-Doit reprendre exactement l'intérieur : cheminée sur le mur de gauche, comptoir et tonneaux à droite,
-escalier vers la galerie, porte d'entrée face au comptoir, tapis rouges dans l'allée.
+## Le plan de l'auberge — `plan-auberge.png`
+- Vu de dessus, très légèrement incliné ; sol de dalles carrées ; aucune grille dessinée (le jeu la pose).
+- **Mur de gauche** : la cheminée allumée, tête de cerf, épées croisées, deux bannières au blason.
+- **Mur du fond (haut)** : la galerie en hauteur tout le long, l'escalier central qui y monte.
+- **Mur de droite** : le comptoir en L, chopes de cuivre, étagères de bouteilles, tonneau ; 5 tonneaux en bas à droite.
+- **Mur du bas** : la porte d'entrée à double battant au centre, fenêtres et bacs de fleurs rouges, deux lanternes.
+- **Au milieu** : 8 tables (rondes et carrées) avec leurs chaises, deux tapis rouges en diagonale.
+- Pour le combat : l'entrée est un goulet, les tables servent d'abri, la galerie est une hauteur (tir à l'arc),
+  l'escalier le seul passage vers elle, le comptoir une barricade.

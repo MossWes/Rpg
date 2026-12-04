@@ -128,6 +128,9 @@ Images : `lieu-c-interieur-auberge-v2.png` (soirée animée), `auberge-matin.png
   - un escalier de bois ;
   - à droite, un long comptoir, des chopes de cuivre suspendues et des tonneaux ;
   - des tapis rouges, des lanternes et de la vigne aux poutres.
+- **Le plan de combat** (`plan-auberge.png`, vu de dessus) : cheminée sur le mur de gauche, galerie en hauteur au
+  fond avec l'escalier central, comptoir en L à droite et tonneaux en bas à droite, porte d'entrée à double battant
+  au milieu du mur du bas, 8 tables et deux tapis au milieu.
 - **Ambiance** : le carrefour des voyageurs, avec des clients de tous les peuples (humains, nains, elfes, halfelins,
   demi-orcs, tieffelins). Chaleureuse, un peu louche le soir.
 - **À trouver** : le nom de l'auberge, son histoire, ses habitués.
