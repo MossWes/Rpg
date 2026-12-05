@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 const CLE = 'skailand-plan';
 const COULEUR = { guerrier: '#a8322a', rodeur: '#4f7a3a', roublard: '#5a4a7a', clerc: '#c89a2e' };
 /* Où est le centre du socle dans l'image de la figurine (fractions). */
-const SOCLE = { repos: [0.497, 0.68], combat: [0.513, 0.733] };
+const SOCLE = { repos: [0.498, 0.585], combat: [0.513, 0.733] };
 const NB_BRIGANDS = 2; // un joueur : 2 bandits (adaptation-monde.md, partie 4)
 
 let etat = null, ouvert = false, enMarche = false, zoom = false, vue = null;

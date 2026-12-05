@@ -91,7 +91,7 @@ mêmes ouvertures, même place pour chaque meuble fixe.
 - Les cheveux sont un peu plus rouges sur la figurine que sur le portrait : écart accepté.
 - **Règle pour toutes les figurines** : même socle rond en bois doré, même angle de vue, mêmes couleurs que le portrait.
 - **Deux postures par figurine** :
-  - **au repos** (`heroine-figurine.png`) : déplacements et scènes hors combat ;
+  - **au repos** (`heroine-figurine.png` ; version détourée, fond transparent, de Wesley : `2026-12-05-heroine-figurine-detouree.png`, celle du jeu) : déplacements et scènes hors combat ;
   - **en combat** (`heroine-figurine-combat.png`, fond transparent) : arme en main, selon la classe (archère qui tend son arc avec une flèche encochée, guerrier qui
     charge l'épée levée, magicien qui lance un sort…). Le jeu change de figurine quand le combat commence.
 
