@@ -10,7 +10,7 @@ const EXEMPLE = {
   id: 'exemple', exemple: true, nom: 'L\'archère', peuple: 'demielfe', classe: 'rodeur', historique: 'marin',
   base: { dex: 15, sag: 14, con: 13, for: 12, int: 10, cha: 8 }, bonusLibres: ['dex', 'sag'],
   competencesClasse: ['discretion', 'survie', 'nature'], competencesLibres: ['intuition', 'persuasion'],
-  ennemis: ['humain', 'demiorc'], portrait: 'images/heroine-portrait.webp',
+  ennemis: ['humain', 'demiorc'], portrait: 'images/heroine-portrait.webp', figurine: 'images/heroine-figurine.webp',
   apparence: 'Longs cheveux roux tressés, cape verte brodée de feuilles dorées, broche en soleil, arc long.'
 };
 

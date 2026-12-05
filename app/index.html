@@ -96,6 +96,36 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
 .reglage button{justify-self:start;background:var(--wood);border:1px solid var(--line);border-radius:5px;padding:0 14px;min-height:44px}
 #form-libre[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.choix .attente{animation:none}}
+/* étape 4 : le plan */
+.plan{position:absolute;inset:0;z-index:3;background:#120d09;overflow:auto;container-type:size;display:grid;place-items:center;-webkit-overflow-scrolling:touch}
+.plan[hidden]{display:none}
+.plan-cadre{position:relative;width:min(100cqw,calc(100cqh * 1600 / 901));aspect-ratio:1600/901}
+.plan.zoom{place-items:start}
+.plan.zoom .plan-cadre{width:max(200cqw,calc(100cqh * 1600 / 901))}
+.scene .plan img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transition:none}
+.plan .cases,.plan .figs{position:absolute;inset:0}
+.plan .figs{pointer-events:none}
+.plan .cases i{position:absolute;width:5.326%;height:9.458%;box-sizing:border-box}
+.plan .atteignable{background:rgba(217,168,69,.28);border:1px solid rgba(243,207,106,.55)}
+.plan .atteignable.bord{background:rgba(217,168,69,.16)}
+.plan .choisie{border:2px solid #fff3dc;border-radius:3px}
+.pion{position:absolute;width:4.26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font:700 clamp(9px,1.6cqw,18px) "Alegreya SC",Georgia,serif;box-shadow:0 2px 6px rgba(0,0,0,.6);transition:left .16s linear,top .16s linear}
+.pion.ennemi{background:#3a1410;border:3px solid #c0392b;color:#f6d5cf}
+.pion.heros{background:var(--c);border:3px solid var(--gold);color:#fff3dc}
+.fig{position:absolute;width:6.82%;aspect-ratio:1;transition:left .16s linear,top .16s linear;filter:drop-shadow(0 0 2px #f3cf6a) drop-shadow(0 0 4px #f3cf6a) drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.fig img{width:100%;height:100%;display:block}
+#plan-ctl{display:none;padding:10px 14px;gap:8px}
+.mode-plan #plan-ctl{display:grid}
+.mode-plan #choix,.mode-plan #form-libre,.mode-plan .heures{display:none}
+.ligne-plan{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.jauge{display:flex;gap:4px}
+.jauge i{width:12px;height:12px;border-radius:2px;border:1.5px solid var(--gold);transform:rotate(45deg)}
+.jauge i.pleine{background:var(--gold)}
+#plan-aide{margin:0;min-height:2.6em}
+.boutons-plan{display:flex;flex-wrap:wrap;gap:6px}
+.boutons-plan button{background:var(--wood);border:1px solid var(--line);border-radius:5px;padding:0 14px;min-height:44px}
+@media (max-width:700px) and (orientation:portrait){.mode-plan .scene{aspect-ratio:auto;height:62svh}.mode-plan .recit{max-height:30svh}}
+@media (prefers-reduced-motion:reduce){.pion,.fig{transition:none}}
 @media (max-width:700px) and (orientation:portrait){
   body{overflow:auto}
   .app{height:auto;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
@@ -195,11 +225,13 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
     <img id="img-b" class="off" alt="">
     <div class="titre" id="titre">L'auberge du port</div>
     <div class="heures" role="group" aria-label="Le temps" id="heures"></div>
+    <div class="plan" id="plan" hidden><div class="plan-cadre" id="plan-cadre"></div></div>
   </section>
 
   <section class="livre" aria-label="Le narrateur">
     <div class="recit" id="recit" aria-live="polite"></div>
     <div class="choix" id="choix"></div>
+    <div id="plan-ctl" aria-live="polite"></div>
     <form id="form-libre">
       <input id="libre" autocomplete="off" placeholder="Ou écris ce que fait ton héros…" aria-label="Action libre">
       <button class="btn" type="submit">Agir</button>
@@ -250,13 +282,14 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
   <div class="feuille">
     <button class="fermer" type="button" data-fermer>Fermer</button>
     <h2>Sk'AI_Land</h2>
-    <p>Prototype « Une soirée à l'auberge », étape 3 : le MJ IA en solo. Par Wesley et Greg, avec Claude. Nom provisoire.</p>
+    <p>Prototype « Une soirée à l'auberge », étape 4 : le plan et les figurines. Par Wesley et Greg, avec Claude. Nom provisoire.</p>
     <div class="reglage">
       <label for="mj-tier"><b>Le narrateur</b></label>
       <select id="mj-tier"><option value="quick">Rapide (conseillé) : répond en quelques secondes</option><option value="default">Soigné : plus riche, mais plus lent</option></select>
       <span class="mut">Le narrateur est le Claude de ton compte : il utilise ton quota Claude.</span>
     </div>
     <div class="reglage"><button type="button" id="b-recommencer">Recommencer la soirée</button></div>
+    <div class="reglage"><button type="button" id="b-plan-essai">Essayer le plan de l'auberge</button><span class="mut">Pour bouger ta figurine sans rejouer la soirée.</span></div>
     <p>Jeu compatible avec la 5e édition.</p>
     <p style="font-size:14px;color:var(--mut)">Ce travail comprend la documentation tirée du Document de Référence du Système 5.1 (« SRD 5.1 ») par Wizards of the Coast LLC et disponible à l'adresse https://dnd.wizards.com/fr/resources/systems-reference-document. Le SRD 5.1 est distribué en vertu de la licence Creative Commons Attribution 4.0 International disponible à l'adresse https://creativecommons.org/licenses/by/4.0/legalcode.fr.</p>
   </div>
@@ -342,7 +375,10 @@ window.SkScene = { montrerImage, ouvrir, fermer };
 <script src="regles/regles.js"></script>
 <script src="regles/des.js"></script>
 <script src="jeu/partie.js"></script>
+<script src="jeu/plan.js"></script>
+<script src="donnees/plan-auberge.js"></script>
 <script src="creation.js"></script>
 <script src="mj.js"></script>
+<script src="plan-vue.js"></script>
 </body>
 </html>

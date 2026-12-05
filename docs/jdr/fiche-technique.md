@@ -137,6 +137,9 @@ l'IA par tour (comme aiga_ : « tout en une passe »). Le texte libre peut en de
   tonneaux). Il donne aussi les cases **difficiles**, celles des tables (chaque case coûte double), les cases
   **en hauteur** (la galerie), et les passages : la porte d'entrée, les arches, l'escalier.
   On en tire à peu près 15 × 7 cases pour la grande salle.
+  **Fait (étape 4, 2026-12-05)** : 16 × 8 cases dans `app/donnees/plan-auberge.js` (une lettre par case, la galerie en
+  rangée 0). Une diagonale coûte 1 case (grille du SRD), une table ou le comptoir 2 ; pas de coin de mur coupé ;
+  l'escalier se prend droit et seul lui mène à la galerie.
 - **Les figurines** sont calées sur leur **socle**, une case chacune. L'arc et la cape peuvent déborder. Elles sont
   au repos hors combat et passent en posture de combat dès que l'initiative est lancée.
 - **Le tour d'un héros** : un déplacement jusqu'à sa vitesse (9 m = 6 cases ; nains et halfelins : 7,5 m = 5 cases),

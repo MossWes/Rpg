@@ -87,7 +87,8 @@ function afficherChoix() {
     return;
   }
   if (partie.fin === 'declencheur') {
-    boutons(`<p class="info">Fin de l'étape 3 : la bagarre se jouera sur le plan, aux étapes 4 et 5.</p><button type="button" class="grand" id="b-rejouer">Rejouer la soirée</button>`);
+    boutons(`<p class="info">Le plan sort : place ta figurine. Les coups se joueront à l'étape 5.</p><button type="button" class="grand" id="b-plan">Sortir le plan</button><button type="button" id="b-rejouer">Rejouer la soirée</button>`);
+    $('b-plan').onclick = () => window.SkPlan && window.SkPlan.ouvrir();
     $('b-rejouer').onclick = recommencer;
     return;
   }
