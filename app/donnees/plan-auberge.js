@@ -31,6 +31,7 @@
       'E': { nom: 'Escalier', escalier: true, note: "une case de large : un seul héros peut le tenir" },
       '#': { nom: 'Mur, cheminée, pilier, tonneaux ou étagères', bloque: true }
     },
+    sorties: [[7, 7], [8, 7]],   // la porte d'entrée : par où fuient les brigands
     departs: {
       heros: [[11, 5], [11, 4], [13, 5], [9, 4]],
       brigands: [[7, 7], [8, 7], [6, 7], [9, 7], [8, 6]]

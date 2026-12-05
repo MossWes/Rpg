@@ -49,6 +49,8 @@ Calé sur `../visuels/essais/2026-12-04-plan-auberge-v2.png` et la bible visuell
 - **On assomme** : dans une bagarre d'auberge, les héros et les brigands frappent pour assommer (règle SRD
   « Assommer une créature »). Les brigands ne tuent personne : ils veulent quelque chose, pas un massacre.
   **Validé le 2026-12-04.**
+  **À distance** (flèche, carreau, sort), le SRD dit qu'un monstre à 0 PV meurt. Règle maison codée à l'étape 5, **à
+  valider** : dans la bagarre, il tombe blessé, hors de combat, comme assommé. Sinon l'archère tuerait à chaque fois.
 - **Le moral** : quand la moitié des brigands est hors de combat, les autres **s'enfuient** (pas de jet).
   Un brigand en fuite provoque quand même les attaques d'opportunité.
 - **L'aubergiste [P-01]** ne se bat pas. Une fois par combat, elle peut **aider** un héros (il a l'avantage à

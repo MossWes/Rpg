@@ -116,7 +116,7 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
 .fig img{width:100%;height:100%;display:block}
 #plan-ctl{display:none;padding:10px 14px;gap:8px}
 .mode-plan #plan-ctl{display:grid}
-.mode-plan #choix,.mode-plan #form-libre,.mode-plan .heures{display:none}
+.mode-plan #choix,.mode-plan #form-libre,.mode-plan .heures,.mode-plan #recit{display:none}
 .ligne-plan{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .jauge{display:flex;gap:4px}
 .jauge i{width:12px;height:12px;border-radius:2px;border:1.5px solid var(--gold);transform:rotate(45deg)}
@@ -124,8 +124,46 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
 #plan-aide{margin:0;min-height:2.6em}
 .boutons-plan{display:flex;flex-wrap:wrap;gap:6px}
 .boutons-plan button{background:var(--wood);border:1px solid var(--line);border-radius:5px;padding:0 14px;min-height:44px}
-@media (max-width:700px) and (orientation:portrait){.mode-plan .scene{aspect-ratio:auto;height:62svh}.mode-plan .recit{max-height:30svh}}
+@media (max-width:700px) and (orientation:portrait){.mode-plan .scene{aspect-ratio:auto;height:52svh;position:sticky;top:0;z-index:20}.mode-plan .recit{max-height:30svh}}
 @media (prefers-reduced-motion:reduce){.pion,.fig{transition:none}}
+/* étape 5 : le combat */
+.plan .cible{border:3px solid #ff6b55;border-radius:50%;background:rgba(192,57,43,.3);box-shadow:0 0 10px 3px rgba(255,107,85,.75);transform:scale(1.35);animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{background:rgba(192,57,43,.45)}}
+.pion.ko,.fig.ko{filter:grayscale(1) brightness(.6);opacity:.75}
+.pion.ko{transform:translate(-50%,-50%) rotate(80deg)}
+.pion.blesse{border-style:dashed}
+.flottant{position:absolute;transform:translate(-50%,-120%);font:800 clamp(14px,2.6cqw,28px) "Alegreya SC",Georgia,serif;color:#ff6b55;text-shadow:0 2px 3px #000,0 0 6px #000;animation:monte 1.4s ease-out forwards;pointer-events:none;z-index:2}
+.flottant.crit{color:#ffd34d;font-size:clamp(18px,3.4cqw,36px)}
+.flottant.rate{color:#d8cbb8;font-size:clamp(11px,1.8cqw,20px)}
+.flottant.soin{color:#7fd36a}
+@keyframes monte{to{transform:translate(-50%,-260%);opacity:0}}
+.de-combat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;display:grid;justify-items:center;gap:2px;background:rgba(18,13,9,.88);border:2px solid var(--gold);border-radius:10px;padding:10px 16px;min-width:120px;pointer-events:none;text-align:center}
+.de-combat[hidden]{display:none}
+.de-combat b{font:800 44px/1 "Alegreya SC",Georgia,serif;color:#fff3dc;width:64px;height:64px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--c-de,#4f7a3a)}
+.de-combat.eux b{--c-de:#8e2a20}
+.de-combat span{font-size:14px;color:var(--mut)}
+.de-combat i{font-style:normal;font-weight:700;color:var(--gold)}
+.ordre-combat{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.ordre-combat span{border:1px solid var(--line);border-radius:12px;padding:2px 9px}
+.ordre-combat span.actif{border-color:var(--gold);color:var(--gold);font-weight:700}
+.journal-combat{margin:0;padding:0;list-style:none;display:grid;gap:3px;font-size:15px}
+.journal-combat li{border-left:2px solid var(--line);padding-left:8px}
+.journal-combat li:last-child{border-left-color:var(--gold)}
+.journal-combat li.note{color:var(--gold)}
+.titre-ctl{margin:4px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.boutons-plan button{display:grid;align-content:center;text-align:center;line-height:1.15}
+.boutons-plan button small{font-size:12px;color:var(--mut)}
+.boutons-plan button.cible{border-color:#c0392b}
+.boutons-plan button.grand{border-color:var(--gold);font-weight:700}
+.boutons-plan button:disabled{opacity:.45}
+.fin-combat{display:grid;gap:4px;border:1px solid var(--line);border-radius:6px;padding:10px}
+.fin-combat b{font:700 22px "Alegreya SC",Georgia,serif}
+.fin-combat.victoire b{color:var(--gold)}
+.fin-combat.defaite b{color:#e0533f}
+.fin-combat p{margin:4px 0 0}
+.pv.bas i{background:#c0392b}
+.pv i{transition:width .4s}
+@media (prefers-reduced-motion:reduce){.flottant,.plan .cible{animation:none}}
 @media (max-width:700px) and (orientation:portrait){
   body{overflow:auto}
   .app{height:auto;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
@@ -282,14 +320,14 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
   <div class="feuille">
     <button class="fermer" type="button" data-fermer>Fermer</button>
     <h2>Sk'AI_Land</h2>
-    <p>Prototype « Une soirée à l'auberge », étape 4 : le plan et les figurines. Par Wesley et Greg, avec Claude. Nom provisoire.</p>
+    <p>Prototype « Une soirée à l'auberge », étape 5 : le combat contre les brigands. Par Wesley et Greg, avec Claude. Nom provisoire.</p>
     <div class="reglage">
       <label for="mj-tier"><b>Le narrateur</b></label>
       <select id="mj-tier"><option value="quick">Rapide (conseillé) : répond en quelques secondes</option><option value="default">Soigné : plus riche, mais plus lent</option></select>
       <span class="mut">Le narrateur est le Claude de ton compte : il utilise ton quota Claude.</span>
     </div>
     <div class="reglage"><button type="button" id="b-recommencer">Recommencer la soirée</button></div>
-    <div class="reglage"><button type="button" id="b-plan-essai">Essayer le plan de l'auberge</button><span class="mut">Pour bouger ta figurine sans rejouer la soirée.</span></div>
+    <div class="reglage"><button type="button" id="b-plan-essai">Essayer le combat</button><span class="mut">La bagarre contre les brigands, sans rejouer la soirée.</span></div>
     <p>Jeu compatible avec la 5e édition.</p>
     <p style="font-size:14px;color:var(--mut)">Ce travail comprend la documentation tirée du Document de Référence du Système 5.1 (« SRD 5.1 ») par Wizards of the Coast LLC et disponible à l'adresse https://dnd.wizards.com/fr/resources/systems-reference-document. Le SRD 5.1 est distribué en vertu de la licence Creative Commons Attribution 4.0 International disponible à l'adresse https://creativecommons.org/licenses/by/4.0/legalcode.fr.</p>
   </div>
@@ -376,6 +414,7 @@ window.SkScene = { montrerImage, ouvrir, fermer };
 <script src="regles/des.js"></script>
 <script src="jeu/partie.js"></script>
 <script src="jeu/plan.js"></script>
+<script src="jeu/combat.js"></script>
 <script src="donnees/plan-auberge.js"></script>
 <script src="creation.js"></script>
 <script src="mj.js"></script>

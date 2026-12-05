@@ -87,8 +87,11 @@ function afficherChoix() {
     return;
   }
   if (partie.fin === 'declencheur') {
-    boutons(`<p class="info">Le plan sort : place ta figurine. Les coups se joueront à l'étape 5.</p><button type="button" class="grand" id="b-plan">Sortir le plan</button><button type="button" id="b-rejouer">Rejouer la soirée</button>`);
-    $('b-plan').onclick = () => window.SkPlan && window.SkPlan.ouvrir();
+    const txt = partie.combat ? `Combat fini : ${partie.combat === 'victoire' ? 'victoire' : 'défaite'}. La suite de l'histoire viendra aux prochaines étapes.`
+      : 'Le plan sort : le combat commence.';
+    boutons(`<p class="info">${txt}</p><button type="button" class="grand" id="b-plan">${partie.combat ? 'Revoir le plan' : 'Sortir le plan'}</button><button type="button" id="b-rejouer">Rejouer la soirée</button>`);
+    // un combat déjà fini d'une soirée précédente : on en recommence un ; sinon on reprend où on en était
+    $('b-plan').onclick = () => { const k = window.SkPlan && window.SkPlan.etat(); window.SkPlan.ouvrir({ neuf: !partie.combat && !!(k && k.fin) }); };
     $('b-rejouer').onclick = recommencer;
     return;
   }
@@ -254,6 +257,17 @@ window.addEventListener('skailand-heros', e => {
   ligne(`Nouveau héros : la soirée recommence avec ${fiche().nom}.`, 'note');
   maj();
 });
+
+/* La fin du combat (plan-vue.js) : un fait dans le carnet, et la suite. */
+window.addEventListener('skailand-combat-fin', e => {
+  if (!partie || partie.fin !== 'declencheur' || partie.combat) return;
+  partie.combat = e.detail.fin;
+  partie.faits.push({ tour: partie.tour, jour: partie.jour, moment: P.moment(partie).nom,
+    texte: `Bagarre à l'auberge : ${e.detail.fin === 'victoire' ? 'victoire' : 'défaite'} (${e.detail.texte.replace(/\.$/, '')}).` });
+  ligne(`— Le combat est fini : ${e.detail.fin === 'victoire' ? 'victoire' : 'défaite'} —`, 'note');
+  maj();
+});
+window.SkMJ = { sample: () => sample, tier };
 
 charger(window.SkHeros.actif().id);
 journal.forEach(afficherLigne);

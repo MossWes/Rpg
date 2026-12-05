@@ -11,6 +11,7 @@ const EXEMPLE = {
   base: { dex: 15, sag: 14, con: 13, for: 12, int: 10, cha: 8 }, bonusLibres: ['dex', 'sag'],
   competencesClasse: ['discretion', 'survie', 'nature'], competencesLibres: ['intuition', 'persuasion'],
   ennemis: ['humain', 'demiorc'], portrait: 'images/heroine-portrait.webp', figurine: 'images/heroine-figurine.webp',
+  figurineCombat: 'images/heroine-figurine-combat.webp',
   apparence: 'Longs cheveux roux tressés, cape verte brodée de feuilles dorées, broche en soleil, arc long.'
 };
 
@@ -67,12 +68,20 @@ function afficherBandeau() {
   const h = collection.find(x => x.id === actifId) || EXEMPLE;
   const f = R.calculer(h);
   const carte = document.querySelector('.heros .hero');
-  carte.innerHTML = `${portrait(h, 40)}<div><div class="nom">${esc(f.nom)} <small>${esc(f.peuple)} · ${esc(f.classe)}<br>CA ${f.ca} · PV ${f.pv}</small></div><div class="pv" title="${f.pv} PV sur ${f.pvMax}"><i style="width:100%"></i></div></div>`;
+  carte.innerHTML = `${portrait(h, 40)}<div><div class="nom">${esc(f.nom)} <small>${esc(f.peuple)} · ${esc(f.classe)}<br>CA ${f.ca} · <span class="pv-txt">PV ${f.pv}</span></small></div><div class="pv" title="${f.pv} PV sur ${f.pvMax}"><i style="width:100%"></i></div></div>`;
   carte.setAttribute('role', 'button'); carte.tabIndex = 0; carte.title = 'Mes héros';
   window.dispatchEvent(new CustomEvent('skailand-heros', { detail: h }));
 }
-/* Le héros en jeu, pour le MJ (mj.js). */
-window.SkHeros = { actif: () => collection.find(x => x.id === actifId) || EXEMPLE };
+/* Le héros en jeu, pour le MJ (mj.js) ; pv() montre les PV du combat dans le bandeau (plan-vue.js). */
+window.SkHeros = { actif: () => collection.find(x => x.id === actifId) || EXEMPLE,
+  pv(n, max) {
+    const t = document.querySelector('.heros .hero .pv-txt'), b = document.querySelector('.heros .hero .pv');
+    if (!t || !b) return;
+    t.textContent = `PV ${n}/${max}`;
+    b.title = `${n} PV sur ${max}`;
+    b.firstElementChild.style.width = Math.round(100 * n / max) + '%';
+    b.classList.toggle('bas', n * 3 <= max);
+  } };
 
 /* ---------- la fiche ---------- */
 function htmlFiche(h) {

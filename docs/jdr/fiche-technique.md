@@ -151,6 +151,15 @@ l'IA par tour (comme aiga_ : « tout en une passe »). Le texte libre peut en de
   première soirée et garde des prisonniers à interroger.
 - **Les brigands** : des bandits et un malfrat (fiches SRD), en nombre selon les joueurs (tableau dans
   `regles/adaptation-monde.md`, partie 4), à ajuster après le premier essai.
+- **Fait (étape 5, 2026-12-05)** : `app/jeu/combat.js`, moteur en JS pur testé (19 tests, dont 100 combats simulés :
+  ~70 % de victoires pour un héros qui joue simplement). Avant l'initiative, le joueur pose sa figurine (à 3 cases au
+  moins des brigands, galerie comprise). Initiative de groupe pour les brigands ; déplacement, action (attaquer,
+  foncer, se désengager, esquiver, se cacher, soins), action bonus (second souffle, seconde arme, mot de guérison,
+  bouclier de la foi) ; abri calculé sur la ligne de tir (on tire par-dessus la table contre soi) ; attaque
+  d'opportunité automatique ; moral ; aubergiste une fois. L'IA choisit la tactique de chaque brigand parmi celles que
+  le code propose (frapper, tirer, se mettre à l'abri, fuir) et dit leur intention en une phrase ; sans réponse en
+  12 s, le code joue seul. À la fin, l'IA raconte la suite et le carnet note le résultat. « Aider » attend le
+  multijoueur (étape 6).
 - **Les angles d'attaque** (bonus de côté ou de dos) : pas dans le prototype. On tranchera la question des
   hexagones à ce moment-là.
 
@@ -218,7 +227,7 @@ Chaque étape se termine par quelque chose qu'on peut ouvrir et tester.
 | 2 | Création du héros (7 peuples, 4 classes) | Créer son héros et le retrouver dans sa collection |
 | 3 | MJ IA en solo : la soirée à l'auberge, 3 choix + texte libre, tests au dé | Jouer seul la partie jeu de rôle |
 | 4 | Plan : grille calée, figurines, déplacements | Bouger sa figurine dans l'auberge |
-| 5 | Combat complet contre les 3 brigands | Gagner ou perdre la bagarre |
+| 5 | Combat complet contre les brigands (2 en solo) | Gagner ou perdre la bagarre. **Fait le 2026-12-05** : `app/jeu/combat.js` (19 tests), `app/plan-vue.js` |
 | 6 | Multijoueur : hôte, actions des autres, dés visibles par tous | Jouer à deux avec Greg |
 | 7 | Carnet, mémoires, fin de scène | Une soirée complète, de l'ouverture à l'indice |
 | 8 | La journée en ville (après le prototype) : choisir où aller (marché, forge, armurerie, port), boutique | Préparer une mission sur une journée entière |
