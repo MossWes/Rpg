@@ -126,6 +126,8 @@ test('le prompt contient le héros, le moment, les paliers et la tâche', () => 
   const p = P.prompt(e, R.calculer(h), { type: 'resultat', texte: 'Fouiller', resultat: D.resoudre({ id: 'perception', bonus: 3, maitrise: true }, 13, 8) }, COMPS);
   ['Borin', 'soirée', 'Actions restantes ce moment-ci : 3', 'palier PRESQUE', 'JSON', 'NOMS À NE PAS INVENTER'].forEach(s =>
     assert.ok(p.includes(s), 'manque : ' + s));
+  const deux = P.prompt(e, [R.calculer(h), R.calculer({ ...h, nom: 'Ilda' })], { type: 'choix', texte: 'Fouiller', par: 'Ilda' }, COMPS);
+  ['LES HÉROS (2 joueurs', 'Borin', 'Ilda', 'le joueur de Ilda a choisi'].forEach(x => assert.ok(deux.includes(x), 'manque : ' + x));
   const d = P.prompt(e, R.calculer(h), { type: 'declencheur', joueurs: 1 }, COMPS);
   assert.ok(d.includes('2 bandits'));
 });

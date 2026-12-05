@@ -127,8 +127,8 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
 @media (max-width:700px) and (orientation:portrait){.mode-plan .scene{aspect-ratio:auto;height:52svh;position:sticky;top:0;z-index:20}.mode-plan .recit{max-height:30svh}}
 @media (prefers-reduced-motion:reduce){.pion,.fig{transition:none}}
 /* étape 5 : le combat */
-.plan .cible{border:3px solid #ff6b55;border-radius:50%;background:rgba(192,57,43,.3);box-shadow:0 0 10px 3px rgba(255,107,85,.75);transform:scale(1.35);animation:pulse 1.1s ease-in-out infinite}
-@keyframes pulse{50%{background:rgba(192,57,43,.45)}}
+.plan .cible{border:3px solid #ff6b55;border-radius:50%;background:rgba(192,57,43,.3);box-shadow:0 0 10px 3px rgba(255,107,85,.75);transform:scale(1.35);animation:vise 1.1s ease-in-out infinite}
+@keyframes vise{50%{background:rgba(192,57,43,.45)}}
 .pion.ko,.fig.ko{filter:grayscale(1) brightness(.6);opacity:.75}
 .pion.ko{transform:translate(-50%,-50%) rotate(80deg)}
 .pion.blesse{border-style:dashed}
@@ -254,6 +254,15 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
 .pied-c button:disabled{opacity:.4;cursor:default}
 @media (max-width:520px){.ligne{grid-template-columns:minmax(0,1fr) 56px}.ligne .vals{grid-column:1/-1;grid-row:2}.chiffres b{font-size:17px}.caracs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.scene img,.carte img{transition:none}}
+/* étape 6 : à plusieurs */
+.hero.autres{cursor:pointer;flex-wrap:wrap}
+.hero.autres .autre{display:grid;gap:2px;min-width:110px}
+.code-table{font-size:18px}.code-table b{font:700 30px "Alegreya SC",Georgia,serif;letter-spacing:.18em;color:var(--gold)}
+.t-form{display:flex;gap:8px;flex-wrap:wrap}
+.t-form input{font:600 20px Alegreya,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;width:9em;background:#1d150f;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:8px 10px}
+.t-form button,#t-quitter,#t-creer{background:var(--wood);border:1px solid var(--line);border-radius:5px;padding:0 16px;min-height:44px}
+#t-creer{border-color:var(--gold);font-weight:700}
+.recit .autre{color:#9fc4e8;font-style:italic}
 </style>
 </head>
 <body>
@@ -279,7 +288,7 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
   <footer class="bandeau">
     <div class="heros">
       <div class="hero actif"></div>
-      <div class="hero"><div class="vide">?</div><div><div class="nom">Place libre <small>en attente de Greg</small></div></div></div>
+      <div class="hero autres" id="hero-autres" role="button" tabindex="0" title="Jouer à plusieurs"></div>
     </div>
     <div class="outils">
       <button id="b-heros" type="button">Héros</button>
@@ -316,11 +325,19 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
   </div>
 </div>
 
+<div class="voile tiroir" id="v-table" role="dialog" aria-modal="true" aria-label="Jouer à plusieurs">
+  <div class="feuille">
+    <button class="fermer" type="button" data-fermer>Fermer</button>
+    <h2>Jouer à plusieurs</h2>
+    <div id="t-corps"></div>
+  </div>
+</div>
+
 <div class="voile tiroir" id="v-apropos" role="dialog" aria-modal="true" aria-label="À propos">
   <div class="feuille">
     <button class="fermer" type="button" data-fermer>Fermer</button>
     <h2>Sk'AI_Land</h2>
-    <p>Prototype « Une soirée à l'auberge », étape 5 : le combat contre les brigands. Par Wesley et Greg, avec Claude. Nom provisoire.</p>
+    <p>Prototype « Une soirée à l'auberge », étape 6 : jouer à plusieurs. Par Wesley et Greg, avec Claude. Nom provisoire.</p>
     <div class="reglage">
       <label for="mj-tier"><b>Le narrateur</b></label>
       <select id="mj-tier"><option value="quick">Rapide (conseillé) : répond en quelques secondes</option><option value="default">Soigné : plus riche, mais plus lent</option></select>
@@ -417,6 +434,7 @@ window.SkScene = { montrerImage, ouvrir, fermer };
 <script src="jeu/combat.js"></script>
 <script src="donnees/plan-auberge.js"></script>
 <script src="creation.js"></script>
+<script src="table.js"></script>
 <script src="mj.js"></script>
 <script src="plan-vue.js"></script>
 </body>

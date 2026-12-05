@@ -158,8 +158,9 @@ l'IA par tour (comme aiga_ : « tout en une passe »). Le texte libre peut en de
   bouclier de la foi) ; abri calculé sur la ligne de tir (on tire par-dessus la table contre soi) ; attaque
   d'opportunité automatique ; moral ; aubergiste une fois. L'IA choisit la tactique de chaque brigand parmi celles que
   le code propose (frapper, tirer, se mettre à l'abri, fuir) et dit leur intention en une phrase ; sans réponse en
-  12 s, le code joue seul. À la fin, l'IA raconte la suite et le carnet note le résultat. « Aider » attend le
-  multijoueur (étape 6).
+  12 s, le code joue seul. À la fin, l'IA raconte la suite et le carnet note le résultat. À plusieurs (étape 6) :
+  « Aider » donne l'avantage à un allié, les soins relèvent un allié à terre, la défaite vient quand tous les héros
+  sont à terre.
 - **Les angles d'attaque** (bonus de côté ou de dos) : pas dans le prototype. On tranchera la question des
   hexagones à ce moment-là.
 
@@ -200,12 +201,18 @@ Les règles viennent du SRD 5.1 (CC-BY 4.0), qui est le seul à avoir le demi-el
 - Le carnet s'affiche avec le bouton **Carnet**, comme le « livre de jeu » d'aiga_.
 
 ## 10. Le multijoueur dans l'artifact
-- `db` contient l'état de la partie (un document), la collection de héros de chaque joueur et le carnet.
-- `room` transmet les actions des joueurs vers l'hôte, les lancers de dés (pour que tout le monde les voie)
-  et la présence (qui est là).
-- Chaque message envoie l'état complet, pas une différence : un joueur qui arrive en retard retrouve tout.
-- **Le mode décalé** viendra après le prototype. L'architecture le prépare déjà, puisque l'état est sauvegardé à
-  chaque tour et que les actions sont des messages.
+Fait à l'étape 6 (2026-12-05), dans `app/table.js`.
+- **Une table = un document `tables/<CODE>`** de la `db` (code de 4 lettres, 4 joueurs au plus). L'hôte crée la table et
+  donne le code ; les autres l'entrent dans « Jouer à plusieurs » (la 2e carte du bandeau), sur le même lien.
+- **L'hôte arbitre** : son Claude raconte, son navigateur applique les règles et fait jouer les brigands, puis il écrit
+  l'état complet (récit, temps, combat) dans le document. Un joueur qui arrive en retard ou recharge sa page retrouve tout.
+- **Les invités** écrivent leurs gestes (choix, texte libre, dé, déplacement, attaque, fin du tour) dans leur siège
+  `tables/<CODE>/sieges/<id>` ; l'hôte les applique dans l'ordre et vérifie que c'est bien leur tour.
+- **Les dés** : celui qui lance voit son d20 rouler ; au combat, chaque écran rejoue le journal (dés, pas, dégâts).
+- **Le droit d'écrire** : chaque joueur doit pouvoir modifier l'artifact (partage en Contributeur). `room` n'est pas
+  utilisé : la `db` suffit et garde l'état.
+- Deux joueurs avec le même héros : le second prend un numéro (« L'archère 2 »).
+- **Le mode décalé** viendra après le prototype : l'état est déjà sauvegardé à chaque geste.
 
 ## 11. Les fichiers dans le dépôt
 ```
@@ -228,7 +235,7 @@ Chaque étape se termine par quelque chose qu'on peut ouvrir et tester.
 | 3 | MJ IA en solo : la soirée à l'auberge, 3 choix + texte libre, tests au dé | Jouer seul la partie jeu de rôle |
 | 4 | Plan : grille calée, figurines, déplacements | Bouger sa figurine dans l'auberge |
 | 5 | Combat complet contre les brigands (2 en solo) | Gagner ou perdre la bagarre. **Fait le 2026-12-05** : `app/jeu/combat.js` (19 tests), `app/plan-vue.js` |
-| 6 | Multijoueur : hôte, actions des autres, dés visibles par tous | Jouer à deux avec Greg |
+| 6 | Multijoueur : hôte, actions des autres, dés visibles par tous | Jouer à deux avec Greg. **Fait le 2026-12-05** : `app/table.js`, testé à deux navigateurs |
 | 7 | Carnet, mémoires, fin de scène | Une soirée complète, de l'ouverture à l'indice |
 | 8 | La journée en ville (après le prototype) : choisir où aller (marché, forge, armurerie, port), boutique | Préparer une mission sur une journée entière |
 

@@ -196,12 +196,66 @@ test('le tour des brigands : tactiques proposées, l\'un fonce, l\'autre tire à
   assert.strictEqual(r.tactique, 'frapper', 'une tactique inconnue retombe sur le défaut');
   assert.ok(C.contact(PLAN, A(c, 'b1').pos, A(c, 'h1').pos), 'il est au contact après son tour');
 });
-test('cent combats simulés finissent tous (victoire ou défaite), sans erreur', () => {
-  const fins = { victoire: 0, defaite: 0 };
-  for (const [nom, h] of [['archère', archere], ['Pip', pip], ['Borin', borin], ['Ilda', ilda]]) {
+/* ---------- à plusieurs (étape 6) ---------- */
+function duo(opts) {
+  const o = opts || {};
+  const c = C.creer({ plan: PLAN, heros: [{ id: 'h1', h: archere, fiche: R.calculer(archere) }, { id: 'h2', h: ilda, fiche: R.calculer(ilda) }] },
+    pipe([20, o.i1 || 15], [20, o.i2 || 10], [20, o.ib || 3]));
+  (o.places || []).forEach((p, i) => { if (p) c.acteurs.find(a => a.id === 'b' + (i + 1)).pos = p; });
+  (o.heros || []).forEach((p, i) => { c.acteurs.find(a => a.id === 'h' + (i + 1)).pos = p; });
+  return c;
+}
+test('à deux : 3 bandits, chacun son tour, pas d\'action hors de son tour', () => {
+  const c = duo();
+  assert.strictEqual(c.acteurs.filter(a => a.camp === 'brigands').length, 3);
+  assert.deepStrictEqual(c.ordre, ['h1', 'h2', 'brigands']);
+  assert.strictEqual(C.agir(c, 'h2', 'esquiver'), null, 'h2 attend son tour');
+  assert.strictEqual(C.deplacer(c, 'h2', [12, 6]), null);
+  assert.ok(C.agir(c, 'h1', 'esquiver'));
+  C.finTour(c);
+  assert.deepStrictEqual(C.tour(c), { camp: 'heros', id: 'h2' });
+  assert.ok(C.agir(c, 'h2', 'esquiver'));
+});
+test('aider : l\'allié a l\'avantage ; soins : le clerc relève un héros à terre', () => {
+  const c = duo({ i1: 2, i2: 18, heros: [[9, 4], [8, 4]], places: [[7, 4], [2, 7], [3, 7]] });
+  assert.strictEqual(C.tour(c).id, 'h2');
+  const p = C.possibles(c, 'h2');
+  assert.ok(p.autres.some(x => x.id === 'aider' && x.cible === 'h1'));
+  C.agir(c, 'h2', 'aider', pipe(), 'h1');
+  assert.strictEqual(C.acteur(c, 'h1').avantage, 1);
+  const k = duo({ i1: 2, i2: 18, heros: [[9, 4], [8, 4]] });
+  Object.assign(C.acteur(k, 'h1'), { pv: 0, etat: 'ko' });
+  assert.ok(C.possibles(k, 'h2').autres.some(x => x.id === 'soins' && x.cible === 'h1' && x.aide === 'le relève'));
+  const ev = C.agir(k, 'h2', 'soins', pipe([8, 3]), 'h1');
+  assert.deepStrictEqual([C.acteur(k, 'h1').etat, C.acteur(k, 'h1').pv, ev.cible], ['actif', 3 + 3 + 3, 'h1']);
+});
+test('la défaite seulement quand tous les héros sont à terre ; le tour saute un héros à terre', () => {
+  const c = duo({ heros: [[9, 5], [12, 6]], places: [[8, 5], [2, 7], [3, 7]] });
+  C.acteur(c, 'h1').pv = 1;
+  C.finTour(c); C.finTour(c);
+  C.jouerBrigand(c, 'b1', 'frapper', pipe([20, 15], [6, 3]));
+  assert.strictEqual(C.acteur(c, 'h1').etat, 'ko');
+  assert.strictEqual(c.fin, null, 'Ilda est encore debout');
+  C.finTour(c);
+  assert.deepStrictEqual(C.tour(c), { camp: 'heros', id: 'h2' }, 'on saute l\'archère');
+});
+test('le journal se rejoue : un pas par case, un instantané après chaque événement', () => {
+  const c = combat(archere, { pos: [9, 5], places: [[8, 5], [2, 7]] });
+  const n = c.journal.length;
+  C.deplacer(c, 'h1', [11, 5], pipe([20, 2]));
+  const evs = c.journal.slice(n);
+  assert.deepStrictEqual(evs.map(e => e.type), ['opportunite', 'pas', 'pas']);
+  const fin = evs[2].apres.find(x => x[0] === 'h1');
+  assert.deepStrictEqual(fin.slice(1, 3), [11, 5]);
+  assert.ok(JSON.stringify(c).length < 60000, 'l\'état tient dans un document partagé');
+});
+test('125 combats simulés (seul et à deux) finissent tous (victoire ou défaite), sans erreur', () => {
+  const fins = { victoire: 0, defaite: 0 }, duoFins = { victoire: 0, defaite: 0 };
+  for (const [nom, h] of [['archère', archere], ['Pip', pip], ['Borin', borin], ['Ilda', ilda], ['duo', null]]) {
     for (let s = 1; s <= 25; s++) {
       const rng = graine(s * 7919);
-      const c = C.creer({ plan: PLAN, heros: [{ id: 'h1', h, fiche: R.calculer(h) }] }, rng);
+      const hs = h ? [{ id: 'h1', h, fiche: R.calculer(h) }] : [{ id: 'h1', h: borin, fiche: R.calculer(borin) }, { id: 'h2', h: pip, fiche: R.calculer(pip) }];
+      const c = C.creer({ plan: PLAN, heros: hs }, rng);
       let garde = 0;
       while (!c.fin && garde++ < 200) {
         const t = C.tour(c);
@@ -211,22 +265,21 @@ test('cent combats simulés finissent tous (victoire ou défaite), sans erreur',
           const p = C.possibles(c, t.id), att = p.attaques.find(a => a.cibles.length && !a.bloquee);
           if (att) C.attaquer(c, t.id, att.cibles[0].id, att.id, rng);
           else {
-            const h1 = C.acteur(c, t.id), cible = C.actifs(c, 'brigands')[0];
+            const cible = C.actifs(c, 'brigands')[0];
             const m = [...C.deplacements(c, t.id).values()].sort((a, b) => C.dist([a.x, a.y], cible.pos) - C.dist([b.x, b.y], cible.pos))[0];
             if (m && m.cout) C.deplacer(c, t.id, [m.x, m.y], rng);
             const att2 = C.possibles(c, t.id) && C.possibles(c, t.id).attaques.find(a => a.cibles.length);
             if (att2) C.attaquer(c, t.id, att2.cibles[0].id, att2.id, rng);
-            void h1;
           }
           C.finTour(c);
         }
         if (t.camp === 'brigands') C.finTour(c);
       }
       assert.ok(c.fin, `${nom}, graine ${s} : pas fini`);
-      fins[c.fin]++;
+      if (h) fins[c.fin]++; else duoFins[c.fin]++;
     }
   }
-  console.log('   (sur 100 : ' + fins.victoire + ' victoires, ' + fins.defaite + ' défaites)');
+  console.log('   (seul, sur 100 : ' + fins.victoire + ' victoires ; à deux contre 3 bandits, sur 25 : ' + duoFins.victoire + ' victoires)');
 });
 
 console.log(`\n${ok} tests réussis`);

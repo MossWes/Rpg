@@ -1,8 +1,10 @@
-/* Sk'AI_Land — étape 3 : le MJ IA en solo.
+/* Sk'AI_Land — étapes 3 et 6 : le MJ IA, en solo ou à plusieurs.
    Le moteur (jeu/partie.js) garde l'état et vérifie l'IA ; les dés (regles/des.js) ; ici, l'écran.
-   L'IA : capacité « sample » de l'artifact (le Claude du joueur). */
+   L'IA : capacité « sample » de l'artifact (le Claude du joueur ; à plusieurs, celui de l'hôte).
+   À plusieurs (table.js) : l'hôte joue ce fichier comme en solo et publie l'état ; les autres l'affichent
+   et lui envoient leurs gestes (choix, texte libre, dé). */
 {
-const P = window.Partie, D = window.Des, R = window.Regles;
+const P = window.Partie, D = window.Des, R = window.Regles, T = window.SkTable;
 const $ = id => document.getElementById(id);
 const CLE_PARTIE = 'skailand-partie', CLE_TIER = 'skailand-mj-tier';
 const COMPS = Object.keys(R.COMPETENCES);
@@ -13,10 +15,22 @@ const INTRO = [
 ];
 
 let imageVue = '', partie = null, sample = null, pret = false, occupe = false, derniere = null, journal = [];
+let envoye = false;       // invité : un geste parti, en attente de l'hôte
+let hote = null;          // invité : { occupe, erreur } lus dans l'état partagé
+
+const mode = () => T.mode();
+const invite = () => mode() === 'invite';
+const multi = () => mode() !== 'solo';
+const moi = () => T.monHeroId();
 
 /* ---------- sauvegarde ---------- */
 function sauver() {
+  if (invite()) return;
   try { localStorage.setItem(CLE_PARTIE, JSON.stringify({ partie, journal: journal.slice(-60) })); } catch (e) {}
+}
+function publier() {
+  if (mode() !== 'hote') return;
+  T.publier('mj', { partie, journal: journal.slice(-60), occupe, erreur: derniere && derniere.erreur || null });
 }
 function charger(heroId) {
   try {
@@ -31,18 +45,24 @@ function nouvelle(heroId) {
   derniere = null;
   sauver();
 }
-function fiche() { return R.calculer(window.SkHeros.actif()); }
+/* Les fiches des héros à la table (en solo, le héros actif). */
+function fiches() { return T.joueurs().map(j => R.calculer(j.heros)); }
+function ficheDe(heroId) { const h = T.heros(heroId) || window.SkHeros.actif(); return R.calculer(h); }
+const nomDe = heroId => ficheDe(heroId).nom || 'Un héros';
 function tier() { try { return localStorage.getItem(CLE_TIER) === 'default' ? 'default' : 'quick'; } catch (e) { return 'quick'; } }
 
 /* ---------- l'affichage ---------- */
-function ligne(t, c) { journal.push({ c: c || '', t }); afficherLigne({ c, t }); }
+function ligne(t, c, par) { const l = { c: c || '', t }; if (par) l.par = par; journal.push(l); afficherLigne(l); }
 function afficherLigne(l) {
   const p = document.createElement('p');
-  if (l.c) p.className = l.c;
-  p.textContent = l.t;
+  let c = l.c;
+  if (l.par && c === 'moi' && l.par !== moi()) c = 'autre';
+  if (c) p.className = c;
+  p.textContent = l.par && multi() && c !== 'note' && !/^de /.test(c) ? `${nomDe(l.par)} : ${l.t}` : l.t;
   $('recit').appendChild(p);
   $('recit').scrollTop = $('recit').scrollHeight;
 }
+function toutLeRecit() { $('recit').replaceChildren(); journal.forEach(afficherLigne); }
 function recit(texte) { String(texte).split(/\n{2,}|\n/).map(s => s.trim()).filter(Boolean).forEach(s => ligne(s)); }
 
 function afficherTemps() {
@@ -53,7 +73,7 @@ function afficherTemps() {
   $('heures').innerHTML = `<span class="temps" aria-label="${m.nom} : ${partie.actions} action(s) sur ${P.ACTIONS_PAR_MOMENT}">${m.nom}<span class="pastilles">${pastilles}</span></span>` +
     (partie.tour > 0 && !partie.fin && !partie.enAttente ? '<button type="button" id="b-passer">Passer</button>' : '');
   const b = $('b-passer');
-  if (b) b.onclick = () => { if (occupe) return; partie.actions = 0; partie.fin = 'moment'; ligne('Tu laisses filer le temps.', 'note'); maj(); };
+  if (b) b.onclick = () => geste({ type: 'passer' });
   const img = P.image(partie);
   if (img !== imageVue) { imageVue = img; window.SkScene.montrerImage(img); }
 }
@@ -71,38 +91,45 @@ function afficherChoix() {
   const f = $('form-libre');
   f.hidden = true;
   if (!pret) { boutons('<p class="info attente">Connexion au narrateur…</p>'); return; }
-  if (!sample) {
-    boutons(`<p class="info">Le narrateur IA marche quand la page est ouverte dans Claude. Ouvre le lien de l'artifact dans l'app Claude ou sur claude.ai.</p>`);
-    return;
-  }
-  if (occupe) { boutons('<p class="info attente">Le narrateur réfléchit…</p>'); return; }
-  if (derniere && derniere.erreur) {
-    boutons(`<p class="info">${derniere.erreur}</p><button type="button" class="grand" id="b-reessayer">Réessayer</button>`);
-    $('b-reessayer').onclick = () => demander(derniere.entree);
-    return;
+  if (invite()) {
+    if (!hote) { boutons(`<p class="info attente">En attente de l'hôte de la table ${esc(T.code())}…</p>`); return; }
+    if (hote.occupe || envoye) { boutons(`<p class="info attente">${hote.occupe ? 'Le narrateur réfléchit…' : "L'hôte reçoit ton geste…"}</p>`); return; }
+    if (hote.erreur) { boutons(`<p class="info">${esc(hote.erreur)} L'hôte peut réessayer.</p>`); return; }
+  } else {
+    if (!sample) {
+      boutons(`<p class="info">Le narrateur IA marche quand la page est ouverte dans Claude. Ouvre le lien de l'artifact dans l'app Claude ou sur claude.ai.</p>`);
+      return;
+    }
+    if (occupe) { boutons('<p class="info attente">Le narrateur réfléchit…</p>'); return; }
+    if (derniere && derniere.erreur) {
+      boutons(`<p class="info">${derniere.erreur}</p><button type="button" class="grand" id="b-reessayer">Réessayer</button>`);
+      $('b-reessayer').onclick = () => demander(derniere.entree);
+      return;
+    }
   }
   if (partie.fin === 'declencheur' && !partie.brigands) {
     boutons(`<button type="button" class="grand" id="b-brigands">La porte s'ouvre…</button>`);
-    $('b-brigands').onclick = () => demander({ type: 'declencheur', joueurs: 1 });
+    $('b-brigands').onclick = () => geste({ type: 'brigands' });
     return;
   }
   if (partie.fin === 'declencheur') {
     const txt = partie.combat ? `Combat fini : ${partie.combat === 'victoire' ? 'victoire' : 'défaite'}. La suite de l'histoire viendra aux prochaines étapes.`
       : 'Le plan sort : le combat commence.';
-    boutons(`<p class="info">${txt}</p><button type="button" class="grand" id="b-plan">${partie.combat ? 'Revoir le plan' : 'Sortir le plan'}</button><button type="button" id="b-rejouer">Rejouer la soirée</button>`);
+    boutons(`<p class="info">${txt}</p><button type="button" class="grand" id="b-plan">${partie.combat ? 'Revoir le plan' : 'Sortir le plan'}</button>${invite() ? '' : '<button type="button" id="b-rejouer">Rejouer la soirée</button>'}`);
     // un combat déjà fini d'une soirée précédente : on en recommence un ; sinon on reprend où on en était
-    $('b-plan').onclick = () => { const k = window.SkPlan && window.SkPlan.etat(); window.SkPlan.ouvrir({ neuf: !partie.combat && !!(k && k.fin) }); };
-    $('b-rejouer').onclick = recommencer;
+    $('b-plan').onclick = () => { const k = window.SkPlan && window.SkPlan.etat(); window.SkPlan.ouvrir({ neuf: !invite() && !partie.combat && !!(k && k.fin) }); };
+    if ($('b-rejouer')) $('b-rejouer').onclick = recommencer;
     return;
   }
   if (partie.tour === 0) {
-    const f = fiche();
-    boutons(`<button type="button" class="grand" id="b-commencer">Commencer la soirée avec ${esc(f.nom)}</button><p class="info">Le narrateur est le Claude de ton compte : la première fois, Claude te demande l'autorisation.</p>`);
-    $('b-commencer').onclick = () => demander({ type: 'ouverture' });
+    const nom = multi() ? 'toute la table' : ficheDe(moi()).nom;
+    boutons(`<button type="button" class="grand" id="b-commencer">Commencer la soirée avec ${esc(nom)}</button><p class="info">${invite() ? "Le narrateur est le Claude de l'hôte." : 'Le narrateur est le Claude de ton compte : la première fois, Claude te demande l\'autorisation.'}</p>`);
+    $('b-commencer').onclick = () => geste({ type: 'commencer' });
     return;
   }
   if (partie.enAttente) {
-    const t = partie.enAttente.test;
+    const t = partie.enAttente.test, par = partie.enAttente.par || moi();
+    if (par !== moi()) { boutons(`<p class="info attente">${esc(nomDe(par))} lance le d20 (test de ${esc(NOM_COMP(t.competence))})…</p>`); return; }
     boutons(`<div class="lancer"><div class="d20" id="d20" aria-hidden="true">20</div><div><b>Test de ${esc(NOM_COMP(t.competence))}</b><span class="info">C'est toi qui lances.</span></div><button type="button" class="grand" id="b-lancer">Lancer le d20</button></div>`);
     $('b-lancer').onclick = lancer;
     return;
@@ -110,7 +137,7 @@ function afficherChoix() {
   if (partie.fin === 'moment') {
     const soir = P.moment(partie).id === 'soiree';
     boutons(`<button type="button" class="grand" id="b-suite">${soir ? 'La soirée avance…' : 'Le temps passe…'}</button>`);
-    $('b-suite').onclick = finMoment;
+    $('b-suite').onclick = () => geste({ type: 'suite' });
     return;
   }
   boutons(partie.choix.map((c, i) =>
@@ -119,17 +146,19 @@ function afficherChoix() {
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function maj() { afficherTemps(); afficherChoix(); sauver(); }
+function maj() { afficherTemps(); afficherChoix(); sauver(); publier(); }
 
 /* ---------- l'IA ---------- */
 async function demander(entree) {
   if (occupe || !sample) return;
   occupe = true; derniere = { entree };
-  afficherChoix();
+  maj();
   const attendu = entree.type === 'action' ? 'test' : 'recit';
+  if (entree.par && multi()) entree = Object.assign({}, entree, { parId: entree.par, par: nomDe(entree.par) });
   let rep;
   try {
-    const brut = await sample.json(P.prompt(partie, fiche(), entree, COMPS), { modelTier: tier(), cache: false });
+    const f = multi() ? fiches() : ficheDe(moi());
+    const brut = await sample.json(P.prompt(partie, f, entree, COMPS), { modelTier: tier(), cache: false });
     const v = P.valider(brut, COMPS, attendu);
     if (!v.ok) throw { code: 'format', message: v.erreurs.join(', ') };
     rep = v.rep;
@@ -151,10 +180,10 @@ async function demander(entree) {
 }
 
 function appliquer(entree, rep) {
-  /* Texte libre dont l'issue est incertaine : la mise en place, puis le dé. */
+  /* Texte libre dont l'issue est incertaine : la mise en place, puis le dé (lancé par celui qui a agi). */
   if (entree.type === 'action' && rep.test) {
     recit(rep.recit);
-    partie.enAttente = { texte: entree.texte, test: rep.test };
+    partie.enAttente = { texte: entree.texte, test: rep.test, par: entree.parId || moi() };
     maj(); return;
   }
   const action = entree.type === 'action' || entree.type === 'choix' || entree.type === 'resultat';
@@ -164,32 +193,56 @@ function appliquer(entree, rep) {
     else P.depenser(partie, rep.scene.type, rep.scene.avec);
   }
   recit(rep.recit);
-  P.noter(partie, entree.texte || null, rep, entree.resultat || null);
+  P.noter(partie, entree.texte ? (entree.par && multi() ? entree.par + ' : ' : '') + entree.texte : null, rep, entree.resultat || null);
   if (entree.type === 'declencheur') { partie.fin = 'declencheur'; partie.brigands = true; }
   maj();
 }
 
-/* ---------- les gestes du joueur ---------- */
-function jouerChoix(i) {
+/* ---------- les gestes ---------- */
+/* Un geste du joueur : appliqué ici (solo, hôte), ou envoyé à l'hôte (invité). */
+function geste(g) {
+  if (invite()) {
+    if (envoye || (hote && hote.occupe)) return;
+    envoye = true; afficherChoix();
+    T.envoyer(Object.assign({ cible: 'mj' }, g));
+    setTimeout(() => { if (envoye) { envoye = false; afficherChoix(); } }, 15000);
+    return;
+  }
+  executer(g, moi());
+}
+/* L'hôte (ou le solo) applique un geste, d'où qu'il vienne. */
+function executer(g, par) {
+  if (occupe) return;
+  if (g.type === 'choix') return jouerChoix(g.i, par);
+  if (g.type === 'libre') {
+    const t = String(g.texte || '').trim().slice(0, 300); if (!t) return;
+    ligne(t, 'moi', par);
+    return demander({ type: 'action', texte: t, par });
+  }
+  if (g.type === 'lancer') return resoudreDe(par, g.de);
+  if (g.type === 'commencer' && partie.tour === 0) return demander({ type: 'ouverture' });
+  if (g.type === 'brigands' && partie.fin === 'declencheur' && !partie.brigands) return demander({ type: 'declencheur', joueurs: T.joueurs().length });
+  if (g.type === 'suite' && partie.fin === 'moment') return finMoment();
+  if (g.type === 'passer' && partie.tour > 0 && !partie.fin && !partie.enAttente) {
+    partie.actions = 0; partie.fin = 'moment';
+    ligne(multi() ? `${nomDe(par)} propose de laisser filer le temps.` : 'Tu laisses filer le temps.', 'note');
+    maj();
+  }
+}
+function jouerChoix(i, par) {
   const c = partie.choix[i]; if (!c || occupe) return;
-  ligne(c.texte, 'moi');
-  if (c.test) { partie.enAttente = { texte: c.texte, test: c.test, scene: c.scene, avec: c.avec }; maj(); return; }
-  demander({ type: 'choix', texte: c.texte, scene: c.scene, avec: c.avec });
+  ligne(c.texte, 'moi', par);
+  if (c.test) { partie.enAttente = { texte: c.texte, test: c.test, scene: c.scene, avec: c.avec, par }; maj(); return; }
+  demander({ type: 'choix', texte: c.texte, scene: c.scene, avec: c.avec, par });
 }
 
+/* Le d20 roule chez celui qui lance ; le résultat est calculé chez l'hôte (ou en solo). */
 function lancer() {
-  if (occupe || !partie.enAttente) return;
-  const { texte, test, scene, avec } = partie.enAttente;
-  const comp = fiche().competences.find(c => c.id === test.competence);
-  const de = D.d20();
-  const r = D.resoudre(comp, test.dd, de);
-  const fin = () => {
-    partie.enAttente = null;
-    ligne(`Dé : ${r.de} ${r.bonus >= 0 ? '+' : '−'} ${Math.abs(r.bonus)} = ${r.total}${r.affiche ? ' · ' + r.affiche : ''}`, 'de ' + r.palier);
-    demander({ type: 'resultat', texte, resultat: r, scene, avec });
-  };
+  if (!partie.enAttente) return;
   const el = $('d20'), b = $('b-lancer');
   b.disabled = true;
+  const de = D.d20();
+  const fin = () => geste({ type: 'lancer', de });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = de; setTimeout(fin, 300); return; }
   let n = 0;
   const t = setInterval(() => {
@@ -198,24 +251,36 @@ function lancer() {
     if (++n > 9) { clearInterval(t); setTimeout(fin, 500); }
   }, 70);
 }
+function resoudreDe(par, deRecu) {
+  if (!partie.enAttente || (partie.enAttente.par || moi()) !== par) return;
+  const { texte, test, scene, avec } = partie.enAttente;
+  const comp = ficheDe(par).competences.find(c => c.id === test.competence);
+  // le dé vient du joueur qui a lancé (il l'a vu rouler) ; l'hôte vérifie qu'il est bien entre 1 et 20
+  const de = Number.isInteger(deRecu) && deRecu >= 1 && deRecu <= 20 ? deRecu : D.d20();
+  const r = D.resoudre(comp, test.dd, de);
+  partie.enAttente = null;
+  ligne(`${multi() ? nomDe(par) + ', d' : 'D'}é : ${r.de} ${r.bonus >= 0 ? '+' : '−'} ${Math.abs(r.bonus)} = ${r.total}${r.affiche ? ' · ' + r.affiche : ''}`, 'de ' + r.palier);
+  demander({ type: 'resultat', texte, resultat: r, scene, avec, par });
+}
 
 function finMoment() {
   if (occupe) return;
   const r = P.passer(partie);
   if (r.declencheur) {
     ligne('— La porte de l\'auberge s\'ouvre —', 'note');
-    demander({ type: 'declencheur', joueurs: 1 });
+    demander({ type: 'declencheur', joueurs: T.joueurs().length });
   } else {
     ligne(`— ${P.moment(partie).nom}${r.nouveauJour ? `, jour ${partie.jour}` : ''} —`, 'note');
-    if (r.repos) ligne('La nuit t\'a reposé : PV et sorts reviennent.', 'note');
+    if (r.repos) ligne(multi() ? 'La nuit vous a reposés : PV et sorts reviennent.' : 'La nuit t\'a reposé : PV et sorts reviennent.', 'note');
     demander({ type: 'moment' });
   }
 }
 
 function recommencer() {
-  if (occupe) return;
+  if (occupe || invite()) return;
   nouvelle(window.SkHeros.actif().id);
-  $('recit').replaceChildren(); journal.forEach(afficherLigne);
+  toutLeRecit();
+  if (mode() === 'hote') ligne(`Table ${T.code()} : la soirée recommence pour tout le monde.`, 'note');
   maj();
 }
 
@@ -236,14 +301,44 @@ function carnet() {
   window.SkScene.ouvrir($('v-carnet'));
 }
 
+/* ---------- à plusieurs ---------- */
+/* Invité : l'état partagé de l'hôte arrive. */
+function recevoir(etat) {
+  const mj = etat && etat.mj;
+  if (!invite() || !mj || !mj.partie) { hote = null; afficherChoix(); return; }
+  const neuf = JSON.stringify(mj.journal) !== JSON.stringify(journal);
+  partie = mj.partie; journal = mj.journal || [];
+  hote = { occupe: !!mj.occupe, erreur: mj.erreur || null };
+  envoye = false;
+  if (neuf) toutLeRecit();
+  afficherTemps(); afficherChoix();
+}
+T.on('etat', recevoir);
+/* Hôte : les gestes des autres joueurs. */
+T.on('cmd', (c, j) => { if (c.cible === 'mj' && mode() === 'hote') executer(c, j.heroId); });
+T.on('mode', (m, creation) => {
+  hote = null; envoye = false;
+  if (m === 'hote') {
+    const mj = T.partage('mj');
+    if (!creation && mj && mj.partie) { partie = mj.partie; journal = mj.journal || []; }
+    else {
+      nouvelle(window.SkHeros.actif().id);
+      journal.push({ c: 'note', t: `Table ${T.code()} : la soirée commence pour tout le monde. Donne le code aux autres joueurs.` });
+    }
+  } else if (m === 'invite') { journal = []; recevoir({ mj: T.partage('mj') }); }
+  else charger(window.SkHeros.actif().id);
+  toutLeRecit();
+  maj();
+});
+T.on('joueurs', () => { if (multi()) { toutLeRecit(); afficherChoix(); } });
+
 /* ---------- démarrage ---------- */
-$('choix').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) jouerChoix(+b.dataset.i); });
+$('choix').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) geste({ type: 'choix', i: +b.dataset.i }); });
 $('form-libre').addEventListener('submit', e => {
   e.preventDefault();
   const t = $('libre').value.trim(); if (!t || occupe) return;
   $('libre').value = '';
-  ligne(t, 'moi');
-  demander({ type: 'action', texte: t });
+  geste({ type: 'libre', texte: t });
 });
 $('b-carnet').addEventListener('click', carnet);
 $('b-recommencer').addEventListener('click', () => { recommencer(); window.SkScene.fermer($('v-apropos')); });
@@ -251,26 +346,26 @@ $('mj-tier').value = tier();
 $('mj-tier').addEventListener('change', e => { try { localStorage.setItem(CLE_TIER, e.target.value); } catch (x) {} });
 
 window.addEventListener('skailand-heros', e => {
-  if (!partie || occupe || e.detail.id === partie.heroId) return;
+  if (multi() || !partie || occupe || e.detail.id === partie.heroId) return;
   nouvelle(e.detail.id);
-  $('recit').replaceChildren(); journal.forEach(afficherLigne);
-  ligne(`Nouveau héros : la soirée recommence avec ${fiche().nom}.`, 'note');
+  toutLeRecit();
+  ligne(`Nouveau héros : la soirée recommence avec ${ficheDe(moi()).nom}.`, 'note');
   maj();
 });
 
 /* La fin du combat (plan-vue.js) : un fait dans le carnet, et la suite. */
 window.addEventListener('skailand-combat-fin', e => {
-  if (!partie || partie.fin !== 'declencheur' || partie.combat) return;
+  if (invite() || !partie || partie.fin !== 'declencheur' || partie.combat) return;
   partie.combat = e.detail.fin;
   partie.faits.push({ tour: partie.tour, jour: partie.jour, moment: P.moment(partie).nom,
     texte: `Bagarre à l'auberge : ${e.detail.fin === 'victoire' ? 'victoire' : 'défaite'} (${e.detail.texte.replace(/\.$/, '')}).` });
   ligne(`— Le combat est fini : ${e.detail.fin === 'victoire' ? 'victoire' : 'défaite'} —`, 'note');
   maj();
 });
-window.SkMJ = { sample: () => sample, tier };
+window.SkMJ = { sample: () => sample, tier, partie: () => partie };
 
 charger(window.SkHeros.actif().id);
-journal.forEach(afficherLigne);
+toutLeRecit();
 maj();
 (async () => {
   try { sample = await window.claude?.use?.('sample'); } catch (e) { sample = null; }

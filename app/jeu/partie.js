@@ -246,12 +246,17 @@ RÈGLES DU FORMAT :
   }
 
   /* entree = { type: 'ouverture' | 'action' | 'resultat' | 'moment' | 'declencheur', texte, choix, resultat, joueurs } */
+  /* fiche : la fiche du héros (solo) ou la liste des fiches (à plusieurs) ; entree.par : le nom du héros qui agit. */
   function prompt(etat, fiche, entree, competences) {
     const m = moment(etat);
+    const fiches = [].concat(fiche);
+    const groupe = fiches.length > 1;
+    const qui = entree.par ? `le joueur de ${texte(entree.par, 60)}` : 'le joueur';
     const parts = [
       `Tu es le maître du jeu (MJ) d'un jeu de rôle en ligne, en français. Le code applique les règles et lance les dés ; toi, tu racontes. Tu ne décides jamais seul du résultat d'une action incertaine.`,
       LORE,
-      `LE HÉROS (solo) :\n${resumeHeros(fiche)}`,
+      groupe ? `LES HÉROS (${fiches.length} joueurs, chacun joue le sien ; adresse-toi à eux par leur nom, au « vous » de groupe ou au « tu » pour celui qui agit) :\n${fiches.map(resumeHeros).join('\n\n')}`
+        : `LE HÉROS (solo) :\n${resumeHeros(fiche)}`,
       `LES PERSONNES CONNUES :\n${resumePnjs(etat)}`,
       `LE MOMENT : jour ${etat.jour}, ${m.nom.toLowerCase()}, lieu : ${etat.lieu}. Actions restantes ce moment-ci : ${etat.actions} sur ${ACTIONS_PAR_MOMENT}.` +
         (etat.scene ? ` Scène en cours : ${etat.scene.avec ? 'avec ' + etat.scene.avec : 'sans interlocuteur'}, ${SUITES_MAX - etat.scene.echanges} échange(s) gratuit(s) restant(s).` : ' Pas de scène en cours.'),
@@ -264,17 +269,17 @@ RÈGLES DU FORMAT :
 
     let tache;
     if (entree.type === 'ouverture') {
-      tache = `TÂCHE : ouvre la partie. Le héros arrive dans l'auberge du port, la soirée commence. Présente le lieu en quelques touches et donne au héros une raison d'être là tirée de son historique. "scene" : {"type": "gratuit", "avec": null, "lieu": "auberge"}. Propose 3 choix.`;
+      tache = `TÂCHE : ouvre la partie. ${groupe ? "Les héros sont dans l'auberge du port (ils ne se connaissent pas encore, ou à peine)" : "Le héros arrive dans l'auberge du port"}, la soirée commence. Présente le lieu en quelques touches et donne ${groupe ? 'à chacun' : 'au héros'} une raison d'être là tirée de son historique. "scene" : {"type": "gratuit", "avec": null, "lieu": "auberge"}. Propose 3 choix.`;
     } else if (entree.type === 'action') {
-      tache = `TÂCHE : le joueur écrit librement : « ${texte(entree.texte, 300)} ».
+      tache = `TÂCHE : ${qui} écrit librement : « ${texte(entree.texte, 300)} ».
 - Si l'issue est incertaine et compte, ne la raconte pas : écris seulement la mise en place (1 ou 2 phrases, le héros commence son geste), mets "test" à {"competence": "...", "dd": N} et "choix" à [].
 - Sinon, raconte la suite et propose 3 choix ("test" : null).
 - Si le joueur demande une chose impossible pour son héros, dis-le avec douceur dans le récit et propose autre chose.`;
     } else if (entree.type === 'choix') {
-      tache = `TÂCHE : le joueur a choisi « ${texte(entree.texte, 200)} ». Raconte la suite et propose 3 nouveaux choix. "test" : null.`;
+      tache = `TÂCHE : ${qui} a choisi « ${texte(entree.texte, 200)} ». Raconte la suite et propose 3 nouveaux choix. "test" : null.`;
     } else if (entree.type === 'resultat') {
       const r = entree.resultat;
-      tache = `TÂCHE : le joueur a voulu « ${texte(entree.texte, 300)} ». Le code a lancé le dé : test de ${r.competence}, palier ${r.palier.toUpperCase()} (dé ${r.de} + ${r.bonus} = ${r.total}, DD ${r.dd}). Raconte l'issue selon ce palier, puis propose 3 nouveaux choix. "test" : null.`;
+      tache = `TÂCHE : ${qui} a voulu « ${texte(entree.texte, 300)} ». Le code a lancé le dé : test de ${r.competence}, palier ${r.palier.toUpperCase()} (dé ${r.de} + ${r.bonus} = ${r.total}, DD ${r.dd}). Raconte l'issue selon ce palier, puis propose 3 nouveaux choix. "test" : null.`;
     } else if (entree.type === 'moment') {
       tache = `TÂCHE : le temps a passé, c'est maintenant le moment « ${m.nom.toLowerCase()} » du jour ${etat.jour}. Décris le changement (lumière, monde, ambiance) et propose 3 choix. "scene" : {"type": "gratuit", "avec": null, "lieu": "${etat.lieu}"}.`;
     } else if (entree.type === 'declencheur') {

@@ -135,7 +135,21 @@
   const acteur = (c, id) => c.acteurs.find(a => a.id === id);
   const actifs = (c, camp) => c.acteurs.filter(a => a.camp === camp && a.etat === 'actif');
   const ennemis = (c, a) => actifs(c, a.camp === 'heros' ? 'brigands' : 'heros');
-  function noter(c, ev) { ev.round = c.round; c.journal.push(ev); return ev; }
+  /* Chaque événement garde un instantané des figurines (id, x, y, état, PV) : l'écran peut rejouer le combat pas à pas,
+     chez l'hôte comme chez les autres joueurs. */
+  function noter(c, ev) {
+    ev.round = c.round;
+    ev.apres = c.acteurs.map(a => [a.id, a.pos[0], a.pos[1], a.etat, a.pv]);
+    c.journal.push(ev);
+    return ev;
+  }
+  /* Un héros n'agit qu'à son tour (les brigands, eux, sont joués par l'hôte). */
+  function sonTour(c, a) {
+    if (!a || a.etat !== 'actif' || c.fin || c.phase) return false;
+    if (a.camp !== 'heros') return true;
+    const t = tour(c);
+    return t.camp === 'heros' && t.id === a.id;
+  }
 
   /* À qui le tour : { camp: 'heros', id } ou { camp: 'brigands', ids: [...] }. */
   function tour(c) {
@@ -275,16 +289,15 @@
     ev.horsCombat = e.etat;
   }
   function texteAttaque(c, a, e, att, ev) {
-    const tu = a.camp === 'heros';
-    const qui = tu ? 'Tu' : a.nom;
+    const qui = a.nom;
     const de = ev.jets.length > 1 ? `${ev.jets.join(' et ')} → ${ev.de}` : ev.de;
     let t;
     if (ev.sauvegarde) t = `${qui} : ${att.nom} sur ${e.nom}. Sauvegarde de Dex : ${de} ${signe(ev.bonus)} = ${ev.total} contre DD ${ev.dd}`;
-    else t = `${qui}${ev.type === 'opportunite' ? ' (attaque d\'opportunité)' : ''} : ${att.nom} sur ${tu ? e.nom : e.camp === 'heros' ? 'toi' : e.nom}. ${de} ${signe(ev.bonus)} = ${ev.total} contre CA ${ev.ca}`;
+    else t = `${qui}${ev.type === 'opportunite' ? ' (attaque d\'opportunité)' : ''} : ${att.nom} sur ${e.nom}. ${de} ${signe(ev.bonus)} = ${ev.total} contre CA ${ev.ca}`;
     if (!ev.touche) return t + (ev.de === 1 && !ev.sauvegarde ? ' : raté (1 naturel).' : ' : raté.');
     t += ev.crit ? ' : CRITIQUE ! ' : ' : touché, ';
     t += `${ev.degats} dégâts${ev.sournoise ? ` (dont ${ev.sournoise} d'attaque sournoise)` : ''}.`;
-    if (ev.horsCombat === 'ko') t += e.camp === 'heros' ? ' Tu tombes, assommé.' : ev.blesse ? ` ${e.nom} s'écroule, blessé, hors de combat.` : ` ${e.nom} s'effondre, assommé.`;
+    if (ev.horsCombat === 'ko') t += e.camp === 'heros' ? ` ${e.nom} tombe, hors de combat.` : ev.blesse ? ` ${e.nom} s'écroule, blessé, hors de combat.` : ` ${e.nom} s'effondre, assommé.`;
     if (ev.horsCombat === 'mort') t += ` ${e.nom} ne se relèvera pas.`;
     return t;
   }
@@ -293,7 +306,7 @@
   function attaquer(c, aId, cibleId, attId, rng) {
     rng = rng || Math.random;
     const a = acteur(c, aId), e = acteur(c, cibleId), att = a && a.attaques.find(x => x.id === attId);
-    if (!a || !e || !att || !a.action || a.etat !== 'actif' || e.etat !== 'actif' || c.fin) return [];
+    if (!a || !e || !att || !a.action || !sonTour(c, a) || e.etat !== 'actif') return [];
     if (att.emplacement && !(a.sorts && a.sorts.emplacements > 0)) return [];
     if (!cibles(c, aId, attId).some(x => x.id === cibleId)) return [];
     a.action = false;
@@ -334,6 +347,7 @@
       if (a.etat !== 'actif') break;
       a.reste -= G.info(c.plan, apres[0], apres[1]).difficile ? 2 : 1;
       a.pos = apres.slice(); faits.push(apres.slice());
+      noter(c, { type: 'pas', par: a.id, vers: apres.slice() });
     }
     a.reste = Math.max(0, a.reste);
     return { cases: faits, evenements: evs };
@@ -341,33 +355,44 @@
   function deplacer(c, aId, dest, rng) {
     rng = rng || Math.random;
     const a = acteur(c, aId);
-    if (!a || a.etat !== 'actif' || c.fin) return null;
+    if (!sonTour(c, a)) return null;
     const p = G.chemin(c.plan, a.pos, dest, a.reste, occupees(c, a));
     if (!p || p.cout === 0) return null;
     return marcherChemin(c, a, p.cases, rng);
   }
 
   /* ---------- les autres actions et les actions bonus ---------- */
-  function agir(c, aId, quoi, rng) {
+  /* Soigner : soi-même, ou un allié (au contact pour Soins, à 18 m pour Mot de guérison). Un héros à terre se relève. */
+  function soigner(c, a, cibleId, portee, de, rng, nom) {
+    const b = cibleId ? acteur(c, cibleId) : a;
+    if (!b || b.camp !== a.camp || b.etat === 'fui' || dist(a.pos, b.pos) > portee) return null;
+    const s = lancerDes(de, rng).total + a.sorts.sag + 3, avant = b.pv;
+    b.pv = Math.min(b.pvMax, b.pv + s);
+    const releve = b.etat === 'ko' && b.pv > 0;
+    if (releve) b.etat = 'actif';
+    return { soin: b.pv - avant, cible: b.id,
+      texte: `${nom} ${b === a ? '' : 'sur ' + b.nom + ' '}: +${b.pv - avant} PV (${b.pv}/${b.pvMax})${releve ? ', ' + b.nom + ' se relève' : ''}.` };
+  }
+  function agir(c, aId, quoi, rng, cibleId) {
     rng = rng || Math.random;
     const a = acteur(c, aId);
-    if (!a || a.etat !== 'actif' || c.fin) return null;
+    if (!sonTour(c, a)) return null;
     const ev = { type: quoi, par: aId };
-    if (quoi === 'foncer' && a.action) { a.action = false; a.foncer = true; a.reste += a.cases; ev.texte = 'Tu fonces : ton déplacement double.'; }
-    else if (quoi === 'desengager' && a.action) { a.action = false; a.desengage = true; ev.texte = "Tu te désengages : pas d'attaque d'opportunité ce tour-ci."; }
-    else if (quoi === 'esquiver' && a.action) { a.action = false; a.esquive = true; ev.texte = "Tu esquives : les attaques contre toi ont le désavantage jusqu'à ton prochain tour."; }
+    if (quoi === 'foncer' && a.action) { a.action = false; a.foncer = true; a.reste += a.cases; ev.texte = `${a.nom} fonce : déplacement doublé.`; }
+    else if (quoi === 'desengager' && a.action) { a.action = false; a.desengage = true; ev.texte = `${a.nom} se désengage : pas d'attaque d'opportunité ce tour-ci.`; }
+    else if (quoi === 'esquiver' && a.action) { a.action = false; a.esquive = true; ev.texte = `${a.nom} esquive : les attaques contre lui ont le désavantage jusqu'à son prochain tour.`; }
     else if (quoi === 'cacher' && a.action && !auContact(c, a).length) {
       a.action = false;
       const r = d20(rng, a.discretionDes ? -1 : 0), dd = Math.max(10, ...ennemis(c, a).map(e => e.perception || 10));
       Object.assign(ev, { de: r.de, jets: r.jets, bonus: a.discretion, total: r.de + a.discretion, dd });
       a.cache = ev.total >= dd;
-      ev.texte = `Tu te caches : Discrétion ${r.jets.length > 1 ? r.jets.join(' et ') + ' → ' : ''}${r.de} ${signe(a.discretion)} = ${ev.total} contre ${dd}. ${a.cache ? 'Ils te perdent de vue.' : 'Ils te voient encore.'}`;
+      ev.texte = `${a.nom} se cache : Discrétion ${r.jets.length > 1 ? r.jets.join(' et ') + ' → ' : ''}${r.de} ${signe(a.discretion)} = ${ev.total} contre ${dd}. ${a.cache ? 'Ils te perdent de vue.' : 'Ils te voient encore.'}`;
     }
     else if (quoi === 'secondSouffle' && a.bonus && a.secondSouffle) {
       a.bonus = false; a.secondSouffle = false;
       const s = lancerDes('1d10', rng).total + 1, avant = a.pv;
       a.pv = Math.min(a.pvMax, a.pv + s);
-      ev.texte = `Second souffle : +${a.pv - avant} PV (${a.pv}/${a.pvMax}).`; ev.soin = a.pv - avant;
+      ev.texte = `${a.nom}, second souffle : +${a.pv - avant} PV (${a.pv}/${a.pvMax}).`; ev.soin = a.pv - avant;
     }
     else if (quoi === 'secondeArme' && a.bonus && a.attaqueLegere && a.deuxArmes) {
       const arme = a.attaques.find(x => x.legere);
@@ -379,20 +404,25 @@
       return e2;
     }
     else if (quoi === 'motGuerison' && a.bonus && a.sorts && a.sorts.motGuerison && a.sorts.emplacements > 0) {
-      a.bonus = false; a.sorts.emplacements--;
-      const s = lancerDes('1d4', rng).total + a.sorts.sag + 3, avant = a.pv;
-      a.pv = Math.min(a.pvMax, a.pv + s);
-      ev.texte = `Mot de guérison : +${a.pv - avant} PV (${a.pv}/${a.pvMax}).`; ev.soin = a.pv - avant;
+      const r = soigner(c, a, cibleId, 12, '1d4', rng, 'Mot de guérison');
+      if (!r) return null;
+      a.bonus = false; a.sorts.emplacements--; Object.assign(ev, r);
     }
     else if (quoi === 'soins' && a.action && a.sorts && a.sorts.emplacements > 0) {
-      a.action = false; a.sorts.emplacements--;
-      const s = lancerDes('1d8', rng).total + a.sorts.sag + 3, avant = a.pv;
-      a.pv = Math.min(a.pvMax, a.pv + s);
-      ev.texte = `Soins : +${a.pv - avant} PV (${a.pv}/${a.pvMax}).`; ev.soin = a.pv - avant;
+      const r = soigner(c, a, cibleId, 1, '1d8', rng, 'Soins');
+      if (!r) return null;
+      a.action = false; a.sorts.emplacements--; Object.assign(ev, r);
+    }
+    else if (quoi === 'aider' && a.action) {
+      // Aider (SRD) : un allié a l'avantage à sa prochaine attaque contre un ennemi au contact de celui qui aide
+      const b = cibleId && acteur(c, cibleId);
+      if (!b || b === a || b.camp !== a.camp || b.etat !== 'actif' || !auContact(c, a).length) return null;
+      a.action = false; b.avantage = 1; ev.cible = b.id;
+      ev.texte = `${a.nom} distrait l'ennemi : ${b.nom} a l'avantage à sa prochaine attaque.`;
     }
     else if (quoi === 'bouclierFoi' && a.bonus && a.sorts && a.sorts.bouclierFoi && a.sorts.emplacements > 0 && !a.bouclierFoi) {
       a.bonus = false; a.sorts.emplacements--; a.bouclierFoi = true;
-      ev.texte = 'Bouclier de la foi : +2 à ta CA jusqu\'à la fin du combat.';
+      ev.texte = `${a.nom}, bouclier de la foi : +2 CA jusqu'à la fin du combat.`;
     }
     else return null;
     return noter(c, ev);
@@ -400,16 +430,17 @@
   /* L'aubergiste, une fois par combat : avantage à la prochaine attaque du héros. */
   function aubergiste(c, heroId) {
     const a = acteur(c, heroId);
-    if (!c.aubergiste || !a || a.etat !== 'actif' || c.fin) return null;
+    if (!c.aubergiste || !sonTour(c, a)) return null;
     c.aubergiste = false; a.avantage = 1;
     return noter(c, { type: 'aubergiste', par: 'aubergiste', cible: heroId,
-      texte: "L'aubergiste lance une chope et crie : avantage à ta prochaine attaque." });
+      texte: `L'aubergiste lance une chope et crie : ${a.nom} a l'avantage à sa prochaine attaque.` });
   }
 
   /* Ce que le héros peut faire maintenant (pour les boutons). */
   function possibles(c, aId) {
     const a = acteur(c, aId);
-    if (!a || a.etat !== 'actif' || c.fin) return null;
+    if (!sonTour(c, a)) return null;
+    const allies = c.acteurs.filter(x => x !== a && x.camp === a.camp && x.etat !== 'fui');
     const att = a.attaques.map(x => ({ id: x.id, nom: x.nom, cibles: cibles(c, aId, x.id),
       bloquee: x.emplacement && !(a.sorts && a.sorts.emplacements > 0) }));
     const out = { action: a.action, bonus: a.bonus, reste: a.reste, attaques: a.action ? att : [], autres: [], bonusListe: [] };
@@ -419,6 +450,10 @@
       out.autres.push({ id: 'esquiver', nom: 'Esquiver', aide: 'désavantage contre toi' });
       if (!auContact(c, a).length) out.autres.push({ id: 'cacher', nom: 'Se cacher', aide: 'Discrétion' });
       if (a.sorts && a.sorts.emplacements > 0 && a.pv < a.pvMax) out.autres.push({ id: 'soins', nom: 'Soins', aide: '1 emplacement' });
+      if (a.sorts && a.sorts.emplacements > 0) allies.filter(b => b.pv < b.pvMax && dist(a.pos, b.pos) <= 1)
+        .forEach(b => out.autres.push({ id: 'soins', cible: b.id, nom: 'Soins : ' + b.nom, aide: b.etat === 'ko' ? 'le relève' : '1 emplacement' }));
+      if (auContact(c, a).length) allies.filter(b => b.etat === 'actif')
+        .forEach(b => out.autres.push({ id: 'aider', cible: b.id, nom: 'Aider ' + b.nom, aide: 'avantage pour lui' }));
     }
     if (a.bonus) {
       if (a.secondSouffle && a.pv < a.pvMax) out.bonusListe.push({ id: 'secondSouffle', nom: 'Second souffle', aide: '1d10 + 1 PV' });
@@ -427,6 +462,8 @@
         if (arme && cibles(c, aId, arme.id).length) out.bonusListe.push({ id: 'secondeArme', nom: 'Seconde arme', aide: arme.nom });
       }
       if (a.sorts && a.sorts.motGuerison && a.sorts.emplacements > 0 && a.pv < a.pvMax) out.bonusListe.push({ id: 'motGuerison', nom: 'Mot de guérison', aide: '1 emplacement' });
+      if (a.sorts && a.sorts.motGuerison && a.sorts.emplacements > 0) allies.filter(b => b.pv < b.pvMax && dist(a.pos, b.pos) <= 12)
+        .forEach(b => out.bonusListe.push({ id: 'motGuerison', cible: b.id, nom: 'Mot de guérison : ' + b.nom, aide: b.etat === 'ko' ? 'le relève' : '1 emplacement' }));
       if (a.sorts && a.sorts.bouclierFoi && a.sorts.emplacements > 0 && !a.bouclierFoi) out.bonusListe.push({ id: 'bouclierFoi', nom: 'Bouclier de la foi', aide: '+2 CA' });
     }
     return out;
@@ -446,7 +483,7 @@
     if (!actifs(c, 'heros').length) c.fin = 'defaite';
     else if (!actifs(c, 'brigands').length) c.fin = 'victoire';
     if (c.fin) noter(c, { type: 'fin', fin: c.fin, bilan: bilan(c),
-      texte: c.fin === 'victoire' ? 'Le combat est fini : plus un brigand debout dans la salle.' : 'Tu tombes. Le combat est perdu.' });
+      texte: c.fin === 'victoire' ? 'Le combat est fini : plus un brigand debout dans la salle.' : (c.acteurs.filter(a => a.camp === 'heros').length > 1 ? 'Tous les héros sont à terre. Le combat est perdu.' : 'Le héros est à terre. Le combat est perdu.') });
     return c.fin;
   }
   function bilan(c) {
@@ -568,7 +605,7 @@
         const p = plusProche(c, a, casesContact(c, cible));
         if (p && p.cout <= a.reste) marcher(versCase(c, a, [p.x, p.y], a.reste, rng));
         else if (p) { a.action = false; a.reste += a.cases; marcher(versCase(c, a, [p.x, p.y], a.reste, rng));
-          res.evenements.push(noter(c, { type: 'foncer', par: aId, texte: `${a.nom} fonce vers toi.` })); }
+          res.evenements.push(noter(c, { type: 'foncer', par: aId, texte: `${a.nom} fonce vers ${cible.nom}.` })); }
       }
       if (a.etat === 'actif' && a.action && cible.etat === 'actif' && contact(c.plan, a.pos, cible.pos))
         res.evenements.push(...attaquer(c, aId, cible.id, melee.id, rng));
@@ -589,7 +626,7 @@
       `${a.id} ${a.nom} (${a.camp}) : ${a.etat === 'actif' ? `${a.pv}/${a.pvMax} PV` : a.etat === 'ko' ? 'assommé' : 'mort'}, case ${a.pos.join(',')} (${G.info(c.plan, a.pos[0], a.pos[1]).nom})`).join('\n');
   }
 
-  const API = { MONSTRES, BRIGANDS, creer, placesLibres, placer, commencer, reprendre, acteur, actifs, tour, finTour, contact, entre, cibles, attaquer,
+  const API = { sonTour, MONSTRES, BRIGANDS, creer, placesLibres, placer, commencer, reprendre, acteur, actifs, tour, finTour, contact, entre, cibles, attaquer,
     deplacements, deplacer, agir, aubergiste, possibles, tactiques, tactiqueParDefaut, jouerBrigand, verifierFin, bilan, resume,
     d20, lancerDes, dist };
   if (NODE) module.exports = API;
