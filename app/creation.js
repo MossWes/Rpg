@@ -69,7 +69,10 @@ function afficherBandeau() {
   const carte = document.querySelector('.heros .hero');
   carte.innerHTML = `${portrait(h, 40)}<div><div class="nom">${esc(f.nom)} <small>${esc(f.peuple)} · ${esc(f.classe)}<br>CA ${f.ca} · PV ${f.pv}</small></div><div class="pv" title="${f.pv} PV sur ${f.pvMax}"><i style="width:100%"></i></div></div>`;
   carte.setAttribute('role', 'button'); carte.tabIndex = 0; carte.title = 'Mes héros';
+  window.dispatchEvent(new CustomEvent('skailand-heros', { detail: h }));
 }
+/* Le héros en jeu, pour le MJ (mj.js). */
+window.SkHeros = { actif: () => collection.find(x => x.id === actifId) || EXEMPLE };
 
 /* ---------- la fiche ---------- */
 function htmlFiche(h) {
