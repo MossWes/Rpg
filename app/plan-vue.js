@@ -150,7 +150,7 @@ function dessinerPanneau() {
       <div class="boutons-plan">${bouton('commencer', "Lancer l'initiative", '', 'grand')}${bouton('zoom', zoom ? 'Vue entière' : 'Zoomer')}</div>`;
   } else if (c.fin && vu >= c.journal.length) {
     bas = `<div class="fin-combat ${c.fin}"><b>${c.fin === 'victoire' ? 'Victoire' : 'Défaite'}</b>
-      <span>${esc(texteBilan())}</span>${c.recitFin ? `<p>${esc(c.recitFin)}</p>` : arbitreOccupe || c.recitDemande ? '<p class="info attente">Le narrateur raconte la suite…</p>' : ''}</div>
+      <span>${esc(texteBilan())}</span>${c.recitFin ? `<p>${esc(c.recitFin)}</p>` : !c.signale ? '<p class="info attente">Le narrateur raconte la fin…</p>' : ''}</div>
       <div class="boutons-plan">${arbitre() ? bouton('rejouer', 'Rejouer le combat') : ''}${bouton('salle', 'Retour à la salle')}</div>`;
   } else if (!monTour()) {
     const t = K.tour(c);
@@ -376,23 +376,23 @@ async function tourBrigands() {
   if (ouvert) lire(); else { vu = c.journal.length; suite(); }
 }
 async function conclure() {
-  if (!c.signale) {
-    c.signale = true; sauver();
-    window.dispatchEvent(new CustomEvent('skailand-combat-fin', { detail: { fin: c.fin, bilan: K.bilan(c), texte: texteBilan() } }));
-  }
-  if (c.recitFin || c.recitDemande) return tout();
-  arbitreOccupe = true; c.recitDemande = true; sauver(); tout();
-  const combat = c, hs = nomsHeros(), plusieurs = hs.length > 1;
-  const rep = await demanderIA(`Tu es le maître du jeu de Sk'AI_Land. La bagarre de l'auberge du port vient de finir.
+  if (c.signale || arbitreOccupe) return tout();
+  const combat = c;
+  if (!c.recitFin && !c.recitDemande) {
+    arbitreOccupe = true; c.recitDemande = true; sauver(); tout();
+    const hs = nomsHeros(), plusieurs = hs.length > 1;
+    const rep = await demanderIA(`Tu es le maître du jeu de Sk'AI_Land. La bagarre de l'auberge du port vient de finir.
 ${plusieurs ? 'Les héros' : 'Le héros'} : ${hs.join(' ; ')}. Résultat : ${c.fin === 'victoire' ? 'VICTOIRE' : plusieurs ? 'DÉFAITE : les héros sont assommés' : 'DÉFAITE : le héros est assommé'}.
 Bilan : ${texteBilan()}
-Écris la fin de la scène en 3 ou 4 phrases au présent, en français, ${plusieurs ? 'au « vous »' : 'au « tu »'}, sans inventer de nom propre.
-${c.fin === 'victoire' ? "Un brigand hors de combat pourra être interrogé plus tard ; l'aubergiste remercie." : "Les héros se réveillent plus tard, soignés par l'aubergiste ; les brigands sont partis avec ce qu'ils voulaient, sans dire quoi."}
+Raconte les dernières secondes du combat en 2 ou 3 phrases au présent, en français, ${plusieurs ? 'au « vous »' : 'au « tu »'}, sans inventer de nom propre et sans aller plus loin (la suite sera racontée après).
 Réponds en JSON uniquement : {"recit": "..."}`, 15000);
-  arbitreOccupe = false;
-  if (c !== combat) return;
-  c.recitFin = rep && typeof rep.recit === 'string' ? rep.recit.trim().slice(0, 700) : '';
-  sauver(); tout();
+    arbitreOccupe = false;
+    if (c !== combat) return;
+    c.recitFin = rep && typeof rep.recit === 'string' ? rep.recit.trim().slice(0, 700) : '';
+  }
+  /* Le récit de la fin est prêt : la soirée peut enchaîner (mj.js raconte l'après, puis la nuit). */
+  c.signale = true; sauver(); tout();
+  window.dispatchEvent(new CustomEvent('skailand-combat-fin', { detail: { fin: c.fin, bilan: K.bilan(c), texte: texteBilan(), recit: c.recitFin } }));
 }
 
 /* ---------- le zoom ---------- */

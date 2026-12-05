@@ -18,6 +18,10 @@
   const STATUTS = ['allie', 'neutre', 'hostile'];
   const HISTOIRE_MAX = 6;    // derniers tours envoyés à l'IA
   const FAITS_MAX = 12;      // lignes du carnet envoyées à l'IA
+  const RESUME_MAX = 10;     // lignes du résumé roulant du carnet
+  /* Le scénario de la soirée : ce que les brigands cherchent et l'indice qu'ils laissent.
+     À écrire avec Greg (docs/jdr/lore/prototype.md, partie 5). Tant que c'est null, l'IA ne l'invente pas. */
+  const SCENARIO = { cherchent: null, indice: null };
   const SOUVENIRS_MAX = 6;   // souvenirs par PNJ
 
   /* Les personnes connues au départ (lore/prototype.md, partie 4 ; bible visuelle). */
@@ -45,7 +49,9 @@
       histoire: [], faits: [], pnjs: clone(PNJ_DEPART),
       enAttente: null,   // un test demandé par l'IA, en attente du dé
       choix: [],         // les 3 choix proposés
-      fin: null,         // 'moment' (les actions sont jouées) ou 'declencheur' (les brigands sont entrés)
+      fin: null,         // 'moment' (les actions sont jouées), 'declencheur' (les brigands sont entrés), 'scene' (la soirée est finie)
+      resume: [],        // le résumé roulant du carnet, écrit par l'IA en fin de scène
+      combat: null,      // 'victoire' ou 'defaite' quand la bagarre est jouée
       heroId: o.heroId || null
     };
   }
@@ -81,6 +87,9 @@
     if (moment(etat).id === 'soiree' && o.prototype !== false) {
       etat.fin = 'declencheur'; etat.actions = 0; r.declencheur = true; return r;
     }
+    if (moment(etat).id === 'nuit' && etat.combat && o.prototype !== false) {
+      etat.fin = 'scene'; etat.actions = 0; r.finScene = true; return r;   // le prototype s'arrête après la nuit
+    }
     if (moment(etat).id === 'nuit') {
       etat.jour++; etat.moment = 0; r.nouveauJour = true; r.repos = !o.veille;
     } else {
@@ -88,6 +97,14 @@
     }
     etat.actions = ACTIONS_PAR_MOMENT; etat.scene = null; etat.gratuits = 0; etat.fin = null;
     return r;
+  }
+
+  /* Après la bagarre : la nuit tombe sur l'auberge, 3 actions pour souffler, interroger, chercher. */
+  function apresCombat(etat, fin) {
+    etat.combat = fin === 'defaite' ? 'defaite' : 'victoire';
+    etat.moment = MOMENTS.findIndex(m => m.id === 'nuit');
+    etat.actions = ACTIONS_PAR_MOMENT; etat.scene = null; etat.gratuits = 0; etat.fin = null;
+    etat.lieu = 'auberge'; etat.enAttente = null;
   }
 
   /* L'image du lieu, choisie par le code d'après le lieu et le moment. */
@@ -100,7 +117,7 @@
 
   /* ---------- le contrat avec l'IA ---------- */
   /* Vérifie et nettoie une réponse du MJ. competences = ids autorisés.
-     attendu : 'test' (réponse à un texte libre : l'IA peut demander un test) ou 'recit'. */
+     attendu : 'test' (réponse à un texte libre : l'IA peut demander un test), 'recit', ou 'fin' (la scène finit : pas de choix). */
   function valider(rep, competences, attendu) {
     const erreurs = [];
     if (!rep || typeof rep !== 'object' || Array.isArray(rep)) return { ok: false, erreurs: ['pas un objet JSON'] };
@@ -141,7 +158,9 @@
         test: normTest(c.test)
       };
     }).filter(Boolean);
-    if (!out.test && out.choix.length === 0) erreurs.push('aucun choix');
+    if (attendu === 'fin') out.choix = [];
+    else if (!out.test && out.choix.length === 0) erreurs.push('aucun choix');
+    out.resume = (Array.isArray(rep.resume) ? rep.resume : []).map(l => texte(l, 160)).filter(Boolean).slice(0, RESUME_MAX);
 
     out.pnj = (Array.isArray(rep.pnj) ? rep.pnj : []).slice(0, 4).map(p => {
       if (!p || typeof p !== 'object') return null;
@@ -184,6 +203,7 @@
         if (fiche.souvenirs.length > SOUVENIRS_MAX) fiche.souvenirs.splice(0, fiche.souvenirs.length - SOUVENIRS_MAX);
       }
     });
+    if (rep.resume && rep.resume.length) etat.resume = rep.resume.slice(0, RESUME_MAX);
     etat.choix = rep.choix;
   }
 
@@ -245,6 +265,16 @@ RÈGLES DU FORMAT :
     }).join('\n');
   }
 
+  /* Après la bagarre : ce que l'IA sait (et ne doit pas inventer) des brigands. */
+  function apresBagarre(etat) {
+    const issue = etat.combat === 'victoire' ? 'les héros ont gagné' : 'les héros ont perdu, assommés';
+    const secret = SCENARIO.cherchent || SCENARIO.indice
+      ? `CE QUE LES AUTEURS ONT ÉCRIT (à faire découvrir peu à peu, seulement si les héros cherchent) :${SCENARIO.cherchent ? ` les brigands cherchaient ${SCENARIO.cherchent}.` : ''}${SCENARIO.indice ? ` L'indice : ${SCENARIO.indice}.` : ''}`
+      : `CE QUE CHERCHAIENT LES BRIGANDS ET L'INDICE QU'ILS LAISSENT : pas encore écrits par les auteurs. N'invente ni l'un ni l'autre : un brigand interrogé se tait, ment grossièrement ou s'évanouit ; une fouille ne trouve que des choses banales (quelques pièces, un couteau, une flasque). Tu peux montrer que l'aubergiste en sait un peu plus qu'il ne le dit.`;
+    return `LA BAGARRE A EU LIEU : ${issue}. Les brigands n'ont tué personne. Les brigands hors de combat restent dans la salle (ligotés si les héros ont gagné) ; ceux qui ont fui sont partis dans la nuit.\n${secret}`;
+  }
+  const RESUME = `"resume" : un tableau de ${RESUME_MAX} lignes au plus qui résume TOUTE la partie depuis l'ouverture, pour le carnet des joueurs (une ligne = un moment marquant, au passé composé, 15 mots au plus, sans rien inventer).`;
+
   /* entree = { type: 'ouverture' | 'action' | 'resultat' | 'moment' | 'declencheur', texte, choix, resultat, joueurs } */
   /* fiche : la fiche du héros (solo) ou la liste des fiches (à plusieurs) ; entree.par : le nom du héros qui agit. */
   function prompt(etat, fiche, entree, competences) {
@@ -262,7 +292,9 @@ RÈGLES DU FORMAT :
         (etat.scene ? ` Scène en cours : ${etat.scene.avec ? 'avec ' + etat.scene.avec : 'sans interlocuteur'}, ${SUITES_MAX - etat.scene.echanges} échange(s) gratuit(s) restant(s).` : ' Pas de scène en cours.'),
       etat.faits.length ? `LE CARNET :\n${etat.faits.slice(-FAITS_MAX).map(f => `- ${f.texte}`).join('\n')}` : '',
       etat.histoire.length ? `LES DERNIERS TOURS :\n${etat.histoire.map(h => `- tour ${h.tour}${h.action ? ` · le joueur : ${h.action}` : ''}${h.test ? ` · test ${h.test}` : ''} · récit : ${h.recit}`).join('\n')}` : '',
-      `CE QUI SE PRÉPARE (secret, ne le dis pas) : à la fin de la soirée, des brigands entreront dans l'auberge ; c'est le code qui le déclenche, pas toi. Tu peux faire monter une tension discrète (un homme encapuchonné seul au fond, qui fixe la porte et ne touche pas à sa bière), sans rien révéler.`,
+      etat.combat ? apresBagarre(etat)
+        : `CE QUI SE PRÉPARE (secret, ne le dis pas) : à la fin de la soirée, des brigands entreront dans l'auberge ; c'est le code qui le déclenche, pas toi. Tu peux faire monter une tension discrète (un homme encapuchonné seul au fond, qui fixe la porte et ne touche pas à sa bière), sans rien révéler.`,
+      etat.resume && etat.resume.length ? `LE RÉSUMÉ DE LA PARTIE (écrit par toi plus tôt) :\n${etat.resume.map(l => `- ${l}`).join('\n')}` : '',
       PALIERS,
       FORMAT.replace('%COMPETENCES%', competences.join(', '))
     ];
@@ -281,7 +313,12 @@ RÈGLES DU FORMAT :
       const r = entree.resultat;
       tache = `TÂCHE : ${qui} a voulu « ${texte(entree.texte, 300)} ». Le code a lancé le dé : test de ${r.competence}, palier ${r.palier.toUpperCase()} (dé ${r.de} + ${r.bonus} = ${r.total}, DD ${r.dd}). Raconte l'issue selon ce palier, puis propose 3 nouveaux choix. "test" : null.`;
     } else if (entree.type === 'moment') {
-      tache = `TÂCHE : le temps a passé, c'est maintenant le moment « ${m.nom.toLowerCase()} » du jour ${etat.jour}. Décris le changement (lumière, monde, ambiance) et propose 3 choix. "scene" : {"type": "gratuit", "avec": null, "lieu": "${etat.lieu}"}.`;
+      tache = `TÂCHE : le temps a passé, c'est maintenant le moment « ${m.nom.toLowerCase()} » du jour ${etat.jour}. Décris le changement (lumière, monde, ambiance) et propose 3 choix. "scene" : {"type": "gratuit", "avec": null, "lieu": "${etat.lieu}"}. ${RESUME}`;
+    } else if (entree.type === 'epilogue') {
+      tache = `TÂCHE : la bagarre vient de finir (${etat.combat === 'victoire' ? 'VICTOIRE' : 'DÉFAITE'}). Bilan du code : ${texte(entree.bilan, 400)}${entree.recit ? `\nLa fin du combat a déjà été racontée ainsi : « ${texte(entree.recit, 700)} ». Ne la répète pas : enchaîne.` : ''}
+Raconte l'après, en 2 ou 3 paragraphes : la salle qui se remet, l'aubergiste, ce que deviennent les brigands à terre${etat.combat === 'defaite' ? ' (les héros se réveillent plus tard, soignés par l\'aubergiste ; les brigands sont partis)' : ''}. La nuit tombe : l'auberge se vide. Propose 3 choix pour la nuit (par exemple interroger un brigand, parler à l'aubergiste, fouiller, se reposer). "scene" : {"type": "gratuit", "avec": null, "lieu": "auberge"}. Mets à jour la mémoire des PNJ qui ont vu la bagarre ("pnj"). "fait" : une ligne sur l'issue de la bagarre. ${RESUME}`;
+    } else if (entree.type === 'finale') {
+      tache = `TÂCHE : la nuit s'achève et la soirée du prototype se termine ici. Écris la fin de la scène en 2 courts paragraphes (le calme revient, ${groupe ? 'les héros vont' : 'le héros va'} dormir ; une note d'attente pour la suite, sans rien inventer de ce qui n'est pas écrit). "choix" : []. "scene" : {"type": "gratuit", "avec": null, "lieu": "auberge"}. Mets à jour la mémoire des PNJ ("pnj") avec ce qu'ils retiendront de la soirée. ${RESUME}`;
     } else if (entree.type === 'declencheur') {
       const n = entree.joueurs || 1;
       const nb = n <= 1 ? '2 bandits' : n === 2 ? '3 bandits' : n === 3 ? '3 bandits et leur chef' : '4 bandits et leur chef';
@@ -292,7 +329,7 @@ RÈGLES DU FORMAT :
   }
 
   const API = { MOMENTS, ACTIONS_PAR_MOMENT, SUITES_MAX, GRATUITS_MAX, PNJ_DEPART,
-    creer, moment, cout, depenser, passer, image, valider, noter, prompt, cle };
+    RESUME_MAX, SCENARIO, creer, moment, cout, depenser, passer, apresCombat, image, valider, noter, prompt, cle };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else racine.Partie = API;
 })(typeof window !== 'undefined' ? window : this);

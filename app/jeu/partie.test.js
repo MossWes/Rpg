@@ -132,4 +132,46 @@ test('le prompt contient le héros, le moment, les paliers et la tâche', () => 
   assert.ok(d.includes('2 bandits'));
 });
 
+/* ---------- étape 7 : la fin de soirée ---------- */
+test('après la bagarre : la nuit, 3 actions, puis la soirée finit', () => {
+  const e = P.creer();
+  e.fin = 'declencheur'; e.brigands = true; e.actions = 0;
+  P.apresCombat(e, 'victoire');
+  assert.strictEqual(P.moment(e).id, 'nuit');
+  assert.strictEqual(e.actions, 3); assert.strictEqual(e.fin, null); assert.strictEqual(e.combat, 'victoire');
+  assert.strictEqual(P.image(e), 'auberge-nuit');
+  e.actions = 0; e.fin = 'moment';
+  const r = P.passer(e);
+  assert.ok(r.finScene); assert.strictEqual(e.fin, 'scene'); assert.strictEqual(e.jour, 1);
+  const f = P.creer({ moment: 'nuit' });   // sans bagarre, la nuit mène au jour suivant
+  assert.ok(P.passer(f).nouveauJour);
+});
+test('le résumé roulant : 10 lignes au plus, gardé dans l\'état', () => {
+  const e = P.creer();
+  const v = P.valider({ recit: 'La nuit tombe.', choix: ['Dormir', 'Veiller', 'Fouiller'], resume: Array.from({ length: 14 }, (_, i) => 'ligne ' + i) }, COMPS, 'recit');
+  assert.ok(v.ok); assert.strictEqual(v.rep.resume.length, 10);
+  P.noter(e, null, v.rep, null);
+  assert.strictEqual(e.resume.length, 10);
+  const sans = P.valider({ recit: 'Encore.', choix: ['A', 'B', 'C'] }, COMPS, 'recit');
+  P.noter(e, null, sans.rep, null);
+  assert.strictEqual(e.resume.length, 10, 'une réponse sans résumé garde l\'ancien');
+});
+test('la finale se passe de choix', () => {
+  assert.ok(P.valider({ recit: 'Le calme revient.', choix: [] }, COMPS, 'fin').ok);
+  assert.ok(!P.valider({ recit: 'Le calme revient.', choix: [] }, COMPS, 'recit').ok);
+  assert.deepStrictEqual(P.valider({ recit: 'Fin.', choix: ['A', 'B', 'C'] }, COMPS, 'fin').rep.choix, []);
+});
+test('épilogue : l\'IA n\'invente pas l\'indice tant qu\'il n\'est pas écrit', () => {
+  const h = { nom: 'Borin', peuple: 'nain', classe: 'guerrier', historique: 'garde', style: 'defense',
+    base: R.repartitionConseillee('guerrier'), competencesClasse: ['perception', 'survie'], competencesLibres: [] };
+  const e = P.creer(); P.apresCombat(e, 'victoire');
+  const p = P.prompt(e, R.calculer(h), { type: 'epilogue', bilan: 'Bandit 1 hors de combat', recit: 'Le dernier bandit s\'effondre.' }, COMPS);
+  ['VICTOIRE', 'Bandit 1 hors de combat', 'Ne la répète pas', 'N\'invente ni l\'un ni l\'autre', '"resume"', 'nuit'].forEach(s => assert.ok(p.includes(s), 'manque : ' + s));
+  assert.ok(!p.includes('CE QUI SE PRÉPARE'), 'plus de secret sur les brigands après la bagarre');
+  P.SCENARIO.indice = 'INDICE DE TEST';
+  assert.ok(P.prompt(e, R.calculer(h), { type: 'choix', texte: 'Fouiller' }, COMPS).includes('INDICE DE TEST'));
+  P.SCENARIO.indice = null;
+  assert.ok(P.prompt(e, R.calculer(h), { type: 'finale' }, COMPS).includes('"choix" : []'));
+});
+
 console.log(`\n${ok} tests réussis`);

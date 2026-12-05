@@ -107,6 +107,17 @@ function afficherChoix() {
       return;
     }
   }
+  if (partie.fin === 'scene') {
+    boutons(`<p class="info">La soirée est finie : le carnet la résume. La suite (la journée en ville) viendra plus tard.</p><button type="button" class="grand" id="b-carnet-fin">Ouvrir le carnet</button>${invite() ? '' : '<button type="button" id="b-rejouer">Rejouer la soirée</button>'}`);
+    $('b-carnet-fin').onclick = carnet;
+    if ($('b-rejouer')) $('b-rejouer').onclick = recommencer;
+    return;
+  }
+  if (partie.epilogue) {
+    boutons(`<button type="button" class="grand" id="b-epilogue">La nuit tombe sur l'auberge…</button>`);
+    $('b-epilogue').onclick = () => geste({ type: 'epilogue' });
+    return;
+  }
   if (partie.fin === 'declencheur' && !partie.brigands) {
     boutons(`<button type="button" class="grand" id="b-brigands">La porte s'ouvre…</button>`);
     $('b-brigands').onclick = () => geste({ type: 'brigands' });
@@ -153,7 +164,7 @@ async function demander(entree) {
   if (occupe || !sample) return;
   occupe = true; derniere = { entree };
   maj();
-  const attendu = entree.type === 'action' ? 'test' : 'recit';
+  const attendu = entree.type === 'action' ? 'test' : entree.type === 'finale' ? 'fin' : 'recit';
   if (entree.par && multi()) entree = Object.assign({}, entree, { parId: entree.par, par: nomDe(entree.par) });
   let rep;
   try {
@@ -195,6 +206,8 @@ function appliquer(entree, rep) {
   recit(rep.recit);
   P.noter(partie, entree.texte ? (entree.par && multi() ? entree.par + ' : ' : '') + entree.texte : null, rep, entree.resultat || null);
   if (entree.type === 'declencheur') { partie.fin = 'declencheur'; partie.brigands = true; }
+  if (entree.type === 'epilogue') delete partie.epilogue;
+  if (entree.type === 'finale') { partie.fin = 'scene'; partie.choix = []; }
   maj();
 }
 
@@ -223,6 +236,7 @@ function executer(g, par) {
   if (g.type === 'commencer' && partie.tour === 0) return demander({ type: 'ouverture' });
   if (g.type === 'brigands' && partie.fin === 'declencheur' && !partie.brigands) return demander({ type: 'declencheur', joueurs: T.joueurs().length });
   if (g.type === 'suite' && partie.fin === 'moment') return finMoment();
+  if (g.type === 'epilogue' && partie.epilogue) return demander(Object.assign({ type: 'epilogue' }, partie.epilogue));
   if (g.type === 'passer' && partie.tour > 0 && !partie.fin && !partie.enAttente) {
     partie.actions = 0; partie.fin = 'moment';
     ligne(multi() ? `${nomDe(par)} propose de laisser filer le temps.` : 'Tu laisses filer le temps.', 'note');
@@ -266,7 +280,10 @@ function resoudreDe(par, deRecu) {
 function finMoment() {
   if (occupe) return;
   const r = P.passer(partie);
-  if (r.declencheur) {
+  if (r.finScene) {
+    ligne('— Le jour va se lever : la soirée s\'achève —', 'note');
+    demander({ type: 'finale' });
+  } else if (r.declencheur) {
     ligne('— La porte de l\'auberge s\'ouvre —', 'note');
     demander({ type: 'declencheur', joueurs: T.joueurs().length });
   } else {
@@ -289,6 +306,9 @@ function carnet() {
   const m = P.moment(partie);
   $('k-lieu').textContent = `La ville portuaire, l'auberge du port. Jour ${partie.jour}, ${m.nom.toLowerCase()} : ${partie.actions} action(s) sur ${P.ACTIONS_PAR_MOMENT}.`;
   const faits = ["Arrivée à l'auberge du port.", ...partie.faits.map(f => f.texte)];
+  const res = partie.resume || [];
+  $('k-resume-bloc').hidden = !res.length;
+  $('k-resume').replaceChildren(...res.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
   $('k-faits').replaceChildren(...faits.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
   const statut = { allie: 'allié', neutre: 'neutre', hostile: 'hostile' };
   $('k-pnj').replaceChildren(...Object.values(partie.pnjs).map(p => {
@@ -356,11 +376,15 @@ window.addEventListener('skailand-heros', e => {
 /* La fin du combat (plan-vue.js) : un fait dans le carnet, et la suite. */
 window.addEventListener('skailand-combat-fin', e => {
   if (invite() || !partie || partie.fin !== 'declencheur' || partie.combat) return;
-  partie.combat = e.detail.fin;
+  P.apresCombat(partie, e.detail.fin);
+  partie.choix = [];
+  partie.epilogue = { bilan: e.detail.texte, recit: e.detail.recit || '' };
   partie.faits.push({ tour: partie.tour, jour: partie.jour, moment: P.moment(partie).nom,
     texte: `Bagarre à l'auberge : ${e.detail.fin === 'victoire' ? 'victoire' : 'défaite'} (${e.detail.texte.replace(/\.$/, '')}).` });
   ligne(`— Le combat est fini : ${e.detail.fin === 'victoire' ? 'victoire' : 'défaite'} —`, 'note');
+  if (e.detail.recit) recit(e.detail.recit);
   maj();
+  demander(Object.assign({ type: 'epilogue' }, partie.epilogue));
 });
 window.SkMJ = { sample: () => sample, tier, partie: () => partie };
 

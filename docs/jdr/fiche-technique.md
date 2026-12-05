@@ -199,6 +199,10 @@ Les règles viennent du SRD 5.1 (CC-BY 4.0), qui est le seul à avoir le demi-el
   Elle est envoyée à l'IA quand le PNJ est dans la scène. Pas de recherche par le sens dans le prototype :
   les listes sont courtes.
 - Le carnet s'affiche avec le bouton **Carnet**, comme le « livre de jeu » d'aiga_.
+- **Fait à l'étape 7** : à chaque fin de scène (moment qui passe, après la bagarre, fin de soirée), l'IA réécrit le
+  résumé (10 lignes au plus) et met à jour les souvenirs des PNJ. Après la bagarre, la nuit tombe (image de nuit,
+  3 actions), puis la soirée se ferme. Ce que cherchent les brigands et l'indice sont dans `SCENARIO`
+  (`app/jeu/partie.js`) : vides tant que Greg ne les a pas écrits, et l'IA a ordre de ne pas les inventer.
 
 ## 10. Le multijoueur dans l'artifact
 Fait à l'étape 6 (2026-12-05), dans `app/table.js`.
@@ -236,7 +240,7 @@ Chaque étape se termine par quelque chose qu'on peut ouvrir et tester.
 | 4 | Plan : grille calée, figurines, déplacements | Bouger sa figurine dans l'auberge |
 | 5 | Combat complet contre les brigands (2 en solo) | Gagner ou perdre la bagarre. **Fait le 2026-12-05** : `app/jeu/combat.js` (19 tests), `app/plan-vue.js` |
 | 6 | Multijoueur : hôte, actions des autres, dés visibles par tous | Jouer à deux avec Greg. **Fait le 2026-12-05** : `app/table.js`, testé à deux navigateurs |
-| 7 | Carnet, mémoires, fin de scène | Une soirée complète, de l'ouverture à l'indice |
+| 7 | Carnet, mémoires, fin de scène | Une soirée complète, de l'ouverture à l'indice. **Fait le 2026-12-05, sauf l'indice** : épilogue, nuit, fin de soirée, résumé du carnet (`app/jeu/partie.js`, 21 tests). L'indice attend le lore de Greg (`SCENARIO` dans `partie.js`) |
 | 8 | La journée en ville (après le prototype) : choisir où aller (marché, forge, armurerie, port), boutique | Préparer une mission sur une journée entière |
 
 **Le temps qui avance** (vote du 2026-12-05, `decisions.md`) : 4 moments par jour, 3 actions par moment, une action = une

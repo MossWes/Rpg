@@ -8,6 +8,7 @@ Plan et étapes : `docs/jdr/fiche-technique.md` (partie 12).
 - `regles/regles.js` : le moteur de règles en JS pur (PV, CA, attaques, compétences, vérifications). Tests : `node app/regles/regles.test.js`.
 - `mj.js` : étape 3, le MJ IA en solo (choix, texte libre, lancer du d20, pastilles d'actions, carnet). L'IA est le Claude du joueur (capacité `sample`).
 - `jeu/partie.js` : l'état de la partie, le temps qui avance (3 actions par moment), le prompt du MJ et la vérification de ses réponses (JSON). Tests : `node app/jeu/partie.test.js`.
+  Étape 7 : après la bagarre, l'épilogue (l'IA enchaîne sur la fin du combat), la nuit (3 actions), puis la fin de soirée ; l'IA tient un résumé de 10 lignes affiché dans le carnet. `SCENARIO` (ce que cherchent les brigands, l'indice) est vide tant que Greg ne l'a pas écrit : l'IA a ordre de ne pas l'inventer.
 - `regles/des.js` : les tests au dé en 5 paliers.
 - `plan-vue.js` : étapes 4 et 5, le plan de l'auberge à l'écran, la figurine, les cases atteignables et le déplacement au doigt (zoom sur téléphone).
 - `jeu/plan.js` : le moteur de la grille (cases atteignables, chemin, escalier, galerie). Tests : `node app/jeu/plan.test.js`.
