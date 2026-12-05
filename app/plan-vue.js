@@ -352,11 +352,11 @@ ${opts}
 Réponds en JSON uniquement :
 {"ordres": [{"brigand": "b1", "tactique": "frapper"}], "recit": "une ou deux phrases au présent, en français : ce que les brigands tentent (un geste, un cri). Ne dis PAS si leurs coups touchent : les dés le diront."}`;
 }
-async function demanderIA(prompt, ms) {
+async function demanderIA(prompt, ms, narrateur) {
   const mj = window.SkMJ, s = mj && mj.sample();
   if (!s) return null;
   try {
-    return await Promise.race([s.json(prompt, { modelTier: mj.tier(), cache: false }), new Promise((_, ko) => setTimeout(() => ko({ code: 'delai' }), ms))]);
+    return await Promise.race([mj.appel(prompt, !!narrateur), new Promise((_, ko) => setTimeout(() => ko({ code: 'delai' }), ms))]);
   } catch (e) { console.warn('IA combat :', e); return null; }
 }
 async function tourBrigands() {
@@ -385,7 +385,7 @@ async function conclure() {
 ${plusieurs ? 'Les héros' : 'Le héros'} : ${hs.join(' ; ')}. Résultat : ${c.fin === 'victoire' ? 'VICTOIRE' : plusieurs ? 'DÉFAITE : les héros sont assommés' : 'DÉFAITE : le héros est assommé'}.
 Bilan : ${texteBilan()}
 Raconte les dernières secondes du combat en 2 ou 3 phrases au présent, en français, ${plusieurs ? 'au « vous »' : 'au « tu »'}, sans inventer de nom propre et sans aller plus loin (la suite sera racontée après).
-Réponds en JSON uniquement : {"recit": "..."}`, 15000);
+Réponds en JSON uniquement : {"recit": "..."}`, 40000, true);
     arbitreOccupe = false;
     if (c !== combat) return;
     c.recitFin = rep && typeof rep.recit === 'string' ? rep.recit.trim().slice(0, 700) : '';

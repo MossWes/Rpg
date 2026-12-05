@@ -49,7 +49,42 @@ function nouvelle(heroId) {
 function fiches() { return T.joueurs().map(j => R.calculer(j.heros)); }
 function ficheDe(heroId) { const h = T.heros(heroId) || window.SkHeros.actif(); return R.calculer(h); }
 const nomDe = heroId => ficheDe(heroId).nom || 'Un héros';
-function tier() { try { return localStorage.getItem(CLE_TIER) === 'default' ? 'default' : 'quick'; } catch (e) { return 'quick'; } }
+/* Le narrateur : le meilleur modèle Claude par défaut (Opus), via le compte de l'hôte (capacité sample).
+   Si Opus n'est pas disponible pour ce compte, Claude prend le meilleur palier qu'il peut (modelTier complex). */
+function tier() { try { const v = localStorage.getItem(CLE_TIER); return v === 'quick' || v === 'default' || v === 'meilleur' ? v : 'vps'; } catch (e) { return 'vps'; } }
+function reglages() {
+  const t = tier();
+  return t === 'meilleur' || t === 'vps' ? { model: 'claude-opus-5-5', modelTier: 'complex', effort: 'medium' } : { modelTier: t };
+}
+/* Le narrateur du VPS : un connecteur MCP de l'hôte (serveur/narrateur dans le dépôt), qui fait raconter un modèle Ollama.
+   S'il ne répond pas, Claude prend le relais (Opus) et une note le dit. */
+const MCP_SERVEUR = 'Skailand narrateur';
+let mcp, secours = false;
+function jsonDe(texte) {
+  const t = String(texte || '').replace(/^\s*```(?:json)?/i, '').replace(/```\s*$/, '');
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a < 0 || b < a) throw { code: 'format', message: 'pas de JSON' };
+  return JSON.parse(t.slice(a, b + 1));
+}
+async function viaVPS(prompt) {
+  if (mcp === undefined) { try { mcp = await window.claude?.use?.('mcp'); } catch (e) { mcp = null; } }
+  if (!mcp) throw { code: 'mcp_absent' };
+  const r = await mcp.callTool(MCP_SERVEUR, 'narrer', { prompt, json: true });
+  const p = r && r.payload !== undefined ? r.payload : r;
+  const texte = typeof p === 'string' ? p
+    : p && typeof p.texte === 'string' ? p.texte
+    : p && p.structuredContent && typeof p.structuredContent.texte === 'string' ? p.structuredContent.texte
+    : p && Array.isArray(p.content) ? p.content.map(c => c && c.text || '').join('') : '';
+  return jsonDe(texte);
+}
+/* Un appel à l'IA, pour le récit (narrateur : true) ou pour la tactique des brigands (narrateur : false, rapide). */
+async function appel(prompt, narrateur) {
+  if (tier() === 'vps') {
+    try { const v = await viaVPS(prompt); secours = false; return v; }
+    catch (e) { console.warn('Narrateur du VPS :', e); secours = true; }
+  }
+  return sample.json(prompt, Object.assign(narrateur ? reglages() : { modelTier: 'quick' }, { cache: false }));
+}
 
 /* ---------- l'affichage ---------- */
 function ligne(t, c, par) { const l = { c: c || '', t }; if (par) l.par = par; journal.push(l); afficherLigne(l); }
@@ -169,7 +204,9 @@ async function demander(entree) {
   let rep;
   try {
     const f = multi() ? fiches() : ficheDe(moi());
-    const brut = await sample.json(P.prompt(partie, f, entree, COMPS), { modelTier: tier(), cache: false });
+    const avant = secours;
+    const brut = await appel(P.prompt(partie, f, entree, COMPS), true);
+    if (secours && !avant) ligne("Le narrateur du VPS ne répond pas : Claude prend le relais. Vérifie le connecteur « Skailand narrateur ».", 'note');
     const v = P.valider(brut, COMPS, attendu);
     if (!v.ok) throw { code: 'format', message: v.erreurs.join(', ') };
     rep = v.rep;
@@ -386,7 +423,7 @@ window.addEventListener('skailand-combat-fin', e => {
   maj();
   demander(Object.assign({ type: 'epilogue' }, partie.epilogue));
 });
-window.SkMJ = { sample: () => sample, tier, partie: () => partie };
+window.SkMJ = { sample: () => sample, tier, reglages, appel, partie: () => partie };
 
 charger(window.SkHeros.actif().id);
 toutLeRecit();

@@ -1,0 +1,21 @@
+# Le narrateur de Sk'AI_Land, derrière le Traefik du VPS. Tout se règle dans .env (voir .env.exemple).
+# Aucun port ouvert directement : on passe par Traefik (HTTPS).
+services:
+  narrateur:
+    build: .
+    container_name: skailand-narrateur
+    restart: unless-stopped
+    env_file: .env
+    networks: [hermes]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${RESEAU}
+      - traefik.http.routers.skailand-narrateur.rule=Host(`${DOMAINE}`)
+      - traefik.http.routers.skailand-narrateur.entrypoints=${TRAEFIK_ENTREE}
+      - traefik.http.routers.skailand-narrateur.tls=true
+      - traefik.http.routers.skailand-narrateur.tls.certresolver=${TRAEFIK_CERT}
+      - traefik.http.services.skailand-narrateur.loadbalancer.server.port=8080
+networks:
+  hermes:
+    external: true
+    name: ${RESEAU}

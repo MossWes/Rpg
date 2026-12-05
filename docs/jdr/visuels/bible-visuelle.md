@@ -2,6 +2,7 @@
 
 > Créée le 2026-12-04. Chaque image gardée devient une **référence** : les images plus précises doivent la respecter.
 > Images dans `essais/`. Si on change une référence, on met cette fiche à jour en même temps.
+> Les prompts des images qui restent à faire : `prompts-images.md`.
 
 ## La méthode (à chaque nouvelle image)
 1. **Chaque image a un parent** : monde → région → ville → port / rue → auberge → plan de l'auberge.

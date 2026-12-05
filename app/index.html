@@ -341,8 +341,8 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
     <p>Prototype « Une soirée à l'auberge », étape 7 : la soirée complète, de l'ouverture à la nuit. Par Wesley et Greg, avec Claude. Nom provisoire.</p>
     <div class="reglage">
       <label for="mj-tier"><b>Le narrateur</b></label>
-      <select id="mj-tier"><option value="quick">Rapide (conseillé) : répond en quelques secondes</option><option value="default">Soigné : plus riche, mais plus lent</option></select>
-      <span class="mut">Le narrateur est le Claude de ton compte : il utilise ton quota Claude.</span>
+      <select id="mj-tier"><option value="vps">Mon VPS : Ollama (stable, sans quota Claude)</option><option value="meilleur">Claude Opus : le plus riche, pour tester (10 à 30 s par tour)</option><option value="default">Équilibré : bon et plus rapide</option><option value="quick">Rapide : quelques secondes</option></select>
+      <span class="mut">Le narrateur tourne chez l'hôte. « Mon VPS » passe par le connecteur « Skailand narrateur » (à ajouter une fois dans claude.ai) ; s'il ne répond pas, Claude Opus prend le relais. Les options Claude utilisent le quota Claude de l'hôte.</span>
     </div>
     <div class="reglage"><button type="button" id="b-recommencer">Recommencer la soirée</button></div>
     <div class="reglage"><button type="button" id="b-plan-essai">Essayer le combat</button><span class="mut">La bagarre contre les brigands, sans rejouer la soirée.</span></div>
