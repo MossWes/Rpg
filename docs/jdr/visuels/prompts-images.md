@@ -7,7 +7,7 @@
 > (remplace `xx` par le jour). Pour le jeu, les figurines doivent avoir un **fond transparent** (PNG avec canal alpha, ni blanc ni damier) : chaque prompt de figurine le répète.
 
 **Ordre conseillé** : A (le combat a besoin des brigands), puis F (le chapitre 1 : le vieux, le parchemin, la fête), puis B1 à B7, puis C, puis D (étape 8). E plus tard.
-**Total** : 41 images (mis à jour le 2026-12-11). **Faites : 18** (A1 à A6, F1, F2, F3, B1 à B3 complets). **À refaire : 0**. **À faire : 23**.
+**Total** : 41 images (mis à jour le 2026-12-11). **Faites : 21** (A1 à A6, F1, F2, F3, B1 à B4 complets). **À refaire : 0**. **À faire : 20**.
 Chaque prompt a une ligne **Statut**. Les portraits de héros gardent la bordure de parchemin brûlé et ont chacun un fond propre au personnage ; les figurines des héros suivants prennent comme référence le guerrier humain (même socle et même angle).
 
 ## A. La bagarre de l'auberge (pour le jeu tout de suite)
@@ -249,7 +249,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### B4a · Halfeline roublarde : portrait
-- **Statut** : à faire
+- **Statut** : fait — rangé `essais/2026-12-11-halfeline-roublarde-portrait.png`
 - **Fichier** : `2026-12-xx-halfeline-roublarde-portrait.png`
 - **Joindre** : `2026-12-11-naine-clerc-portrait.png`
 
@@ -261,7 +261,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### B4b · Halfeline roublarde : figurine au repos
-- **Statut** : à faire
+- **Statut** : fait — rangé `essais/2026-12-11-halfeline-roublarde-figurine.png`, transparent
 - **Fichier** : `2026-12-xx-halfeline-roublarde-figurine.png`
 - **Joindre** : le portrait que tu viens de faire + `2026-12-11-humain-guerrier-figurine.png`
 
@@ -273,7 +273,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### B4c · Halfeline roublarde : figurine en combat
-- **Statut** : à faire
+- **Statut** : fait — rangé `essais/2026-12-11-halfeline-roublarde-figurine-combat.png`, transparent ; la figurine en combat porte un bouclier rond, pas demandé dans le prompt
 - **Fichier** : `2026-12-xx-halfeline-roublarde-figurine-combat.png`
 - **Joindre** : la figurine au repos que tu viens de faire + `2026-12-11-humain-guerrier-figurine-combat.png`
 
