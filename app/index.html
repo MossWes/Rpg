@@ -113,6 +113,7 @@ form{display:flex;gap:6px;padding:6px 12px 12px}
 .pion.ennemi{background:#3a1410;border:3px solid #c0392b;color:#f6d5cf}
 .pion.heros{background:var(--c);border:3px solid var(--gold);color:#fff3dc}
 .fig{position:absolute;width:6.55%;aspect-ratio:1;transition:left .16s linear,top .16s linear;filter:drop-shadow(0 0 2px #f3cf6a) drop-shadow(0 0 4px #f3cf6a) drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.objet-img{display:block;width:100%;max-width:420px;margin:6px 0;border-radius:8px;border:1px solid var(--bord,#4a3a28)}
 .fig img{width:100%;height:100%;display:block}
 .fig.ennemi{filter:drop-shadow(0 0 2px #c0392b) drop-shadow(0 0 4px #c0392b) drop-shadow(0 3px 4px rgba(0,0,0,.6))}
 .fig .num{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);font:700 clamp(8px,1.3cqw,14px) "Alegreya SC",Georgia,serif;background:#3a1410;color:#f6d5cf;border:1px solid #c0392b;border-radius:8px;padding:0 4px;line-height:1.3}
@@ -385,7 +386,7 @@ const CARTE = [
 const $ = id => document.getElementById(id);
 
 /* précharge les images */
-['auberge-matin','auberge-apres-midi','auberge-soiree','auberge-nuit', ...CARTE.map(c=>c.img)].forEach(n => { const i = new Image(); i.src = `images/${n}.webp`; });
+['auberge-matin','auberge-apres-midi','auberge-soiree','auberge-nuit','fete','parchemin', ...CARTE.map(c=>c.img)].forEach(n => { const i = new Image(); i.src = `images/${n}.webp`; });
 
 let visible = 'img-a';
 function montrerImage(nom){

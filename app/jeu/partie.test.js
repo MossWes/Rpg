@@ -258,7 +258,7 @@ test('la rumeur ne se déclenche ni le soir de la bagarre ni à la fête', () =>
 test('la fête : sur la place, silhouette, 3 façons d\'agir, rien révélé', () => {
   const e = jouerChapitre(); P.passer(e); P.passer(e); P.passer(e);
   P.debutMoment(e);
-  assert.strictEqual(P.moment(e).id, 'soiree'); assert.strictEqual(e.lieu, 'rue'); assert.strictEqual(P.image(e), 'rue-soir');
+  assert.strictEqual(P.moment(e).id, 'soiree'); assert.strictEqual(e.lieu, 'rue'); assert.strictEqual(P.image(e), 'fete');
   const p = P.prompt(e, fiche, { type: 'moment' }, COMPS);
   ['fête de l\'oiseau doré', 'cape brodée', 'pas la démarche du seigneur', 'discrétion, DD 14', 'tu ne le dis pas'].forEach(x => assert.ok(p.includes(x), 'manque : ' + x));
   sansSecret(p, 'fête');
@@ -278,6 +278,13 @@ test('un parchemin dans les objets survit à la sauvegarde (JSON)', () => {
   const copie = JSON.parse(JSON.stringify(e));
   assert.strictEqual(copie.objets[0].id, 'parchemin');
   assert.strictEqual(copie.chapitre, true);
+});
+
+test("la fête a son image le soir du jour 2, le parchemin a la sienne", () => {
+  const e = jouerChapitre(); e.jour = 2; e.moment = 2; e.lieu = 'rue';
+  assert.strictEqual(P.image(e), 'fete');
+  e.moment = 1; assert.strictEqual(P.image(e), 'rue-soir');
+  assert.strictEqual(P.PARCHEMIN.img, 'parchemin');
 });
 
 console.log(`\n${ok} tests réussis`);

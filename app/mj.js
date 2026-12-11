@@ -350,7 +350,7 @@ function carnet() {
   const faits = ["Arrivée à l'auberge du port.", ...partie.faits.map(f => f.texte)];
   const objets = partie.objets || [];
   $('k-objets-bloc').hidden = !objets.length;
-  $('k-objets').replaceChildren(...objets.map(o => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = o.nom; li.append(b, ' : ' + o.desc); return li; }));
+  $('k-objets').replaceChildren(...objets.map(o => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = o.nom; li.append(b, ' : ' + o.desc); if (o.img) { const a = document.createElement('a'); a.href = `images/${o.img}.webp`; a.target = '_blank'; a.rel = 'noopener'; const im = document.createElement('img'); im.src = `images/${o.img}.webp`; im.alt = o.nom; im.className = 'objet-img'; a.append(im); li.append(a); } return li; }));
   const res = partie.resume || [];
   $('k-resume-bloc').hidden = !res.length;
   $('k-resume').replaceChildren(...res.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));

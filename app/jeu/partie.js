@@ -127,7 +127,7 @@
 
   /* Ce que le code écrit tout seul quand un moment du lendemain commence (l'IA le raconte, mais ne le décide pas).
      Renvoie { fait, objet } ou null. Le lieu des moments est fixé ici. */
-  const PARCHEMIN = { id: 'parchemin', nom: 'Le parchemin ancien',
+  const PARCHEMIN = { id: 'parchemin', nom: 'Le parchemin ancien', img: 'parchemin',
     desc: "Des lignes d'une écriture inconnue et, au centre, un oiseau aux ailes ouvertes qui rappelle le blason de la ville, en plus ancien. Illisible." };
   function debutMoment(etat) {
     if (!etat.chapitre || etat.jour < 2) return null;
@@ -159,7 +159,7 @@
   /* L'image du lieu, choisie par le code d'après le lieu et le moment. */
   function image(etat) {
     const m = moment(etat).id;
-    if (etat.lieu === 'rue') return m === 'nuit' ? 'rue-nuit' : 'rue-soir';
+    if (etat.lieu === 'rue') return m === 'nuit' ? 'rue-nuit' : (etat.chapitre && etat.jour >= 2 && m === 'soiree') ? 'fete' : 'rue-soir';
     if (etat.lieu === 'port') return 'port';
     return 'auberge-' + m;
   }
