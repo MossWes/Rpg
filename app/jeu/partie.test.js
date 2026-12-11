@@ -133,8 +133,8 @@ test('le prompt contient le héros, le moment, les paliers et la tâche', () => 
 });
 
 /* ---------- étape 7 : la fin de soirée ---------- */
-test('après la bagarre : la nuit, 3 actions, puis la soirée finit', () => {
-  const e = P.creer();
+test('après la bagarre (sans chapitre) : la nuit, 3 actions, puis la soirée finit', () => {
+  const e = P.creer({ chapitre: false });
   e.fin = 'declencheur'; e.brigands = true; e.actions = 0;
   P.apresCombat(e, 'victoire');
   assert.strictEqual(P.moment(e).id, 'nuit');
@@ -164,6 +164,8 @@ test('la finale se passe de choix', () => {
 test('épilogue : l\'IA n\'invente pas l\'indice tant qu\'il n\'est pas écrit', () => {
   const h = { nom: 'Borin', peuple: 'nain', classe: 'guerrier', historique: 'garde', style: 'defense',
     base: R.repartitionConseillee('guerrier'), competencesClasse: ['perception', 'survie'], competencesLibres: [] };
+  const sauve = Object.assign({}, P.SCENARIO);
+  Object.keys(P.SCENARIO).forEach(k => { P.SCENARIO[k] = null; });
   const e = P.creer(); P.apresCombat(e, 'victoire');
   const p = P.prompt(e, R.calculer(h), { type: 'epilogue', bilan: 'Bandit 1 hors de combat', recit: 'Le dernier bandit s\'effondre.' }, COMPS);
   ['VICTOIRE', 'Bandit 1 hors de combat', 'Ne la répète pas', 'N\'invente ni l\'un ni l\'autre', '"resume"', 'nuit'].forEach(s => assert.ok(p.includes(s), 'manque : ' + s));
@@ -172,6 +174,110 @@ test('épilogue : l\'IA n\'invente pas l\'indice tant qu\'il n\'est pas écrit',
   assert.ok(P.prompt(e, R.calculer(h), { type: 'choix', texte: 'Fouiller' }, COMPS).includes('INDICE DE TEST'));
   P.SCENARIO.indice = null;
   assert.ok(P.prompt(e, R.calculer(h), { type: 'finale' }, COMPS).includes('"choix" : []'));
+  Object.assign(P.SCENARIO, sauve);
+});
+
+/* ---------- le chapitre 1 de Greg : brigands, vieux, parchemin, fête, embarquement ---------- */
+const heros = { nom: 'Borin', peuple: 'nain', classe: 'guerrier', historique: 'garde', style: 'defense',
+  base: R.repartitionConseillee('guerrier'), competencesClasse: ['perception', 'survie'], competencesLibres: [] };
+const fiche = R.calculer(heros);
+const SECRETS = ['sceau', 'entité', 'entite', 'scellé', 'descend', 'seigneur est l\'oiseau', 'hypothèse', 'se cache sous'];
+const sansSecret = (txt, nom) => SECRETS.forEach(w => assert.ok(!txt.toLowerCase().includes(w), `${nom} : « ${w} » ne doit pas fuiter`));
+
+test('le scénario est écrit : les brigands cherchent le vieux, l\'indice est le parchemin', () => {
+  const S = P.SCENARIO;
+  ['cherchent', 'indice', 'brigands', 'prisonniers', 'vieux', 'parchemin'].forEach(k => assert.ok(S[k] && S[k].length > 20, k));
+  assert.ok(S.cherchent.includes('vieux') && S.indice.includes('parchemin') && S.vieux.includes('brume'));
+  assert.ok(P.PNJ_DEPART.vieux && P.PNJ_DEPART.vieux.code === 'P-06');
+});
+test('le prompt de la bagarre contient le scénario et cache le parchemin pour la nuit', () => {
+  const e = P.creer(); P.apresCombat(e, 'victoire');
+  const p = P.prompt(e, fiche, { type: 'choix', texte: 'Interroger un brigand' }, COMPS);
+  ['rescapés de la brume', 'revenu de l\'île', 'perdu leur bateau', 'brume', 'demain matin', 'Ne le décris pas cette nuit'].forEach(x => assert.ok(p.includes(x), 'manque : ' + x));
+  assert.ok(!p.includes('pas encore écrits par les auteurs. N\'invente'), 'plus le texte « rien d\'écrit »');
+  sansSecret(p, 'nuit');
+});
+test('le déclencheur dit qui ils cherchent', () => {
+  const p = P.prompt(P.creer(), fiche, { type: 'declencheur', joueurs: 2 }, COMPS);
+  ['3 bandits', 'rescapés de la brume', 'revenu de l\'île', 'sans le reconnaître'].forEach(x => assert.ok(p.includes(x), 'manque : ' + x));
+  sansSecret(p, 'déclencheur');
+});
+test('le vieux est montré dès la soirée et dès l\'ouverture', () => {
+  const e = P.creer();
+  assert.ok(P.prompt(e, fiche, { type: 'ouverture' }, COMPS).includes('vieil homme aux cheveux blancs'));
+  assert.ok(P.prompt(e, fiche, { type: 'choix', texte: 'Écouter' }, COMPS).includes('« brume »'));
+});
+
+/* Le chapitre de bout en bout, comme mj.js le joue. */
+function jouerChapitre() {
+  const e = P.creer();
+  e.fin = 'declencheur'; e.brigands = true; e.actions = 0;
+  P.apresCombat(e, 'victoire');
+  return e;
+}
+test('chapitre : après la nuit vient le matin du jour 2, avec repos, et non la fin de soirée', () => {
+  const e = jouerChapitre();
+  e.actions = 0; e.fin = 'moment';
+  const r = P.passer(e);
+  assert.ok(r.nouveauJour && r.repos && !r.finScene);
+  assert.deepStrictEqual([e.jour, P.moment(e).id, e.actions, e.fin], [2, 'matin', 3, null]);
+});
+test('le matin : le code met le parchemin dans les objets et dans le carnet, une seule fois', () => {
+  const e = jouerChapitre(); P.passer(e);
+  const r = P.debutMoment(e);
+  assert.strictEqual(r.objet, 'parchemin');
+  assert.strictEqual(e.objets.length, 1);
+  assert.ok(e.objets[0].desc.includes('oiseau aux ailes ouvertes'));
+  assert.ok(e.faits.some(f => f.texte.includes('parchemin ancien')));
+  P.debutMoment(e);
+  assert.strictEqual(e.objets.length, 1, 'pas de doublon');
+  const p = P.prompt(e, fiche, { type: 'moment' }, COMPS);
+  ['LE LENDEMAIN', 'lui avait laissé en gage', 'Elle ne sait pas le lire', 'oiseau aux ailes ouvertes', 'LA BAGARRE DE LA VEILLE'].forEach(x => assert.ok(p.includes(x), 'manque : ' + x));
+  assert.ok(!p.includes('CE QUE LES AUTEURS ONT ÉCRIT'), 'plus la partie « nuit »');
+  sansSecret(p, 'matin');
+});
+test('l\'après-midi : quai ou marché, une rumeur par lieu, une seule fois', () => {
+  const e = jouerChapitre(); P.passer(e); P.debutMoment(e); P.passer(e); P.debutMoment(e);
+  assert.strictEqual(P.moment(e).id, 'apres-midi');
+  const rep = lieu => P.valider({ recit: 'r', choix: ['a', 'b', 'c'], scene: { type: 'nouvelle', avec: null, lieu } }, COMPS, 'recit').rep;
+  const n0 = e.faits.length;
+  P.noter(e, 'Aller au quai', rep('port'), null);
+  assert.strictEqual(e.lieu, 'port'); assert.strictEqual(P.image(e), 'port');
+  assert.strictEqual(e.faits.length, n0 + 1); assert.ok(e.faits[n0].texte.includes('nains du volcan'));
+  P.noter(e, 'Revenir au quai', rep('port'), null);
+  assert.strictEqual(e.faits.length, n0 + 1, 'pas deux fois');
+  P.noter(e, 'Aller au marché', rep('rue'), null);
+  assert.ok(e.faits[n0 + 1].texte.includes('seigneur'));
+  assert.ok(P.prompt(e, fiche, { type: 'choix', texte: 'x' }, COMPS).includes('aller au quai'));
+});
+test('la rumeur ne se déclenche ni le soir de la bagarre ni à la fête', () => {
+  const e = P.creer({ moment: 'apres-midi' });   // jour 1
+  P.noter(e, 'x', P.valider({ recit: 'r', choix: ['a', 'b', 'c'], scene: { type: 'nouvelle', lieu: 'port' } }, COMPS, 'recit').rep, null);
+  assert.strictEqual(e.faits.length, 0);
+});
+test('la fête : sur la place, silhouette, 3 façons d\'agir, rien révélé', () => {
+  const e = jouerChapitre(); P.passer(e); P.passer(e); P.passer(e);
+  P.debutMoment(e);
+  assert.strictEqual(P.moment(e).id, 'soiree'); assert.strictEqual(e.lieu, 'rue'); assert.strictEqual(P.image(e), 'rue-soir');
+  const p = P.prompt(e, fiche, { type: 'moment' }, COMPS);
+  ['fête de l\'oiseau doré', 'cape brodée', 'pas la démarche du seigneur', 'discrétion, DD 14', 'tu ne le dis pas'].forEach(x => assert.ok(p.includes(x), 'manque : ' + x));
+  sansSecret(p, 'fête');
+});
+test('la fête finie : fin de chapitre, jamais de nouveaux brigands', () => {
+  const e = jouerChapitre(); P.passer(e); P.passer(e); P.passer(e); P.debutMoment(e);
+  e.actions = 0; e.fin = 'moment';
+  const r = P.passer(e);
+  assert.ok(r.finScene && r.chapitre && !r.declencheur);
+  assert.strictEqual(e.fin, 'scene'); assert.strictEqual(e.chapitreFini, true);
+  const p = P.prompt(e, fiche, { type: 'finale' }, COMPS);
+  ['embarquement', 'nains du volcan', 'ne savent pas lire', '"choix" : []', '"lieu": "port"'].forEach(x => assert.ok(p.includes(x), 'manque : ' + x));
+  sansSecret(p, 'finale');
+});
+test('un parchemin dans les objets survit à la sauvegarde (JSON)', () => {
+  const e = jouerChapitre(); P.passer(e); P.debutMoment(e);
+  const copie = JSON.parse(JSON.stringify(e));
+  assert.strictEqual(copie.objets[0].id, 'parchemin');
+  assert.strictEqual(copie.chapitre, true);
 });
 
 console.log(`\n${ok} tests réussis`);

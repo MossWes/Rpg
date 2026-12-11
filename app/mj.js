@@ -102,7 +102,8 @@ function recit(texte) { String(texte).split(/\n{2,}|\n/).map(s => s.trim()).filt
 
 function afficherTemps() {
   const m = P.moment(partie);
-  $('titre').textContent = `L'auberge du port · Jour ${partie.jour} · ${m.nom}`;
+  const ou = { auberge: "L'auberge du port", rue: partie.jour >= 2 && m.id === 'soiree' ? "La place de la ville" : 'La rue du port', port: 'Le quai' }[partie.lieu] || "L'auberge du port";
+  $('titre').textContent = `${ou} · Jour ${partie.jour} · ${m.nom}`;
   const pastilles = Array.from({ length: P.ACTIONS_PAR_MOMENT }, (_, i) =>
     `<i class="${i < partie.actions ? 'pleine' : ''}"></i>`).join('');
   $('heures').innerHTML = `<span class="temps" aria-label="${m.nom} : ${partie.actions} action(s) sur ${P.ACTIONS_PAR_MOMENT}">${m.nom}<span class="pastilles">${pastilles}</span></span>` +
@@ -143,7 +144,8 @@ function afficherChoix() {
     }
   }
   if (partie.fin === 'scene') {
-    boutons(`<p class="info">La soirée est finie : le carnet la résume. La suite (la journée en ville) viendra plus tard.</p><button type="button" class="grand" id="b-carnet-fin">Ouvrir le carnet</button>${invite() ? '' : '<button type="button" id="b-rejouer">Rejouer la soirée</button>'}`);
+    const fini = partie.chapitreFini ? "Fin du chapitre 1 : vous embarquez pour le volcan des nains. Le carnet résume l'aventure." : 'La soirée est finie : le carnet la résume.';
+    boutons(`<p class="info">${fini}</p><button type="button" class="grand" id="b-carnet-fin">Ouvrir le carnet</button>${invite() ? '' : '<button type="button" id="b-rejouer">Rejouer depuis le début</button>'}`);
     $('b-carnet-fin').onclick = carnet;
     if ($('b-rejouer')) $('b-rejouer').onclick = recommencer;
     return;
@@ -182,7 +184,8 @@ function afficherChoix() {
   }
   if (partie.fin === 'moment') {
     const soir = P.moment(partie).id === 'soiree';
-    boutons(`<button type="button" class="grand" id="b-suite">${soir ? 'La soirée avance…' : 'Le temps passe…'}</button>`);
+    const texteSuite = soir ? (partie.jour >= 2 ? 'La fête touche à sa fin…' : 'La soirée avance…') : 'Le temps passe…';
+    boutons(`<button type="button" class="grand" id="b-suite">${texteSuite}</button>`);
     $('b-suite').onclick = () => geste({ type: 'suite' });
     return;
   }
@@ -318,7 +321,7 @@ function finMoment() {
   if (occupe) return;
   const r = P.passer(partie);
   if (r.finScene) {
-    ligne('— Le jour va se lever : la soirée s\'achève —', 'note');
+    ligne(r.chapitre ? '— La fête s\'achève : le bateau attend à l\'aube —' : '— Le jour va se lever : la soirée s\'achève —', 'note');
     demander({ type: 'finale' });
   } else if (r.declencheur) {
     ligne('— La porte de l\'auberge s\'ouvre —', 'note');
@@ -326,6 +329,8 @@ function finMoment() {
   } else {
     ligne(`— ${P.moment(partie).nom}${r.nouveauJour ? `, jour ${partie.jour}` : ''} —`, 'note');
     if (r.repos) ligne(multi() ? 'La nuit vous a reposés : PV et sorts reviennent.' : 'La nuit t\'a reposé : PV et sorts reviennent.', 'note');
+    const d = P.debutMoment(partie);
+    if (d && d.objet === 'parchemin') ligne(multi() ? 'Le parchemin ancien est maintenant dans votre carnet.' : 'Le parchemin ancien est maintenant dans ton carnet.', 'note');
     demander({ type: 'moment' });
   }
 }
@@ -341,8 +346,11 @@ function recommencer() {
 /* ---------- le carnet ---------- */
 function carnet() {
   const m = P.moment(partie);
-  $('k-lieu').textContent = `La ville portuaire, l'auberge du port. Jour ${partie.jour}, ${m.nom.toLowerCase()} : ${partie.actions} action(s) sur ${P.ACTIONS_PAR_MOMENT}.`;
+  $('k-lieu').textContent = `La ville portuaire, ${({ auberge: "l'auberge du port", rue: 'la ville', port: 'le quai' })[partie.lieu] || "l'auberge du port"}. Jour ${partie.jour}, ${m.nom.toLowerCase()} : ${partie.actions} action(s) sur ${P.ACTIONS_PAR_MOMENT}.`;
   const faits = ["Arrivée à l'auberge du port.", ...partie.faits.map(f => f.texte)];
+  const objets = partie.objets || [];
+  $('k-objets-bloc').hidden = !objets.length;
+  $('k-objets').replaceChildren(...objets.map(o => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = o.nom; li.append(b, ' : ' + o.desc); return li; }));
   const res = partie.resume || [];
   $('k-resume-bloc').hidden = !res.length;
   $('k-resume').replaceChildren(...res.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
