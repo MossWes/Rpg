@@ -4,7 +4,7 @@
 > https://claude.ai/artifact/HankqmgkkkWybpyCMWKTsV
 > Méthode : `bible-visuelle.md`. Dans ChatGPT, **joins toujours les images indiquées** (dans `essais/`) avant de coller le prompt.
 > Vérifie chaque image avec la bible ; un détail faux : « même image, mais… ». Garde-la sous le nom indiqué, dans `essais/`
-> (remplace `xx` par le jour). Pour le jeu, les figurines doivent avoir un **fond transparent**.
+> (remplace `xx` par le jour). Pour le jeu, les figurines doivent avoir un **fond transparent** (PNG avec canal alpha, ni blanc ni damier) : chaque prompt de figurine le répète.
 
 **Ordre conseillé** : A (le combat a besoin des brigands), puis F (le chapitre 1 : le vieux, le parchemin, la fête), puis B1 à B7, puis C, puis D (étape 8). E plus tard.
 **Total** : 41 images (mis à jour le 2026-12-11). **Faites : 15** (A1 à A6, F1, F2, F3, B1a, B1b, B1c, B2a, B2b, B2c). **À refaire : 0**. **À faire : 26**.
@@ -23,7 +23,7 @@ Chaque prompt a une ligne **Statut**. Les portraits de héros gardent la bordure
 Cette image doit rester cohérente avec l'image jointe. Garde : le style des figurines et du monde (image 1 : la figurine de l'héroïne en combat ; image 2 : l'intérieur de l'auberge).
 Crée la figurine d'un bandit : humain, homme d'une trentaine d'années, peau hâlée, barbe noire mal taillée, foulard brun noué sur la tête, gilet de cuir râpé sur une chemise ouverte, bottes de marin. Rescapé de la brume : marin d'un équipage qui a perdu son bateau en tentant d'atteindre l'île sauvage. Vêtements de marin déchirés et durcis par le sel, peau brûlée par le vent et le soleil, armes dépareillées ; sans aucun blason ni emblème (il agit pour son propre compte). Il vient pour assommer, pas pour tuer : air hagard, épuisé et désespéré, pas monstrueux.
 Posture de combat : il avance en frappant, cimeterre levé, l'autre main tendue pour attraper.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -36,7 +36,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 Cette image doit rester cohérente avec l'image jointe. Garde : le style des figurines et du monde (image 1 : la figurine de l'héroïne en combat ; image 2 : l'intérieur de l'auberge).
 Crée la figurine d'une bandite : halfeline, femme, peau mate, cheveux bruns courts en bataille, cicatrice sur la joue, manteau de toile goudronnée trop grand pour elle, carquois de carreaux à la ceinture. Rescapé de la brume : marin d'un équipage qui a perdu son bateau en tentant d'atteindre l'île sauvage. Vêtements de marin déchirés et durcis par le sel, peau brûlée par le vent et le soleil, armes dépareillées ; sans aucun blason ni emblème (il agit pour son propre compte). Il vient pour assommer, pas pour tuer : air hagard, épuisé et désespéré, pas monstrueux.
 Posture de combat : un genou à terre, elle vise avec une arbalète légère.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -50,7 +50,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 Cette image doit rester cohérente avec l'image jointe. Garde : le style des figurines et du monde (image 1 : la figurine de l'héroïne en combat ; image 2 : l'intérieur de l'auberge).
 Crée la figurine d'un bandit : elfe, homme maigre, longs cheveux noirs gras attachés, peau pâle, regard méfiant, veste de cuir noir rapiécée, ceinture de corde, une arbalète légère dans le dos. Rescapé de la brume : marin d'un équipage qui a perdu son bateau en tentant d'atteindre l'île sauvage. Vêtements de marin déchirés et durcis par le sel, peau brûlée par le vent et le soleil, armes dépareillées ; sans aucun blason ni emblème (il agit pour son propre compte). Il vient pour assommer, pas pour tuer : air hagard, épuisé et désespéré, pas monstrueux.
 Posture de combat : en garde, cimeterre bas, prêt à frapper de côté.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -64,7 +64,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 Cette image doit rester cohérente avec l'image jointe. Garde : le style des figurines et du monde (image 1 : la figurine de l'héroïne en combat ; image 2 : l'intérieur de l'auberge).
 Crée la figurine du chef des brigands, un malfrat : naine, femme massive et large d'épaules, cheveux gris tressés serrés, nez cassé, armure de cuir clouté, gros gants. Rescapé de la brume : marin d'un équipage qui a perdu son bateau en tentant d'atteindre l'île sauvage. Vêtements de marin déchirés et durcis par le sel, peau brûlée par le vent et le soleil, armes dépareillées ; sans aucun blason ni emblème (il agit pour son propre compte). Il vient pour assommer, pas pour tuer : air hagard, épuisé et désespéré, pas monstrueux. Elle commande : c'est la plus dangereuse.
 Posture de combat : une masse d'armes dans chaque main, elle frappe vers l'avant ; une arbalète lourde pend dans son dos.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -77,7 +77,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : l'aubergiste telle qu'elle est dans l'image 2 (l'intérieur de l'auberge), et le style de figurine de l'image 1.
 Crée la figurine de l'aubergiste : une femme brune aux cheveux bouclés, foulard rouge, gilet de cuir sur une chemise claire, manches retroussées, tablier, un torchon sur l'épaule. Elle tient un gourdin de bois court, prête à défendre sa salle, l'air décidé et un peu agacé.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -160,7 +160,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage, cheveux, couleurs, équipement), et l'angle et le socle de la figurine de l'image 2.
 Figurine au repos de ce héros : debout, détendu, arme rangée ou tenue basse. Rappel du personnage : humain, homme d'une trentaine d'années, peau brune, cheveux noirs courts, barbe courte, une vieille cicatrice au sourcil. Cotte de mailles sous un tabard bleu nuit usé (sans blason), ceinture de cuir, épée longue au côté, bouclier rond en bois cerclé de fer, arbalète en bandoulière dans le dos.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -172,7 +172,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
 Même figurine, en posture de combat : il charge, épée longue levée, bouclier en avant.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -196,7 +196,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage, cheveux, couleurs, équipement), et l'angle et le socle de la figurine de l'image 2.
 Figurine au repos de ce héros : debout, détendu, arme rangée ou tenue basse. Rappel du personnage : naine, femme robuste, cheveux blond cuivré tressés en couronne, peau claire rosée, joues rouges, yeux gris. Cotte de mailles sous un tabard blanc et or, bouclier rond, masse d'armes, et à son cou un symbole sacré rond en or SANS motif lisible (le dieu n'est pas encore choisi).
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -208,7 +208,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
 Même figurine, en posture de combat : elle lève sa masse d'une main et tend de l'autre son symbole sacré, qui rayonne d'une douce lumière dorée (un soin).
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -232,7 +232,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage, cheveux, couleurs, équipement), et l'angle et le socle de la figurine de l'image 2.
 Figurine au repos de ce héros : debout, détendu, arme rangée ou tenue basse. Rappel du personnage : haut-elfe, homme élancé, longs cheveux argentés tenus par un bandeau de cuir, peau olive, yeux verts, oreilles longues et fines. Armure de cuir gris et vert sombre, cape grise à capuche, arc long, carquois, épée courte à la hanche.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -244,7 +244,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
 Même figurine, en posture de combat : un genou à terre, il décoche une flèche, l'arc tendu au maximum.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -268,7 +268,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage, cheveux, couleurs, équipement), et l'angle et le socle de la figurine de l'image 2.
 Figurine au repos de ce héros : debout, détendu, arme rangée ou tenue basse. Rappel du personnage : halfeline, femme vive, cheveux châtains courts et ébouriffés, peau mate, taches de rousseur, grands yeux noisette. Armure de cuir sombre ajustée, capuche rabattue sur les épaules, rapière fine, dague à la ceinture, arc court dans le dos, petites sacoches et un trousseau de crochets.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -280,7 +280,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
 Même figurine, en posture de combat : elle se fend en avant, rapière tendue, la dague prête dans l'autre main.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -304,7 +304,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage, cheveux, couleurs, équipement), et l'angle et le socle de la figurine de l'image 2.
 Figurine au repos de ce héros : debout, détendu, arme rangée ou tenue basse. Rappel du personnage : demi-orque, femme grande et musclée, peau gris-vert, petites défenses, cheveux noirs tressés sur un côté du crâne rasé, yeux ambre. Cotte de mailles, épaulière de cuir, épée longue, bouclier rond peint de bandes ocre (sans blason).
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -316,7 +316,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
 Même figurine, en posture de combat : elle bloque derrière son bouclier, épée prête à riposter, les pieds bien ancrés.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -340,7 +340,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage, cheveux, couleurs, équipement), et l'angle et le socle de la figurine de l'image 2.
 Figurine au repos de ce héros : debout, détendu, arme rangée ou tenue basse. Rappel du personnage : tieffelin, homme, peau rouge sombre, cornes recourbées vers l'arrière, longue queue fine, yeux dorés sans pupille, cheveux noirs mi-longs. Cotte de mailles sous une robe pourpre sans motif, bouclier, masse d'armes, symbole sacré rond en or SANS motif lisible.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -352,7 +352,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
 Même figurine, en posture de combat : il tend la main vers un allié : une lumière dorée en jaillit (un soin), la masse dans l'autre main.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -376,7 +376,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage, cheveux, couleurs, équipement), et l'angle et le socle de la figurine de l'image 2.
 Figurine au repos de ce héros : debout, détendu, arme rangée ou tenue basse. Rappel du personnage : humain, homme d'une cinquantaine d'années, peau très foncée, crâne rasé, barbe grise taillée court, regard calme et rusé. Long manteau de cuir sombre sur une armure de cuir, rapière, dague, arc court, bague de cuivre.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -388,7 +388,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
 Même figurine, en posture de combat : il esquive de côté en frappant de sa rapière, son manteau tournoie.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
