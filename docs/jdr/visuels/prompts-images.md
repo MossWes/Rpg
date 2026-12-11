@@ -7,8 +7,8 @@
 > (remplace `xx` par le jour). Pour le jeu, les figurines doivent avoir un **fond transparent**.
 
 **Ordre conseillé** : A (le combat a besoin des brigands), puis F (le chapitre 1 : le vieux, le parchemin, la fête), puis B1 à B7, puis C, puis D (étape 8). E plus tard.
-**Total** : 41 images (mis à jour le 2026-12-11). **Faites : 12** (A1 à A6, F1, F2, F3, B1b, B1c, B2c). **À refaire : 2** (B1a, B2a : bordure brûlée). **À faire : 27**.
-Chaque prompt a une ligne **Statut**. Les portraits ont chacun un fond propre au personnage ; les figurines des héros suivants prennent comme référence le guerrier humain (même socle et même angle).
+**Total** : 41 images (mis à jour le 2026-12-11). **Faites : 14** (A1 à A6, F1, F2, F3, B1a, B1b, B1c, B2a, B2c). **À refaire : 0**. **À faire : 27**.
+Chaque prompt a une ligne **Statut**. Les portraits de héros gardent la bordure de parchemin brûlé et ont chacun un fond propre au personnage ; les figurines des héros suivants prennent comme référence le guerrier humain (même socle et même angle).
 
 ## A. La bagarre de l'auberge (pour le jeu tout de suite)
 
@@ -90,7 +90,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : l'aubergiste telle qu'elle est dans l'image 2, et le cadrage et la finition du portrait de l'image 1.
 Portrait de l'aubergiste : une femme brune d'une quarantaine d'années, cheveux bouclés retenus par un foulard rouge, gilet de cuir, chemise claire aux manches retroussées. Elle essuie une chope de cuivre. Chaleureuse mais rusée : elle en sait plus qu'elle ne le dit (elle garde le parchemin du vieux en gage d'une dette).
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou de l'auberge (lanternes, bois, pierre). Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. AUCUNE bordure, AUCUN cadre, aucun bord brûlé ou déchiré : l'image va jusqu'aux bords. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou de l'auberge (lanternes, bois, pierre). Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). Garde la bordure de parchemin brûlé et déchiré du portrait joint, tout autour de l'image.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -107,7 +107,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière et la finition du portrait de l'image 1 (ce n'est PAS le même personnage ; ne copie ni son visage ni ses vêtements) et l'ambiance de l'auberge de l'image 2 (cheminée de pierre, lanternes, bois).
 Portrait d'un vieil homme, un marin revenu d'un long cauchemar : cheveux entièrement blancs, en désordre, visage creusé et brûlé par le sel et le vent, barbe blanche inégale, regard vide fixé sur un point lointain, mains tremblantes serrées sur une chope qu'il ne boit pas. Vêtements de marin en loques, une vieille couverture sur les épaules. Il est presque muet : sa bouche reste entrouverte, comme sur un mot qu'il répète sans cesse. Il n'est ni menaçant ni comique, seulement brisé.
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : la cheminée de pierre et ses flammes. Le personnage ne regarde pas le spectateur. AUCUNE bordure, AUCUN cadre, aucun bord brûlé ou déchiré : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : la cheminée de pierre et ses flammes. Le personnage ne regarde pas le spectateur.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -140,15 +140,15 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ## B. Les héros : lot 1 (7 héros, 3 images chacun)
 
 ### B1a · Humain guerrier : portrait
-- **Statut** : à refaire — la bordure brûlée est restée ; refaire avec le nouveau prompt (fond cohérent + sans bordure)
+- **Statut** : fait — rangé `essais/2026-12-11-humain-guerrier-portrait.png` (bordure brûlée gardée : c'est le style voulu)
 - **Fichier** : `2026-12-xx-humain-guerrier-portrait.png`
-- **Joindre** : `2026-12-11-aubergiste-portrait.png`
+- **Joindre** : `2026-12-11-naine-clerc-portrait.png`
 - **Note** : Commence une conversation par héros : portrait d'abord, puis les deux figurines dans la même conversation.
 
 ```
-Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude, la finition et la bordure de parchemin brûlé du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
 Portrait d'un nouveau héros : humain, homme d'une trentaine d'années, peau brune, cheveux noirs courts, barbe courte, une vieille cicatrice au sourcil. Cotte de mailles sous un tabard bleu nuit usé (sans blason), ceinture de cuir, épée longue au côté, bouclier rond en bois cerclé de fer, arbalète en bandoulière dans le dos.
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : les remparts de pierre de la ville portuaire au crépuscule, une lanterne de fer, un garde lointain sans blason lisible. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : les remparts de pierre de la ville portuaire au crépuscule, une lanterne de fer, un garde lointain sans blason lisible. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). Garde la bordure de parchemin brûlé et déchiré du portrait joint, tout autour de l'image.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -177,14 +177,14 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### B2a · Naine clerc : portrait
-- **Statut** : à refaire — bordure brûlée, et elle ressemble à une humaine ; refaire avec le nouveau prompt
+- **Statut** : fait — rangé `essais/2026-12-11-naine-clerc-portrait.png` (bordure brûlée gardée : c'est le style voulu ; référence des autres portraits)
 - **Fichier** : `2026-12-xx-naine-clerc-portrait.png`
-- **Joindre** : `2026-12-11-aubergiste-portrait.png`
+- **Joindre** : `2026-12-11-naine-clerc-portrait.png`
 
 ```
-Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude, la finition et la bordure de parchemin brûlé du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
 Portrait d'un nouveau héros : naine (bien reconnaissable : plus petite et trapue qu'une humaine, épaules larges, mains larges, nez large, mâchoire carrée, sans barbe), femme robuste, cheveux blond cuivré tressés en couronne, peau claire rosée, joues rouges, yeux gris. Cotte de mailles sous un tabard blanc et or, bouclier rond, masse d'armes, et à son cou un symbole sacré rond en or SANS motif lisible (le dieu n'est pas encore choisi).
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : une petite chapelle de pierre, bougies et lanternes dorées, voûte basse, aucun symbole ni vitrail à motif. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : une petite chapelle de pierre, bougies et lanternes dorées, voûte basse, aucun symbole ni vitrail à motif. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). Garde la bordure de parchemin brûlé et déchiré du portrait joint, tout autour de l'image.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -215,12 +215,12 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ### B3a · Haut-elfe rôdeur : portrait
 - **Statut** : à faire
 - **Fichier** : `2026-12-xx-elfe-rodeur-portrait.png`
-- **Joindre** : `2026-12-11-aubergiste-portrait.png`
+- **Joindre** : `2026-12-11-naine-clerc-portrait.png`
 
 ```
-Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude, la finition et la bordure de parchemin brûlé du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
 Portrait d'un nouveau héros : haut-elfe, homme élancé, longs cheveux argentés tenus par un bandeau de cuir, peau olive, yeux verts, oreilles longues et fines. Armure de cuir gris et vert sombre, cape grise à capuche, arc long, carquois, épée courte à la hanche.
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : une lisière de forêt dans la lumière dorée de fin de journée, troncs de chênes et feuillage ambré. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : une lisière de forêt dans la lumière dorée de fin de journée, troncs de chênes et feuillage ambré. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). Garde la bordure de parchemin brûlé et déchiré du portrait joint, tout autour de l'image.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -251,12 +251,12 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ### B4a · Halfeline roublarde : portrait
 - **Statut** : à faire
 - **Fichier** : `2026-12-xx-halfeline-roublarde-portrait.png`
-- **Joindre** : `2026-12-11-aubergiste-portrait.png`
+- **Joindre** : `2026-12-11-naine-clerc-portrait.png`
 
 ```
-Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude, la finition et la bordure de parchemin brûlé du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
 Portrait d'un nouveau héros : halfeline, femme vive, cheveux châtains courts et ébouriffés, peau mate, taches de rousseur, grands yeux noisette. Armure de cuir sombre ajustée, capuche rabattue sur les épaules, rapière fine, dague à la ceinture, arc court dans le dos, petites sacoches et un trousseau de crochets.
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : une ruelle étroite du port à la tombée de la nuit, toits penchés, une lanterne, ombres profondes. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : une ruelle étroite du port à la tombée de la nuit, toits penchés, une lanterne, ombres profondes. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). Garde la bordure de parchemin brûlé et déchiré du portrait joint, tout autour de l'image.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -287,12 +287,12 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ### B5a · Demi-orque guerrière : portrait
 - **Statut** : à faire
 - **Fichier** : `2026-12-xx-demi-orque-guerriere-portrait.png`
-- **Joindre** : `2026-12-11-aubergiste-portrait.png`
+- **Joindre** : `2026-12-11-naine-clerc-portrait.png`
 
 ```
-Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude, la finition et la bordure de parchemin brûlé du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
 Portrait d'un nouveau héros : demi-orque, femme grande et musclée, peau gris-vert, petites défenses, cheveux noirs tressés sur un côté du crâne rasé, yeux ambre. Cotte de mailles, épaulière de cuir, épée longue, bouclier rond peint de bandes ocre (sans blason).
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : une cour d'armes de pierre à l'aube, râteliers d'armes et poteaux d'entraînement, lumière dorée rasante. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : une cour d'armes de pierre à l'aube, râteliers d'armes et poteaux d'entraînement, lumière dorée rasante. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). Garde la bordure de parchemin brûlé et déchiré du portrait joint, tout autour de l'image.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -323,12 +323,12 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ### B6a · Tieffelin clerc : portrait
 - **Statut** : à faire
 - **Fichier** : `2026-12-xx-tieffelin-clerc-portrait.png`
-- **Joindre** : `2026-12-11-aubergiste-portrait.png`
+- **Joindre** : `2026-12-11-naine-clerc-portrait.png`
 
 ```
-Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude, la finition et la bordure de parchemin brûlé du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
 Portrait d'un nouveau héros : tieffelin, homme, peau rouge sombre, cornes recourbées vers l'arrière, longue queue fine, yeux dorés sans pupille, cheveux noirs mi-longs. Cotte de mailles sous une robe pourpre sans motif, bouclier, masse d'armes, symbole sacré rond en or SANS motif lisible.
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : l'intérieur sombre d'un temple de pierre, colonnes, nombreuses bougies, reflets pourpres et dorés, aucun symbole lisible. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : l'intérieur sombre d'un temple de pierre, colonnes, nombreuses bougies, reflets pourpres et dorés, aucun symbole lisible. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). Garde la bordure de parchemin brûlé et déchiré du portrait joint, tout autour de l'image.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
@@ -359,12 +359,12 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ### B7a · Humain roublard : portrait
 - **Statut** : à faire
 - **Fichier** : `2026-12-xx-humain-roublard-portrait.png`
-- **Joindre** : `2026-12-11-aubergiste-portrait.png`
+- **Joindre** : `2026-12-11-naine-clerc-portrait.png`
 
 ```
-Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude, la finition et la bordure de parchemin brûlé du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
 Portrait d'un nouveau héros : humain, homme d'une cinquantaine d'années, peau très foncée, crâne rasé, barbe grise taillée court, regard calme et rusé. Long manteau de cuir sombre sur une armure de cuir, rapière, dague, arc court, bague de cuivre.
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : le quai du port la nuit, cordages, tonneaux et caisses, lanternes qui se reflètent sur l'eau, mâts de bateaux au loin. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : le quai du port la nuit, cordages, tonneaux et caisses, lanternes qui se reflètent sur l'eau, mâts de bateaux au loin. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). Garde la bordure de parchemin brûlé et déchiré du portrait joint, tout autour de l'image.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
