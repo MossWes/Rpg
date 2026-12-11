@@ -96,6 +96,22 @@ mêmes ouvertures, même place pour chaque meuble fixe.
   - **en combat** (`heroine-figurine-combat.png`, fond transparent) : arme en main, selon la classe (archère qui tend son arc avec une flèche encochée, guerrier qui
     charge l'épée levée, magicien qui lance un sort…). Le jeu change de figurine quand le combat commence.
 
+## L'île sauvage, la plage du crâne — `2026-12-11-ile-sauvage-plage-crane.png` (la v1 `…-crane-v1.png` est écartée : crâne plus petit, fond trop chargé)
+Lieu : l'île sauvage [L-05], plage sud. Enfant de `carte-monde-v3.png`.
+- **Un énorme crâne** de bête à longs crocs courbes, orbites creuses, à demi enseveli sous le sable ; ses **côtes** forment une voûte derrière lui.
+- Un **mât de navire brisé** incliné sur la plage, voile en lambeaux.
+- Brume épaisse dans les terres, pics rocheux noirs, arbres morts tordus au premier plan, herbes sèches.
+- Mer sombre aux reflets verts, vagues sur des rochers noirs. Ciel lourd, trouée de lumière dorée en haut à gauche.
+- Aucun personnage, aucune construction.
+
+## La cité elfique de la forêt — `2026-12-11-cite-elfique-foret.png`
+Lieu : grande forêt du nord, arbre géant, cité ronde murée, cascades (voir le monde). Nom et lore **à trouver**.
+- Cité dorée et crème **entre des arbres immenses**, remparts de pierre claire, grande porte en arc ouvragé, toits verts pointus.
+- **Maisons perchées** dans les arbres, reliées par des passerelles de bois.
+- **Grand pont de pierre à arches** à gauche, **cascades** et brume sous les remparts.
+- **Bannières vertes** portant un arbre doré.
+- Foule de tous peuples : une caravane (chariot bâché, bison) sur le pont, des elfes aux capes vertes brodées à droite, une lectrice assise. Fleurs violettes et blanches au premier plan.
+
 ## À faire : la cité naine [L-12] (lore de Greg, 2026-12-05)
 - **Parent** : la carte du monde (`carte-monde-v3.png`), nord du continent de l'est : volcan actif, coulées de lave,
   terres cendrées, château noir aux flèches pointues.
