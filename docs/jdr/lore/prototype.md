@@ -45,6 +45,10 @@
 | [P-04] | **La femme du seigneur** | la reine, la dame du port (titre à trancher, voir 8) | Elle gouverne la ville en secret et cherche son mari |
 | [P-05] | **L'entité scellée** | l'entité légendaire | Ce que le sceau retient sur l'île sauvage ; sa nature est à trouver |
 | [F-02] | **Ceux qui veulent ouvrir le sceau** | — | Des gens qui ont compris que tuer le dragon ou l'oiseau réveillerait l'entité ; à imaginer |
+| [F-03] | **Les rescapés de la brume** | les brigands de l'auberge | Un équipage qui a tenté d'atteindre l'île et y a perdu son bateau ; ce sont les brigands de la bagarre |
+| [P-06] | **Le vieux de la cheminée** | le rescapé, l'ancien camarade | Un des leurs, revenu de l'île avant eux, méconnaissable |
+| [S-03] | **Le parchemin ancien** | le parchemin, l'indice | Ce que le vieux a rapporté de l'île : écrit dans une langue très ancienne, illisible pour les héros |
+| [F-04] | **Le peuple elfique ancien** | les elfes du nord | Le plus ancien peuple de la forêt du nord [Z-N] ; son nom est à trouver |
 | [S-02] | **Le sceau** | le sceau de l'île | La prison de l'entité, faite ensemble par le dragon et l'oiseau doré |
 
 \* *« L'île portuaire » désigne la ville portuaire. Elle n'est pas sur une île : elle est sur la côte sud du continent
@@ -202,8 +206,9 @@ Pas encore d'image. Sous le **volcan actif** du nord du continent de l'est [Z-NE
 
 ## 4. Les personnages
 - **L'aubergiste [P-01]** : une femme aux cheveux bruns bouclés, avec un foulard rouge et un gilet de cuir, toujours
-  souriante. Elle est présente sur toutes les images de l'auberge. **À trouver** : son nom, son passé, ce qu'elle sait
-  de la ville et de l'île.
+  souriante. Elle est présente sur toutes les images de l'auberge. Elle entend beaucoup de rumeurs. Elle **garde le
+  parchemin [S-03]** en gage d'une dette que lui doit le vieux [P-06] (v6). **À trouver** : son nom, son passé, ce qu'elle
+  sait de la ville et de l'île.
 - **Le seigneur du port [P-02]** : juste, ambitieux, et porteur d'un secret. Il **vivait au château**, mais il est
   **absent depuis plusieurs années** et personne en ville ne sait où il est (v6).
   - Sa **famille a fondé la ville** et **garde l'héritage de l'oiseau doré [S-01]** : **un savoir, un lieu et un
@@ -221,13 +226,21 @@ Pas encore d'image. Sous le **volcan actif** du nord du continent de l'est [Z-NE
   son identité à ceux qui voudraient ouvrir le sceau [F-02]. **À trouver** : où il se cache ; **le seigneur est-il
   l'oiseau lui-même ?** (hypothèse de Greg, pas validée ; elle expliquerait l'absence et le temps qui passe).
 - **Ceux qui veulent ouvrir le sceau [F-02]** (v6) : des gens qui ont compris que tuer le dragon ou l'oiseau
-  réveillerait l'entité. **À trouver** : qui ils sont, et s'ils sont derrière les brigands de l'auberge.
+  réveillerait l'entité. **À trouver** : qui ils sont. Les brigands de l'auberge **ne travaillent pas pour eux** (Greg :
+  ils agissent pour leur propre compte, voir [F-03]).
 - **Le dragon [P-03]** : voir l'île sauvage [L-05].
 - **Les héros** : ce sont les joueurs qui les créent (race, classe, caractéristiques). L'héroïne qui sert d'exemple
   pour les images (`heroine-portrait.png`, `heroine-figurine.png`) est une demi-elfe rôdeuse aux cheveux roux tressés,
   cape verte brodée de feuilles dorées, arc long. Ce n'est pas une héroïne imposée ; elle n'a pas de nom.
-- **À créer** : les brigands de la bagarre (qui sont-ils, pour qui travaillent-ils ?), un garde de la ville, un ou
-  deux habitués de l'auberge.
+- **Les rescapés de la brume [F-03]** (apport de Greg, v6) : les brigands de la bagarre. Un **équipage** qui a tenté
+  d'atteindre l'île sauvage et y a perdu son bateau. Ils agissent pour leur **propre compte** et ne tuent personne.
+- **Le vieux de la cheminée [P-06]** (v6) : leur **ancien camarade**, revenu de l'île avant eux. Il est méconnaissable
+  (cheveux blancs, regard vide, presque muet), assis près de la cheminée. Les brigands le cherchent et ne le
+  reconnaissent pas tout de suite. Il a déjà confié ce qu'il rapportait, le parchemin [S-03], à l'aubergiste.
+- **Le peuple elfique ancien [F-04]** (v6) : le plus ancien peuple de [Z-N]. Il aura **un nom propre à ce monde** (pas
+  de « hauts elfes »). Il pourrait lire le parchemin.
+- **À créer** : un garde de la ville, un ou deux habitués de l'auberge (dont celui qui remarque la fausse démarche à la
+  fête, voir 5).
 
 ## 5. La scène d'ouverture : « Une soirée à l'auberge »
 Ce qui est prévu pour le jeu :
@@ -239,12 +252,25 @@ Ce qui est prévu pour le jeu :
    figurines. On joue alors au tour par tour, avec des déplacements limités, les dés et les points de vie.
 5. **La fin** : la bagarre révèle un indice qui lance l'aventure.
 
-**À écrire ensemble** :
-- pourquoi les brigands viennent ;
-- ce qu'ils cherchent ;
-- l'indice qu'ils laissent ;
-- le lien avec l'île sauvage ;
-- le lien éventuel entre les brigands et ceux qui veulent ouvrir le sceau [F-02] (piste de Greg, pas tranchée).
+**Écrit par Greg (v6), chapitre 1** :
+1. **La bagarre** : les rescapés de la brume [F-03] entrent à l'auberge. Ils cherchent leur ancien camarade [P-06],
+   assis près de la cheminée, qu'ils ne reconnaissent pas tout de suite.
+2. **Ils trouvent l'homme, pas ce qu'il rapportait** : il a déjà confié son paquet à l'aubergiste [P-01], en gage d'une dette.
+3. **L'indice** : le parchemin ancien [S-03], illisible. Les héros ne reconnaissent rien dessus.
+4. **Le lendemain, la fête de l'oiseau doré** : le seigneur [P-02] doit allumer un grand feu. Une silhouette
+   encapuchonnée le fait de loin ; un habitué remarque que ce n'est pas sa démarche.
+5. **Fin du chapitre** : les héros découvrent une partie du secret de la ville et embarquent pour le volcan [Z-NE],
+   où on pourrait les aider et les équiper.
+
+**Suite proposée par Greg** : chapitre 2, les nains du volcan (quêtes annexes ; à la fin, le seul moyen est d'aller
+dans [Z-N]) ; chapitre 3, le peuple elfique du nord [F-04], où l'on cherche quelqu'un qui sache lire le parchemin.
+L'île sauvage reste en toile de fond. Voir 8, point H.
+
+**Reste à écrire** :
+- comment le parchemin passe aux mains des héros ;
+- le nom de l'aubergiste, son passé, ce qu'elle sait ;
+- qui est la silhouette de la fête ;
+- le lien avec l'île sauvage au-delà de la bagarre (le vieux en revient).
 
 ## 6. Les règles du monde à respecter
 - **Ton** : une fantasy médiévale chaleureuse et vivante, avec des zones sombres et dangereuses.
@@ -268,10 +294,14 @@ Ils ne sont **pas fixés**. Recommandation entre parenthèses.
 - **C. Les ports** : un petit port par terre est retenu, mais sur [Z-N] et [Z-NE] la carte n'en montre pas. (Recommandé : trop petits pour la carte, décrits en mots ; Greg choisit la côte, question F3.)
 - **D. Le nom de la ville** : Vængskjöldr ou Skjoldvinge. (Recommandé : Skjoldvinge, plus facile à lire et à taper ; à confirmer avec Greg.)
 - **E. Le dragon et les navires** : les phares et les signaux servent à *éviter* le dragon, mais le dragon a scellé l'entité avec l'oiseau, ancêtre des fondateurs. (Piste : le dragon garde le sceau en écartant les bateaux, et les routes des fondateurs protègent l'île autant que les marins. À proposer à Greg.)
+- **G. La reine et l'absence cachée** : la femme du seigneur gouverne, mais les habitants ignorent l'absence. (Piste de Greg : elle gouverne « en son nom », par sceaux, décrets et une silhouette aux fêtes. Cela rejoint la silhouette du chapitre 1 : à confirmer.)
+- **H. L'ordre de la campagne** : Greg place les nains (chapitre 2) et les elfes (chapitre 3) avant l'île, alors que le questionnaire prévoyait l'île comme seconde aventure. Plus long que prévu. (À trancher par Wesley : garder deux aventures, ou une campagne en chapitres ; le prototype et le chapitre 1 ne changent pas.)
+- **I. Le seigneur est-il l'oiseau ?** Greg demande si on garde l'hypothèse. (Recommandé : la garder, elle explique l'absence et le changement d'apparence, et la silhouette de la fête.)
+- **J. La cité elfique** : Greg dit « la cité dans les arbres », la carte de [Z-N] montre un arbre géant et une cité ronde murée. (Piste de Greg : la cité ronde est la capitale, et le peuple vit dans l'arbre géant ou la forêt autour.)
 - **F. Le crâne** : « marque » la légende de l'entité, mais on ne sait pas si c'est le sien. (Question B5.)
 
 ## 9. Journal des versions
-- **v6 — 2026-12-11** : deuxième et troisième apports de Greg fusionnés (fichiers du 05/12 et du 11/12, ce dernier remplace le premier) : fondateurs venus du nord, ville cosmopolite, berceau de la navigation, pas de port sur l'île, seigneur absent depuis des années, famille gardienne de l'héritage de l'oiseau, femme du seigneur [P-04], sceau [S-02] et entité [P-05] (le crâne en est la marque), oiseau caché sous apparence humaine, [F-02] ceux qui veulent ouvrir le sceau. Points à trancher listés en 8.
+- **v6 — 2026-12-11** (complété le jour même avec le chapitre 1 de Greg : brigands, vieux, parchemin, fête) : deuxième et troisième apports de Greg fusionnés (fichiers du 05/12 et du 11/12, ce dernier remplace le premier) : fondateurs venus du nord, ville cosmopolite, berceau de la navigation, pas de port sur l'île, seigneur absent depuis des années, famille gardienne de l'héritage de l'oiseau, femme du seigneur [P-04], sceau [S-02] et entité [P-05] (le crâne en est la marque), oiseau caché sous apparence humaine, [F-02] ceux qui veulent ouvrir le sceau. Quatrième apport (campagne, 11/12) : brigands = rescapés de la brume [F-03], le vieux [P-06], le parchemin [S-03], la fête, le peuple elfique [F-04]. Points à trancher listés en 8.
 - **v5 — 2026-12-05** : premier apport de Greg fusionné : la cité naine sous le volcan [L-12] et les nains du volcan [F-01] (lave sans machines), le château noir = forteresse de la ville de surface, le seigneur du port [P-02], la légende de l'oiseau doré [S-01], le dragon [P-03] qui vit sur l'île et chasse en mer.
 - **v4 — 2026-12-04** : attitudes variées dans les foules ; auberge la nuit ; plan de combat de l'auberge (avec la seconde salle et la cuisine) ; héroïne d'exemple décrite.
 - **v3 — 2026-12-04** : les cartes décrites en mots (elles ne peuvent pas être jointes) ; la région compte 5 villages, pas 4.

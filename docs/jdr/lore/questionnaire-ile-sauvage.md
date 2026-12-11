@@ -1,7 +1,7 @@
 # Questionnaire — l'île sauvage et les deux premières aventures
 
 > Troisième fichier du projet Claude de Greg, à côté de `projet-greg.md` et `prototype.md` (version 6).
-> Greg peut aussi le coller au début d'une conversation. Rédigé le 2026-12-05 par Wesley et Claude ; mis à jour le 2026-12-11 avec le lore de Greg (sceau, entité).
+> Greg peut aussi le coller au début d'une conversation. Rédigé le 2026-12-05 par Wesley et Claude ; mis à jour le 2026-12-11 avec le lore de Greg (sceau, entité, chapitre 1 de sa campagne).
 
 ## Pour Greg, en deux lignes
 Ouvre une conversation dans ton projet et écris : **« On fait le questionnaire de l'île. »**
@@ -60,33 +60,38 @@ Applique les règles de `projet-greg.md` (cohérence, codes, pas de copie, ton).
 
 **A1 ★ Qui sont les brigands, et pour qui travaillent-ils ?**
 Une bande de 3 à 4 combattants (un chef, des hommes de main). Ils agissent seuls ou pour quelqu'un.
-*Déjà dit par Greg* : des gens voudraient ouvrir le sceau [F-02] ; il se demande s'ils sont liés aux brigands.
+**Répondu (2026-12-11)** : les rescapés de la brume [F-03], un équipage qui a perdu son bateau sur l'île, pour leur propre compte. Pas liés à [F-02].
 - *Pistes* : des hommes de ceux qui veulent ouvrir le sceau [F-02] ; des pilleurs de ruines payés par un collectionneur ; des hommes d'une famille rivale de celle du
   seigneur ; des marins d'un équipage qui a déjà tenté d'aborder l'île.
 
 **A2 ★ Que cherchent-ils à l'auberge, ce soir-là ?**
+**Répondu (2026-12-11)** : leur ancien camarade [P-06], assis près de la cheminée, méconnaissable ; ils ne trouvent pas ce qu'il rapportait.
 Un objet, une personne ou une information. Pourquoi ici, et pourquoi ce soir ?
 - *Pistes* : une vieille carte marine des fondateurs ; un voyageur qui revient de l'île ; l'aubergiste elle-même.
 
 **A3 ★ L'indice : qu'est-ce que les héros trouvent après la bagarre ?**
+**Répondu en partie (2026-12-11)** : un parchemin ancien [S-03], illisible. **Reste** : comment il arrive aux mains des héros.
 Un objet concret, qu'on peut décrire et tenir en main (sur un brigand, par terre, ou donné par l'aubergiste).
 Que montre-t-il, que dit-il, et que comprennent les héros en le voyant ?
 - *Pistes* : un médaillon à l'oiseau doré qui n'appartient qu'à la famille du seigneur ; une page de carte marine
   avec une route vers l'île ; une lettre signée d'un sceau inconnu.
 
 **A4 ★ L'aubergiste [P-01] : qui est-elle ?**
+**Répondu en partie (2026-12-11)** : elle garde le parchemin en gage d'une dette du vieux. **Reste** : son nom, son passé.
 Son nom, son passé, ce qu'elle sait (de la ville, du seigneur, de l'île). Est-elle mêlée à ce que cherchent les
 brigands ? Le jeu montre déjà qu'elle en sait un peu plus qu'elle ne le dit.
 - *Pistes* : une ancienne navigatrice qui a vu l'île de près ; une confidente de la femme du seigneur ; la gardienne,
   sans le savoir, de ce que cherchent les brigands.
 
 **A5 ★ Le lendemain : où l'indice mène-t-il les héros ?**
+**Répondu en partie (2026-12-11)** : la fête de l'oiseau doré, où une silhouette encapuchonnée allume le feu à la place du seigneur. **Reste** : qui elle est, et les lieux de l'enquête.
 La prochaine étape de l'enquête, avant l'île : qui voir, où aller, dans la ville ou dans la région de départ.
 La région offre : la tour de garde [L-06] sur sa colline, les 5 villages [L-07] à [L-11], le lac au pied des
 montagnes, les grottes marines et les arches de pierre de la côte.
 - *Pistes* : le phare de la ville ; un village de pêcheurs de la côte ; la tour de garde, abandonnée ou pas.
 
 **A6 ★ Comment se termine la première aventure ?**
+**Répondu (2026-12-11)** : les héros découvrent une partie du secret et embarquent pour le volcan [Z-NE]. (Greg prévoit ensuite les elfes de [Z-N] avant l'île : voir `prototype.md`, partie 8, point H.)
 Ce que les héros découvrent ou obtiennent au bout de l'enquête, et ce qui les décide à partir vers l'île.
 - *Pistes* : ils apprennent que le seigneur est allé sur l'île, pas au nord ; ils obtiennent un bateau et une route
   sûre ; les commanditaires des brigands partent avant eux.

@@ -104,5 +104,8 @@ mêmes ouvertures, même place pour chaque meuble fixe.
 - **La ville de surface** : serrée au pied de la montagne, autour du château noir, façade de la montagne sculptée.
 - **Couleurs imposées** : roche sombre, cendres, lueur orange de la lave ; l'eau des cascades fume. Les images de
   référence de Greg (pierre claire, vallées vertes) servent pour la composition seulement.
+- **Images demandées par Greg (2026-12-11)** : le vieux de la cheminée (cheveux blancs, regard vide) dans l'auberge le soir ;
+  le parchemin ancien (écriture inconnue) ; la fête de l'oiseau doré (place, grand feu, silhouette encapuchonnée de loin) ;
+  la cité elfique de [Z-N] (forêt dense, arbre géant, cité ronde murée). Aucune n'est faite.
 - **Le crâne de la plage sud [L-05]** : marque de l'entité scellée (lore v6). Greg n'a pas demandé d'image ; la carte et
   la bible l'ont déjà (énorme crâne de bête, plage sud de l'île).
