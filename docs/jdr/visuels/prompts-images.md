@@ -7,7 +7,7 @@
 > (remplace `xx` par le jour). Pour le jeu, les figurines doivent avoir un **fond transparent** (PNG avec canal alpha, ni blanc ni damier) : chaque prompt de figurine le répète.
 
 **Ordre conseillé** : A (le combat a besoin des brigands), puis F (le chapitre 1 : le vieux, le parchemin, la fête), puis B1 à B7, puis C, puis D (étape 8). E plus tard.
-**Total** : 44 images (dont 3 pour Aewsky, section G, provisoires) (mis à jour le 2026-12-11). **Faites : 39** (A1 à A6, F1, F2, F3, les 7 héros B1 à B7 complets, Aewsky B8a à B8c, C1 à C4, D1, D2). **À refaire : 0**. **À faire : 5** (D3, E1 à E4).
+**Total** : 44 images (dont 3 pour Aewsky, section G, provisoires) (mis à jour le 2026-12-11). **Faites : 40** (A1 à A6, F1, F2, F3, les 7 héros B1 à B7 complets, Aewsky B8a à B8c, C1 à C4, D1, D2, D3). **À refaire : 0**. **À faire : 4** (E1 à E4).
 Chaque prompt a une ligne **Statut**. Les portraits de héros gardent la bordure de parchemin brûlé et ont chacun un fond propre au personnage ; les figurines des héros suivants prennent comme référence le guerrier humain (même socle et même angle).
 
 ## A. La bagarre de l'auberge (pour le jeu tout de suite)
@@ -470,7 +470,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### D3 · L'armurerie (boutique, jour)
-- **Statut** : à faire
+- **Statut** : fait — rangée dans `essais/2026-12-11-armurerie-jour.png` et dans `app/images/armurerie.webp` (pas encore d'écran boutique dans le jeu)
 - **Fichier** : `2026-12-xx-armurerie-jour.png`
 - **Joindre** : `2026-12-04-lieu-c-interieur-auberge-v2.png`
 - **Note** : Servira d'écran de boutique (acheter, vendre).
