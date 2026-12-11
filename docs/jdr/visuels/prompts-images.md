@@ -7,7 +7,7 @@
 > (remplace `xx` par le jour). Pour le jeu, les figurines doivent avoir un **fond transparent**.
 
 **Ordre conseillé** : A (le combat a besoin des brigands), puis F (le chapitre 1 : le vieux, le parchemin, la fête), puis B1 à B7, puis C, puis D (étape 8). E plus tard.
-**Total** : 41 images (mis à jour le 2026-12-11). **Faites : 11** (A1 à A6, F2, F3, B1b, B1c, B2c). **À refaire : 2** (B1a, B2a : bordure brûlée). **À faire : 28**.
+**Total** : 41 images (mis à jour le 2026-12-11). **Faites : 12** (A1 à A6, F1, F2, F3, B1b, B1c, B2c). **À refaire : 2** (B1a, B2a : bordure brûlée). **À faire : 27**.
 Chaque prompt a une ligne **Statut**. Les portraits ont chacun un fond propre au personnage ; les figurines des héros suivants prennent comme référence le guerrier humain (même socle et même angle).
 
 ## A. La bagarre de l'auberge (pour le jeu tout de suite)
@@ -99,7 +99,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 > Ajouté le 2026-12-11 (lore de Greg, `prototype.md` v6 : [P-06] le vieux, [S-03] le parchemin, la fête de l'oiseau doré).
 
 ### F1 · Le vieux de la cheminée (portrait)
-- **Statut** : à faire
+- **Statut** : fait — rangée `essais/2026-12-11-vieux-cheminee-portrait.png`, pas encore affichée dans le jeu
 - **Fichier** : `2026-12-xx-vieux-cheminee-portrait.png`
 - **Joindre** : `2026-12-11-aubergiste-portrait.png` + `2026-12-04-lieu-c-interieur-auberge-v2.png`
 - **Note** : Il revient de l'île sauvage, méconnaissable ; pour sa fiche dans le carnet. Il est assis près de la cheminée dès le début de la soirée.
