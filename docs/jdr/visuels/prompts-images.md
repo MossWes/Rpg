@@ -7,7 +7,7 @@
 > (remplace `xx` par le jour). Pour le jeu, les figurines doivent avoir un **fond transparent** (PNG avec canal alpha, ni blanc ni damier) : chaque prompt de figurine le répète.
 
 **Ordre conseillé** : A (le combat a besoin des brigands), puis F (le chapitre 1 : le vieux, le parchemin, la fête), puis B1 à B7, puis C, puis D (étape 8). E plus tard.
-**Total** : 41 images (mis à jour le 2026-12-11). **Faites : 33** (A1 à A6, F1, F2, F3, les 7 héros B1 à B7 complets, C1, C2, C3). **À refaire : 0**. **À faire : 8** (C4, D1 à D3, E1 à E4).
+**Total** : 44 images (dont 3 pour Aewsky, section G, provisoires) (mis à jour le 2026-12-11). **Faites : 33** (A1 à A6, F1, F2, F3, les 7 héros B1 à B7 complets, C1, C2, C3). **À refaire : 0**. **À faire : 11** (C4, D1 à D3, E1 à E4, Aewsky G).
 Chaque prompt a une ligne **Statut**. Les portraits de héros gardent la bordure de parchemin brûlé et ont chacun un fond propre au personnage ; les figurines des héros suivants prennent comme référence le guerrier humain (même socle et même angle).
 
 ## A. La bagarre de l'auberge (pour le jeu tout de suite)
@@ -531,5 +531,48 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 Cette image doit rester cohérente avec l'image jointe. Garde : l'île sauvage au centre de la carte : brume grise épaisse, récifs pointus, mer sombre et agitée, arbres morts, aucune ville ni route.
 Crée la plage sud de l'île sauvage : une grève de sable gris sous la brume, des récifs noirs qui percent les vagues, des arbres morts sur les dunes. Au centre, à moitié enfoui dans le sable, un énorme crâne de bête aux mâchoires longues et aux orbites immenses, gris et usé par les siècles, dont la mâchoire est aussi haute qu'une maison. Un mât brisé de bateau planté dans le sable à côté, pour donner l'échelle. Atmosphère lourde, silencieuse, inquiétante.
 Aucun personnage, aucune créature vivante visible.
+Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
+```
+
+## G. Aewsky, le perso de Greg (provisoire)
+
+> Ajouté le 2026-12-11 d'après `docs/jdr/personnages/aewsky-dossier-conception.md`. **Provisoire** : le peuple (tigre blanc) et les deux armes ne sont pas encore validés par Wesley (`docs/jdr/personnages/aewsky-compatibilite-regles.md`), et l'expression et les yeux du dragon de l'emblème ne sont pas choisis par Greg.
+> Palette : noir céleste dominant, or pour les runes et la lumière sacrée, argent pour l'armure, bleu nuit en contraste, rouge céleste seulement pour les pouvoirs supérieurs. Fais le portrait d'abord, puis les deux figurines dans la même conversation.
+
+### B8a · Aewsky : portrait
+- **Statut** : à faire
+- **Fichier** : `2026-12-xx-aewsky-portrait.png`
+- **Joindre** : `2026-12-11-naine-clerc-portrait.png`
+- **Note** : Provisoire. Fond choisi : sanctuaire ancien aux runes dorées (à confirmer avec Greg).
+
+```
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude, la finition et la bordure de parchemin brûlé du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
+Portrait d'un nouveau héros. Aewsky : paladin, tigre blanc ancestral anthropomorphe (visage et corps de tigre debout, pas un humain déguisé), silhouette grande, massive et musclée ; pelage blanc à rayures noires ; yeux rouges lumineux ; AUCUN casque, le visage reste entièrement visible. Armure médiévale de paladin en argent vieilli avec ornements dorés discrets, tissu sombre sous les plaques, épaules larges, plastron, avant-bras et abdomen renforcés ; runes anciennes gravées dans les plaques ; longue cape sombre à broderies dorées. Sur le plastron : un petit sceau circulaire en relief, cercle de runes dorées avec au centre une tête de dragon de face, aux cornes imposantes, faite d'énergie noire céleste et sculptée en volume (expression majestueuse et sereine, provisoire). Deux armes différentes à une main, entièrement faites d'énergie noire céleste (pas de lame métallique, poignées d'argent simples) : une lame droite, large et imposante, et une lame légèrement courbée, plus fine et plus rapide ; des runes dorées les parcourent. Au repos, les runes sont discrètes et les yeux d'un rouge sombre à faible lueur ; quelques petites runes dorées flottent doucement autour du plastron et de la cape. Personnalité : calme, sage, protecteur et discipliné.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : un sanctuaire de pierre très ancien, colonnes et dalles gravées de runes dorées, quelques bougies, lumière dorée et blanche. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, serein. Cadrage en buste (tête, épaules, torse). Garde la bordure de parchemin brûlé et déchiré du portrait joint, tout autour de l'image.
+Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
+```
+
+### B8b · Aewsky : figurine au repos
+- **Statut** : à faire
+- **Fichier** : `2026-12-xx-aewsky-figurine.png`
+- **Joindre** : le portrait que tu viens de faire + `2026-12-11-humain-guerrier-figurine.png`
+- **Note** : Il est plus grand et plus massif que les autres héros : garde-le entier sur le socle, sans réduire sa carrure.
+
+```
+Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage de tigre, pelage, armure, cape, sceau, couleurs), et l'angle et le socle de la figurine de l'image 2.
+Figurine au repos de ce héros : debout, détendu, les deux lames d'énergie noire baissées, pointes vers le sol, énergie calme. Rappel du personnage : Aewsky : paladin, tigre blanc ancestral anthropomorphe (visage et corps de tigre debout, pas un humain déguisé), silhouette grande, massive et musclée ; pelage blanc à rayures noires ; yeux rouges lumineux ; AUCUN casque, le visage reste entièrement visible. Armure médiévale de paladin en argent vieilli avec ornements dorés discrets, tissu sombre sous les plaques, épaules larges, plastron, avant-bras et abdomen renforcés ; runes anciennes gravées dans les plaques ; longue cape sombre à broderies dorées. Sur le plastron : un petit sceau circulaire en relief, cercle de runes dorées avec au centre une tête de dragon de face, aux cornes imposantes, faite d'énergie noire céleste et sculptée en volume (expression majestueuse et sereine, provisoire). Deux armes différentes à une main, entièrement faites d'énergie noire céleste (pas de lame métallique, poignées d'argent simples) : une lame droite, large et imposante, et une lame légèrement courbée, plus fine et plus rapide ; des runes dorées les parcourent. Au repos, les runes sont discrètes et les yeux d'un rouge sombre.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
+Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
+```
+
+### B8c · Aewsky : figurine en combat
+- **Statut** : à faire
+- **Fichier** : `2026-12-xx-aewsky-figurine-combat.png`
+- **Joindre** : la figurine au repos que tu viens de faire + `2026-12-11-humain-guerrier-figurine-combat.png`
+
+```
+Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
+Même figurine, en posture de combat : il charge, la lame droite large levée d'une main, la lame courbe fine tendue de l'autre. Les runes de l'armure et les runes flottantes (autour des lames, du plastron et de la cape) deviennent très lumineuses en or ; l'énergie noire céleste des lames est intense, avec un léger éclat de rouge céleste sur les tranchants ; les yeux sont d'un rouge vif.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. FOND TRANSPARENT OBLIGATOIRE : image PNG avec canal alpha, aucun fond (ni blanc, ni gris, ni damier ou quadrillage dessiné), aucune ombre portée au sol en dehors du socle. Seule la figurine est visible, tout le reste est transparent.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
