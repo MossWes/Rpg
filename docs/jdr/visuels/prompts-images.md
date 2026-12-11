@@ -7,7 +7,7 @@
 > (remplace `xx` par le jour). Pour le jeu, les figurines doivent avoir un **fond transparent** (PNG avec canal alpha, ni blanc ni damier) : chaque prompt de figurine le répète.
 
 **Ordre conseillé** : A (le combat a besoin des brigands), puis F (le chapitre 1 : le vieux, le parchemin, la fête), puis B1 à B7, puis C, puis D (étape 8). E plus tard.
-**Total** : 41 images (mis à jour le 2026-12-11). **Faites : 30** (A1 à A6, F1, F2, F3, **les 7 héros B1 à B7 complets**). **À refaire : 0**. **À faire : 11** (C1 à C4, D1 à D3, E1 à E4).
+**Total** : 41 images (mis à jour le 2026-12-11). **Faites : 33** (A1 à A6, F1, F2, F3, les 7 héros B1 à B7 complets, C1, C2, C3). **À refaire : 0**. **À faire : 8** (C4, D1 à D3, E1 à E4).
 Chaque prompt a une ligne **Statut**. Les portraits de héros gardent la bordure de parchemin brûlé et ont chacun un fond propre au personnage ; les figurines des héros suivants prennent comme référence le guerrier humain (même socle et même angle).
 
 ## A. La bagarre de l'auberge (pour le jeu tout de suite)
@@ -395,7 +395,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ## C. Les lieux du prototype à finir
 
 ### C1 · Rue de l'auberge au crépuscule, corrigée
-- **Statut** : à faire
+- **Statut** : fait — rangé `essais/2026-12-11-rue-auberge-crepuscule-corrigee.png`, dans le jeu (rue du soir)
 - **Fichier** : `2026-12-xx-rue-auberge-crepuscule-v2.png`
 - **Joindre** : `2026-12-04-lieu-b-rue-auberge.png`
 
@@ -406,7 +406,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### C2 · Rue de l'auberge, matin de marché
-- **Statut** : à faire
+- **Statut** : fait — rangé `essais/2026-12-11-rue-matin-marche.png`, dans le jeu (marché de l'après-midi, jour 2)
 - **Fichier** : `2026-12-xx-rue-auberge-matin.png`
 - **Joindre** : `2026-12-04-lieu-b-rue-auberge.png`
 - **Note** : Sert aussi au marché de l'après-midi du chapitre 1 (le jeu n'a aujourd'hui que la rue du soir).
@@ -419,7 +419,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### C3 · Le port à l'aube
-- **Statut** : à faire
+- **Statut** : fait — rangé `essais/2026-12-11-port-aube.png`, dans le jeu (embarquement, fin du chapitre 1)
 - **Fichier** : `2026-12-xx-port-aube.png`
 - **Joindre** : `2026-12-04-lieu-a-port.png`
 - **Note** : Sert à la dernière scène du chapitre 1 : l'embarquement à l'aube.

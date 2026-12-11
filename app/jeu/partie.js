@@ -159,8 +159,13 @@
   /* L'image du lieu, choisie par le code d'après le lieu et le moment. */
   function image(etat) {
     const m = moment(etat).id;
-    if (etat.lieu === 'rue') return m === 'nuit' ? 'rue-nuit' : (etat.chapitre && etat.jour >= 2 && m === 'soiree') ? 'fete' : 'rue-soir';
-    if (etat.lieu === 'port') return 'port';
+    if (etat.lieu === 'rue') {
+      if (m === 'nuit') return 'rue-nuit';
+      if (etat.chapitre && etat.jour >= 2 && m === 'soiree') return 'fete';
+      if (etat.chapitre && etat.jour >= 2 && m === 'apres-midi') return 'marche';
+      return 'rue-soir';
+    }
+    if (etat.lieu === 'port') return etat.chapitreFini ? 'port-aube' : 'port';
     return 'auberge-' + m;
   }
 

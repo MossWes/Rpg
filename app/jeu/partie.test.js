@@ -283,8 +283,11 @@ test('un parchemin dans les objets survit à la sauvegarde (JSON)', () => {
 test("la fête a son image le soir du jour 2, le parchemin a la sienne", () => {
   const e = jouerChapitre(); e.jour = 2; e.moment = 2; e.lieu = 'rue';
   assert.strictEqual(P.image(e), 'fete');
-  e.moment = 1; assert.strictEqual(P.image(e), 'rue-soir');
+  e.moment = 0; assert.strictEqual(P.image(e), 'rue-soir');
   assert.strictEqual(P.PARCHEMIN.img, 'parchemin');
+  e.moment = 1; assert.strictEqual(P.image(e), 'marche');
+  e.lieu = 'port'; assert.strictEqual(P.image(e), 'port');
+  e.chapitreFini = true; assert.strictEqual(P.image(e), 'port-aube');
 });
 
 console.log(`\n${ok} tests réussis`);

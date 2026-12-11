@@ -386,7 +386,7 @@ const CARTE = [
 const $ = id => document.getElementById(id);
 
 /* précharge les images */
-['auberge-matin','auberge-apres-midi','auberge-soiree','auberge-nuit','fete','parchemin', ...CARTE.map(c=>c.img)].forEach(n => { const i = new Image(); i.src = `images/${n}.webp`; });
+['auberge-matin','auberge-apres-midi','auberge-soiree','auberge-nuit','fete','parchemin','marche','port-aube', ...CARTE.map(c=>c.img)].forEach(n => { const i = new Image(); i.src = `images/${n}.webp`; });
 
 let visible = 'img-a';
 function montrerImage(nom){
