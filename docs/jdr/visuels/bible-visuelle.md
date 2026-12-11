@@ -109,3 +109,6 @@ mêmes ouvertures, même place pour chaque meuble fixe.
   la cité elfique de [Z-N] (forêt dense, arbre géant, cité ronde murée). Aucune n'est faite.
 - **Le crâne de la plage sud [L-05]** : marque de l'entité scellée (lore v6). Greg n'a pas demandé d'image ; la carte et
   la bible l'ont déjà (énorme crâne de bête, plage sud de l'île).
+
+## Figurines reçues (2026-12-11)
+Aubergiste (portrait A6, figurine A5) et les 4 brigands (A1 à A4, rescapés de la brume) sont rangés dans `essais/2026-12-11-*.png`, détourés en `app/images/*.webp` et branchés dans le plan de combat (socle rouge = ennemi, pastille B1/B2/M1).

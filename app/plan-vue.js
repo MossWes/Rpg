@@ -9,6 +9,16 @@ const $ = id => document.getElementById(id);
 const CLE = 'skailand-combat';
 const COULEUR = { guerrier: '#a8322a', rodeur: '#4f7a3a', roublard: '#5a4a7a', clerc: '#c89a2e' };
 /* Où est le centre du socle dans l'image de la figurine (fractions). */
+/* Les figurines des brigands (images/*.webp, détourées) : [fichier, x, y du centre du socle]. */
+const FIG_BRIGANDS = {
+  malfrat: ['malfrat-combat', 0.511, 0.745],
+  bandit: [['bandit-cimeterre-combat', 0.471, 0.763], ['bandite-arbalete-combat', 0.565, 0.765], ['bandit2-cimeterre-combat', 0.525, 0.795]]
+};
+function figBrigand(a) {
+  if (a.type === 'malfrat') return FIG_BRIGANDS.malfrat;
+  const n = Math.max(1, parseInt(String(a.id).slice(1), 10) || 1);
+  return FIG_BRIGANDS.bandit[(n - 1) % FIG_BRIGANDS.bandit.length];
+}
 const SOCLE = { repos: [0.498, 0.585], combat: [0.513, 0.733] };
 const LENT = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const attendre = ms => new Promise(r => setTimeout(r, LENT() ? ms : 0));
@@ -108,8 +118,14 @@ function dessinerFigurines(instantane) {
     const d = document.createElement('div');
     d.id = 'fig-' + a.id; d.title = a.nom;
     if (a.camp === 'brigands') {
-      d.className = 'pion ennemi' + (s.etat !== 'actif' ? ' ko' : '') + (s.pv < a.pvMax && s.etat === 'actif' ? ' blesse' : '');
-      d.innerHTML = `<span>${a.type === 'malfrat' ? 'M' : 'B'}${a.id.slice(1)}</span>`;
+      const fb = figBrigand(a);
+      d.className = 'fig ennemi' + (s.etat !== 'actif' ? ' ko' : '') + (s.pv < a.pvMax && s.etat === 'actif' ? ' blesse' : '');
+      d.style.transform = `translate(${-fb[1] * 100}%, ${-fb[2] * 100}%)`;
+      const img = document.createElement('img');
+      img.src = `images/${fb[0]}.webp`; img.alt = a.nom;
+      d.appendChild(img);
+      const tag = document.createElement('span'); tag.className = 'num'; tag.textContent = (a.type === 'malfrat' ? 'M' : 'B') + a.id.slice(1);
+      d.appendChild(tag);
     } else {
       const h = heroObj(a.id);
       if (h.figurine) {
