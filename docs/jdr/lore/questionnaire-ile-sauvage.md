@@ -16,14 +16,14 @@ sens à tout ça. Avec tes réponses, on construit :
 
 Les questions marquées **★** sont celles dont le jeu a besoin tout de suite : sans elles, le narrateur n'a pas le
 droit d'inventer ce que cherchent les brigands ni l'indice qu'ils laissent, et la soirée tourne court.
-Le reste sert à la seconde aventure et à relier l'île au reste du monde.
+Le reste (B à H) sert à la suite de la campagne et à relier l'île au reste du monde.
 
 ## Pour Claude : comment mener le questionnaire
 Applique les règles de `projet-greg.md` (cohérence, codes, pas de copie, ton). En plus :
 1. **Une question à la fois.** Rappelle en une ligne ce qui est déjà fixé sur le sujet (avec les codes de
    `prototype.md`), puis pose la question. Attends la réponse avant de passer à la suivante.
-2. **Les ★ d'abord** (partie A), dans l'ordre. Ensuite, demande à Greg s'il veut continuer, et sur quelle partie
-   (B à F). Il peut s'arrêter quand il veut : une autre conversation pourra reprendre là où il s'est arrêté.
+2. **Les ★ d'abord** (partie A, seulement ce qui reste à répondre), dans l'ordre. Ensuite, demande à Greg s'il veut continuer, et sur quelle partie
+   (B à H). Il peut s'arrêter quand il veut : une autre conversation pourra reprendre là où il s'est arrêté.
 3. **Les pistes** sous chaque question sont là pour débloquer Greg, **seulement s'il sèche**. Ne les propose pas
    d'emblée. Ce ne sont que des exemples : son idée passe avant, même très différente.
 4. **Creuse une réponse courte** par une seule question de relance (« Pourquoi ? », « Qui d'autre le sait ? »,
@@ -53,52 +53,45 @@ Applique les règles de `projet-greg.md` (cohérence, codes, pas de copie, ton).
 - **L'oiseau doré [S-01]** : apparu avant la ville, disparu depuis des siècles. La famille du seigneur garde son
   héritage (un savoir, un lieu, un serment) et, peut-être, descend de lui. Selon Greg, l'oiseau se cache sous une
   apparence humaine parmi ses descendants (peut-être le seigneur lui-même : hypothèse non validée).
+- **Le chapitre 1 de Greg** : les rescapés de la brume [F-03] cherchent le vieux [P-06], qui a confié le parchemin ancien [S-03]
+  à l'aubergiste ; le lendemain, fête de l'oiseau doré, silhouette encapuchonnée ; puis départ pour le volcan.
 - **La soirée à l'auberge** : des brigands entrent, une bagarre éclate et se joue sur le plan. Les héros peuvent
   gagner ou perdre ; les brigands ne tuent personne. Après la bagarre vient la nuit, puis l'aventure doit démarrer.
 
 ## A. La première aventure ★ (ce dont le jeu a besoin tout de suite)
 
-**A1 ★ Qui sont les brigands, et pour qui travaillent-ils ?**
-Une bande de 3 à 4 combattants (un chef, des hommes de main). Ils agissent seuls ou pour quelqu'un.
-**Répondu (2026-12-11)** : les rescapés de la brume [F-03], un équipage qui a perdu son bateau sur l'île, pour leur propre compte. Pas liés à [F-02].
-- *Pistes* : des hommes de ceux qui veulent ouvrir le sceau [F-02] ; des pilleurs de ruines payés par un collectionneur ; des hommes d'une famille rivale de celle du
-  seigneur ; des marins d'un équipage qui a déjà tenté d'aborder l'île.
+### Déjà répondu par Greg (ne pas reposer ces questions)
+- **A1 Les brigands** : les rescapés de la brume [F-03], un équipage qui a perdu son bateau sur l'île, pour leur propre compte.
+- **A2 Ce qu'ils cherchent** : leur ancien camarade, le vieux de la cheminée [P-06], revenu de l'île, méconnaissable.
+- **A3 (en partie) L'indice** : le parchemin ancien [S-03], illisible, que le vieux a confié à l'aubergiste en gage d'une dette.
+- **A5 (en partie) Le lendemain** : la fête de l'oiseau doré ; une silhouette encapuchonnée allume le feu à la place du seigneur.
+- **A6 La fin** : les héros découvrent une partie du secret et embarquent pour le volcan [Z-NE].
 
-**A2 ★ Que cherchent-ils à l'auberge, ce soir-là ?**
-**Répondu (2026-12-11)** : leur ancien camarade [P-06], assis près de la cheminée, méconnaissable ; ils ne trouvent pas ce qu'il rapportait.
-Un objet, une personne ou une information. Pourquoi ici, et pourquoi ce soir ?
-- *Pistes* : une vieille carte marine des fondateurs ; un voyageur qui revient de l'île ; l'aubergiste elle-même.
+### Il reste à répondre
 
-**A3 ★ L'indice : qu'est-ce que les héros trouvent après la bagarre ?**
-**Répondu en partie (2026-12-11)** : un parchemin ancien [S-03], illisible. **Reste** : comment il arrive aux mains des héros.
-Un objet concret, qu'on peut décrire et tenir en main (sur un brigand, par terre, ou donné par l'aubergiste).
-Que montre-t-il, que dit-il, et que comprennent les héros en le voyant ?
-- *Pistes* : un médaillon à l'oiseau doré qui n'appartient qu'à la famille du seigneur ; une page de carte marine
-  avec une route vers l'île ; une lettre signée d'un sceau inconnu.
+**A3 ★ Comment le parchemin arrive-t-il aux mains des héros ?**
+L'aubergiste le garde en gage. Qu'est-ce qui la décide à le leur confier (ou qui le leur prend, le leur vend, le leur vole) ?
+Et que voient-ils dessus : une écriture, un dessin, une carte, un sceau ?
+- *Pistes* : elle le leur confie au matin parce qu'ils ont protégé le vieux dans la bagarre ; le vieux, muet, le leur désigne du doigt ; un brigand en fuite en a emporté une moitié.
 
-**A4 ★ L'aubergiste [P-01] : qui est-elle ?**
-**Répondu en partie (2026-12-11)** : elle garde le parchemin en gage d'une dette du vieux. **Reste** : son nom, son passé.
-Son nom, son passé, ce qu'elle sait (de la ville, du seigneur, de l'île). Est-elle mêlée à ce que cherchent les
-brigands ? Le jeu montre déjà qu'elle en sait un peu plus qu'elle ne le dit.
-- *Pistes* : une ancienne navigatrice qui a vu l'île de près ; une confidente de la femme du seigneur ; la gardienne,
-  sans le savoir, de ce que cherchent les brigands.
+**A4 ★ L'aubergiste [P-01] : son nom et son passé**
+Elle garde le parchemin. Que sait-elle de la ville, du seigneur, de l'île ? Pourquoi le vieux lui devait-il de l'argent ?
+Le nom de son auberge ?
+- *Pistes* : une ancienne navigatrice qui a vu l'île de près ; une confidente de la femme du seigneur.
 
-**A5 ★ Le lendemain : où l'indice mène-t-il les héros ?**
-**Répondu en partie (2026-12-11)** : la fête de l'oiseau doré, où une silhouette encapuchonnée allume le feu à la place du seigneur. **Reste** : qui elle est, et les lieux de l'enquête.
-La prochaine étape de l'enquête, avant l'île : qui voir, où aller, dans la ville ou dans la région de départ.
-La région offre : la tour de garde [L-06] sur sa colline, les 5 villages [L-07] à [L-11], le lac au pied des
-montagnes, les grottes marines et les arches de pierre de la côte.
-- *Pistes* : le phare de la ville ; un village de pêcheurs de la côte ; la tour de garde, abandonnée ou pas.
+**A5 ★ La fête de l'oiseau doré**
+Qui est la silhouette encapuchonnée (une doublure envoyée par la femme du seigneur, le seigneur déguisé, autre) ? Qui est
+l'habitué qui remarque la fausse démarche, et que font les héros de ce qu'ils voient ? Y a-t-il d'autres lieux à visiter
+entre la bagarre et le départ (le phare, la tour de garde [L-06], un village) ?
 
-**A6 ★ Comment se termine la première aventure ?**
-**Répondu (2026-12-11)** : les héros découvrent une partie du secret et embarquent pour le volcan [Z-NE]. (Greg prévoit ensuite les elfes de [Z-N] avant l'île : voir `prototype.md`, partie 8, point H.)
-Ce que les héros découvrent ou obtiennent au bout de l'enquête, et ce qui les décide à partir vers l'île.
-- *Pistes* : ils apprennent que le seigneur est allé sur l'île, pas au nord ; ils obtiennent un bateau et une route
-  sûre ; les commanditaires des brigands partent avant eux.
+**A6 ★ Pourquoi le volcan ?**
+Qu'est-ce qui pousse les héros à embarquer pour les nains [F-01] : un conseil de l'aubergiste, ce qu'ils apprennent à la
+fête, la réputation des équipements nains ? Qui leur donne le bateau, et comment la traversée se passe-t-elle ?
 
 **A7 La femme du seigneur [P-04] : quel rôle dans cette aventure ?**
-Son nom (et son titre : Greg dit « la reine », mais le seigneur n'est pas un roi ; « la dame du port » en titre et « la reine » en surnom ? à choisir avec Wesley). Comment cache-t-elle l'absence
-de son mari ? Croise-t-elle les héros : commanditaire discrète, obstacle, ou on ne la voit pas encore ?
+Son nom et son titre. Greg dit « la reine », mais le seigneur n'est pas un roi : « la dame du port » en titre et « la reine » en
+surnom ? (à choisir avec Wesley). Comment cache-t-elle l'absence de son mari ? Croise-t-elle les héros : commanditaire
+discrète, obstacle, ou on ne la voit pas encore ?
 
 **A8 Les personnes à créer**
 Un garde de la ville, un ou deux habitués de l'auberge : un nom, une phrase de description, ce qu'ils savent.
@@ -181,6 +174,23 @@ piste pour une aventure plus tard, pas plus.
 La carte du monde est trop petite pour les montrer. Sur quelle côte sont ceux du continent du nord [Z-N] et du
 continent de l'est [Z-NE] ?
 
+## H. La campagne : les chapitres 2 et 3 (proposés par Greg)
+
+**H1 Les nains du volcan : leurs quêtes**
+Le chapitre 2 se passe chez les nains [F-01]. Deux ou trois quêtes annexes : qui demande quoi, où (la ville de surface, la
+porte, les forges de lave), et ce qui amène les héros à conclure qu'il faut aller dans le nord [Z-N].
+
+**H2 Le nom, le roi et la quête de la cité naine [L-12]**
+Son nom, son roi. Les nains ont « les meilleurs équipements » : que peuvent y acheter ou gagner les héros ?
+
+**H3 Le peuple elfique ancien [F-04]**
+Son nom propre à ce monde (pas de « hauts elfes »), sa cité (la cité ronde murée de la carte ? l'arbre géant ?), qui peut lire
+le parchemin, et ce que dit le parchemin.
+
+**H4 L'île dans la campagne**
+Greg place l'île après les nains et les elfes. Quand les héros y vont-ils, et pourquoi à ce moment-là ? (Wesley tranche
+l'ordre, voir `prototype.md` partie 8, point H.)
+
 ## G. Les noms (si l'envie vient)
-Le nom de la ville portuaire (Vængskjöldr ou Skjoldvinge, à confirmer avec Wesley), du seigneur, de l'auberge, de
+Le nom de la ville portuaire (Vængskjöldr ou Skjoldvinge ; Wesley recommande Skjoldvinge, à confirmer), du seigneur, de
 l'île, de la cité en ruines, du dragon, de l'entité scellée.
