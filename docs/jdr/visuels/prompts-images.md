@@ -7,13 +7,15 @@
 > (remplace `xx` par le jour). Pour le jeu, les figurines doivent avoir un **fond transparent**.
 
 **Ordre conseillé** : A (le combat a besoin des brigands), puis F (le chapitre 1 : le vieux, le parchemin, la fête), puis B1 à B7, puis C, puis D (étape 8). E plus tard.
-**Total** : 41 images (mis à jour le 2026-12-11).
+**Total** : 41 images (mis à jour le 2026-12-11). **Faites : 11** (A1 à A6, F2, F3, B1b, B1c, B2c). **À refaire : 2** (B1a, B2a : bordure brûlée). **À faire : 28**.
+Chaque prompt a une ligne **Statut**. Les portraits ont chacun un fond propre au personnage ; les figurines des héros suivants prennent comme référence le guerrier humain (même socle et même angle).
 
 ## A. La bagarre de l'auberge (pour le jeu tout de suite)
 
 > Mis à jour le 2026-12-11 : les brigands sont les « rescapés de la brume » (lore de Greg, `prototype.md` v6 [F-03]), un équipage qui a perdu son bateau sur l'île. Les 4 prompts A1 à A4 le disent ; refais-les si tu en avais déjà fait avec « brigands des quais ».
 
 ### A1 · Bandit au cimeterre (figurine de combat)
+- **Statut** : fait — rangée dans `essais/2026-12-11-bandit-cimeterre-combat.png` et dans le jeu
 - **Fichier** : `2026-12-xx-bandit-cimeterre-combat.png`
 - **Joindre** : `2026-12-04-heroine-figurine-combat.png` + `2026-12-04-lieu-c-interieur-auberge-v2.png`
 
@@ -21,11 +23,12 @@
 Cette image doit rester cohérente avec l'image jointe. Garde : le style des figurines et du monde (image 1 : la figurine de l'héroïne en combat ; image 2 : l'intérieur de l'auberge).
 Crée la figurine d'un bandit : humain, homme d'une trentaine d'années, peau hâlée, barbe noire mal taillée, foulard brun noué sur la tête, gilet de cuir râpé sur une chemise ouverte, bottes de marin. Rescapé de la brume : marin d'un équipage qui a perdu son bateau en tentant d'atteindre l'île sauvage. Vêtements de marin déchirés et durcis par le sel, peau brûlée par le vent et le soleil, armes dépareillées ; sans aucun blason ni emblème (il agit pour son propre compte). Il vient pour assommer, pas pour tuer : air hagard, épuisé et désespéré, pas monstrueux.
 Posture de combat : il avance en frappant, cimeterre levé, l'autre main tendue pour attraper.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### A2 · Bandite à l'arbalète (figurine de combat)
+- **Statut** : fait — dans le jeu
 - **Fichier** : `2026-12-xx-bandite-arbalete-combat.png`
 - **Joindre** : `2026-12-04-heroine-figurine-combat.png` + `2026-12-04-lieu-c-interieur-auberge-v2.png`
 
@@ -33,11 +36,12 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 Cette image doit rester cohérente avec l'image jointe. Garde : le style des figurines et du monde (image 1 : la figurine de l'héroïne en combat ; image 2 : l'intérieur de l'auberge).
 Crée la figurine d'une bandite : halfeline, femme, peau mate, cheveux bruns courts en bataille, cicatrice sur la joue, manteau de toile goudronnée trop grand pour elle, carquois de carreaux à la ceinture. Rescapé de la brume : marin d'un équipage qui a perdu son bateau en tentant d'atteindre l'île sauvage. Vêtements de marin déchirés et durcis par le sel, peau brûlée par le vent et le soleil, armes dépareillées ; sans aucun blason ni emblème (il agit pour son propre compte). Il vient pour assommer, pas pour tuer : air hagard, épuisé et désespéré, pas monstrueux.
 Posture de combat : un genou à terre, elle vise avec une arbalète légère.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### A3 · Bandit au cimeterre n° 2 (figurine de combat)
+- **Statut** : fait — dans le jeu
 - **Fichier** : `2026-12-xx-bandit2-cimeterre-combat.png`
 - **Joindre** : `2026-12-04-heroine-figurine-combat.png` + `2026-12-04-lieu-c-interieur-auberge-v2.png`
 - **Note** : Les combats à 2 joueurs mettent 3 bandits : il faut un troisième visage.
@@ -46,11 +50,12 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 Cette image doit rester cohérente avec l'image jointe. Garde : le style des figurines et du monde (image 1 : la figurine de l'héroïne en combat ; image 2 : l'intérieur de l'auberge).
 Crée la figurine d'un bandit : elfe, homme maigre, longs cheveux noirs gras attachés, peau pâle, regard méfiant, veste de cuir noir rapiécée, ceinture de corde, une arbalète légère dans le dos. Rescapé de la brume : marin d'un équipage qui a perdu son bateau en tentant d'atteindre l'île sauvage. Vêtements de marin déchirés et durcis par le sel, peau brûlée par le vent et le soleil, armes dépareillées ; sans aucun blason ni emblème (il agit pour son propre compte). Il vient pour assommer, pas pour tuer : air hagard, épuisé et désespéré, pas monstrueux.
 Posture de combat : en garde, cimeterre bas, prêt à frapper de côté.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### A4 · Le malfrat, chef des brigands (figurine de combat)
+- **Statut** : fait — dans le jeu
 - **Fichier** : `2026-12-xx-malfrat-combat.png`
 - **Joindre** : `2026-12-04-heroine-figurine-combat.png` + `2026-12-04-lieu-c-interieur-auberge-v2.png`
 - **Note** : Le malfrat n'apparaît qu'à partir de 3 joueurs.
@@ -59,11 +64,12 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 Cette image doit rester cohérente avec l'image jointe. Garde : le style des figurines et du monde (image 1 : la figurine de l'héroïne en combat ; image 2 : l'intérieur de l'auberge).
 Crée la figurine du chef des brigands, un malfrat : naine, femme massive et large d'épaules, cheveux gris tressés serrés, nez cassé, armure de cuir clouté, gros gants. Rescapé de la brume : marin d'un équipage qui a perdu son bateau en tentant d'atteindre l'île sauvage. Vêtements de marin déchirés et durcis par le sel, peau brûlée par le vent et le soleil, armes dépareillées ; sans aucun blason ni emblème (il agit pour son propre compte). Il vient pour assommer, pas pour tuer : air hagard, épuisé et désespéré, pas monstrueux. Elle commande : c'est la plus dangereuse.
 Posture de combat : une masse d'armes dans chaque main, elle frappe vers l'avant ; une arbalète lourde pend dans son dos.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### A5 · L'aubergiste (figurine au repos)
+- **Statut** : fait — rangée ; pas encore affichée dans le jeu
 - **Fichier** : `2026-12-xx-aubergiste-figurine.png`
 - **Joindre** : `2026-12-05-heroine-figurine-detouree.png` + `2026-12-04-lieu-c-interieur-auberge-v2.png`
 - **Note** : Elle sert au bouton « Appeler l'aubergiste » pendant le combat.
@@ -71,11 +77,12 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : l'aubergiste telle qu'elle est dans l'image 2 (l'intérieur de l'auberge), et le style de figurine de l'image 1.
 Crée la figurine de l'aubergiste : une femme brune aux cheveux bouclés, foulard rouge, gilet de cuir sur une chemise claire, manches retroussées, tablier, un torchon sur l'épaule. Elle tient un gourdin de bois court, prête à défendre sa salle, l'air décidé et un peu agacé.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### A6 · L'aubergiste (portrait)
+- **Statut** : fait — rangée
 - **Fichier** : `2026-12-xx-aubergiste-portrait.png`
 - **Joindre** : `2026-12-04-heroine-portrait.png` + `2026-12-04-lieu-c-interieur-auberge-v2.png`
 - **Note** : Pour sa fiche dans le carnet, plus tard.
@@ -92,6 +99,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 > Ajouté le 2026-12-11 (lore de Greg, `prototype.md` v6 : [P-06] le vieux, [S-03] le parchemin, la fête de l'oiseau doré).
 
 ### F1 · Le vieux de la cheminée (portrait)
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-vieux-cheminee-portrait.png`
 - **Joindre** : `2026-12-11-aubergiste-portrait.png` + `2026-12-04-lieu-c-interieur-auberge-v2.png`
 - **Note** : Il revient de l'île sauvage, méconnaissable ; pour sa fiche dans le carnet. Il est assis près de la cheminée dès le début de la soirée.
@@ -104,6 +112,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### F2 · Le parchemin ancien (objet)
+- **Statut** : fait — dans le jeu (carnet)
 - **Fichier** : `2026-12-xx-parchemin-ancien.png`
 - **Joindre** : `2026-12-04-carte-parchemin.png`
 - **Note** : S'affiche dans le carnet quand l'aubergiste le confie aux héros. L'écriture doit être **illisible**, inventée : aucune vraie lettre.
@@ -116,6 +125,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### F3 · La place de la fête de l'oiseau doré (soirée)
+- **Statut** : fait — dans le jeu (fête du jour 2)
 - **Fichier** : `2026-12-xx-place-fete-oiseau-dore.png`
 - **Joindre** : `2026-12-04-lieu-a-port.png` + `2026-12-04-lieu-b-rue-auberge.png`
 - **Note** : Le soir du jour 2 : le seigneur doit allumer le grand feu. La silhouette encapuchonnée doit rester **de loin et anonyme**. Un lieu, plusieurs moments : garde la conversation si tu veux ensuite la même place de jour.
@@ -130,240 +140,262 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ## B. Les héros : lot 1 (7 héros, 3 images chacun)
 
 ### B1a · Humain guerrier : portrait
+- **Statut** : à refaire — la bordure brûlée est restée ; refaire avec le nouveau prompt (fond cohérent + sans bordure)
 - **Fichier** : `2026-12-xx-humain-guerrier-portrait.png`
 - **Joindre** : `2026-12-11-aubergiste-portrait.png`
 - **Note** : Commence une conversation par héros : portrait d'abord, puis les deux figurines dans la même conversation.
 
 ```
-Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose).
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
 Portrait d'un nouveau héros : humain, homme d'une trentaine d'années, peau brune, cheveux noirs courts, barbe courte, une vieille cicatrice au sourcil. Cotte de mailles sous un tabard bleu nuit usé (sans blason), ceinture de cuir, épée longue au côté, bouclier rond en bois cerclé de fer, arbalète en bandoulière dans le dos.
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou de l'auberge (lanternes, bois, pierre). Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : les remparts de pierre de la ville portuaire au crépuscule, une lanterne de fer, un garde lointain sans blason lisible. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B1b · Humain guerrier : figurine au repos
+- **Statut** : fait — rangée, pas encore dans le jeu
 - **Fichier** : `2026-12-xx-humain-guerrier-figurine.png`
 - **Joindre** : le portrait que tu viens de faire + `2026-12-05-heroine-figurine-detouree.png`
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage, cheveux, couleurs, équipement), et l'angle et le socle de la figurine de l'image 2.
 Figurine au repos de ce héros : debout, détendu, arme rangée ou tenue basse. Rappel du personnage : humain, homme d'une trentaine d'années, peau brune, cheveux noirs courts, barbe courte, une vieille cicatrice au sourcil. Cotte de mailles sous un tabard bleu nuit usé (sans blason), ceinture de cuir, épée longue au côté, bouclier rond en bois cerclé de fer, arbalète en bandoulière dans le dos.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B1c · Humain guerrier : figurine en combat
+- **Statut** : fait — rangée, pas encore dans le jeu
 - **Fichier** : `2026-12-xx-humain-guerrier-figurine-combat.png`
 - **Joindre** : la figurine au repos que tu viens de faire + `2026-12-04-heroine-figurine-combat.png`
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
 Même figurine, en posture de combat : il charge, épée longue levée, bouclier en avant.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B2a · Naine clerc : portrait
+- **Statut** : à refaire — bordure brûlée, et elle ressemble à une humaine ; refaire avec le nouveau prompt
 - **Fichier** : `2026-12-xx-naine-clerc-portrait.png`
 - **Joindre** : `2026-12-11-aubergiste-portrait.png`
 
 ```
-Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose).
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
 Portrait d'un nouveau héros : naine (bien reconnaissable : plus petite et trapue qu'une humaine, épaules larges, mains larges, nez large, mâchoire carrée, sans barbe), femme robuste, cheveux blond cuivré tressés en couronne, peau claire rosée, joues rouges, yeux gris. Cotte de mailles sous un tabard blanc et or, bouclier rond, masse d'armes, et à son cou un symbole sacré rond en or SANS motif lisible (le dieu n'est pas encore choisi).
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou de l'auberge (lanternes, bois, pierre). Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : une petite chapelle de pierre, bougies et lanternes dorées, voûte basse, aucun symbole ni vitrail à motif. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B2b · Naine clerc : figurine au repos
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-naine-clerc-figurine.png`
-- **Joindre** : le portrait que tu viens de faire + `2026-12-05-heroine-figurine-detouree.png`
+- **Joindre** : le portrait que tu viens de faire + `2026-12-11-humain-guerrier-figurine.png`
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage, cheveux, couleurs, équipement), et l'angle et le socle de la figurine de l'image 2.
 Figurine au repos de ce héros : debout, détendu, arme rangée ou tenue basse. Rappel du personnage : naine, femme robuste, cheveux blond cuivré tressés en couronne, peau claire rosée, joues rouges, yeux gris. Cotte de mailles sous un tabard blanc et or, bouclier rond, masse d'armes, et à son cou un symbole sacré rond en or SANS motif lisible (le dieu n'est pas encore choisi).
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B2c · Naine clerc : figurine en combat
+- **Statut** : fait — rangée et détourée (le fond était un damier dessiné)
 - **Fichier** : `2026-12-xx-naine-clerc-figurine-combat.png`
-- **Joindre** : la figurine au repos que tu viens de faire + `2026-12-04-heroine-figurine-combat.png`
+- **Joindre** : la figurine au repos que tu viens de faire + `2026-12-11-humain-guerrier-figurine-combat.png`
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
 Même figurine, en posture de combat : elle lève sa masse d'une main et tend de l'autre son symbole sacré, qui rayonne d'une douce lumière dorée (un soin).
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B3a · Haut-elfe rôdeur : portrait
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-elfe-rodeur-portrait.png`
 - **Joindre** : `2026-12-11-aubergiste-portrait.png`
 
 ```
-Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose).
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
 Portrait d'un nouveau héros : haut-elfe, homme élancé, longs cheveux argentés tenus par un bandeau de cuir, peau olive, yeux verts, oreilles longues et fines. Armure de cuir gris et vert sombre, cape grise à capuche, arc long, carquois, épée courte à la hanche.
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou de l'auberge (lanternes, bois, pierre). Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : une lisière de forêt dans la lumière dorée de fin de journée, troncs de chênes et feuillage ambré. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B3b · Haut-elfe rôdeur : figurine au repos
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-elfe-rodeur-figurine.png`
-- **Joindre** : le portrait que tu viens de faire + `2026-12-05-heroine-figurine-detouree.png`
+- **Joindre** : le portrait que tu viens de faire + `2026-12-11-humain-guerrier-figurine.png`
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage, cheveux, couleurs, équipement), et l'angle et le socle de la figurine de l'image 2.
 Figurine au repos de ce héros : debout, détendu, arme rangée ou tenue basse. Rappel du personnage : haut-elfe, homme élancé, longs cheveux argentés tenus par un bandeau de cuir, peau olive, yeux verts, oreilles longues et fines. Armure de cuir gris et vert sombre, cape grise à capuche, arc long, carquois, épée courte à la hanche.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B3c · Haut-elfe rôdeur : figurine en combat
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-elfe-rodeur-figurine-combat.png`
-- **Joindre** : la figurine au repos que tu viens de faire + `2026-12-04-heroine-figurine-combat.png`
+- **Joindre** : la figurine au repos que tu viens de faire + `2026-12-11-humain-guerrier-figurine-combat.png`
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
 Même figurine, en posture de combat : un genou à terre, il décoche une flèche, l'arc tendu au maximum.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B4a · Halfeline roublarde : portrait
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-halfeline-roublarde-portrait.png`
 - **Joindre** : `2026-12-11-aubergiste-portrait.png`
 
 ```
-Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose).
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
 Portrait d'un nouveau héros : halfeline, femme vive, cheveux châtains courts et ébouriffés, peau mate, taches de rousseur, grands yeux noisette. Armure de cuir sombre ajustée, capuche rabattue sur les épaules, rapière fine, dague à la ceinture, arc court dans le dos, petites sacoches et un trousseau de crochets.
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou de l'auberge (lanternes, bois, pierre). Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : une ruelle étroite du port à la tombée de la nuit, toits penchés, une lanterne, ombres profondes. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B4b · Halfeline roublarde : figurine au repos
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-halfeline-roublarde-figurine.png`
-- **Joindre** : le portrait que tu viens de faire + `2026-12-05-heroine-figurine-detouree.png`
+- **Joindre** : le portrait que tu viens de faire + `2026-12-11-humain-guerrier-figurine.png`
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage, cheveux, couleurs, équipement), et l'angle et le socle de la figurine de l'image 2.
 Figurine au repos de ce héros : debout, détendu, arme rangée ou tenue basse. Rappel du personnage : halfeline, femme vive, cheveux châtains courts et ébouriffés, peau mate, taches de rousseur, grands yeux noisette. Armure de cuir sombre ajustée, capuche rabattue sur les épaules, rapière fine, dague à la ceinture, arc court dans le dos, petites sacoches et un trousseau de crochets.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B4c · Halfeline roublarde : figurine en combat
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-halfeline-roublarde-figurine-combat.png`
-- **Joindre** : la figurine au repos que tu viens de faire + `2026-12-04-heroine-figurine-combat.png`
+- **Joindre** : la figurine au repos que tu viens de faire + `2026-12-11-humain-guerrier-figurine-combat.png`
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
 Même figurine, en posture de combat : elle se fend en avant, rapière tendue, la dague prête dans l'autre main.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B5a · Demi-orque guerrière : portrait
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-demi-orque-guerriere-portrait.png`
 - **Joindre** : `2026-12-11-aubergiste-portrait.png`
 
 ```
-Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose).
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
 Portrait d'un nouveau héros : demi-orque, femme grande et musclée, peau gris-vert, petites défenses, cheveux noirs tressés sur un côté du crâne rasé, yeux ambre. Cotte de mailles, épaulière de cuir, épée longue, bouclier rond peint de bandes ocre (sans blason).
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou de l'auberge (lanternes, bois, pierre). Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : une cour d'armes de pierre à l'aube, râteliers d'armes et poteaux d'entraînement, lumière dorée rasante. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B5b · Demi-orque guerrière : figurine au repos
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-demi-orque-guerriere-figurine.png`
-- **Joindre** : le portrait que tu viens de faire + `2026-12-05-heroine-figurine-detouree.png`
+- **Joindre** : le portrait que tu viens de faire + `2026-12-11-humain-guerrier-figurine.png`
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage, cheveux, couleurs, équipement), et l'angle et le socle de la figurine de l'image 2.
 Figurine au repos de ce héros : debout, détendu, arme rangée ou tenue basse. Rappel du personnage : demi-orque, femme grande et musclée, peau gris-vert, petites défenses, cheveux noirs tressés sur un côté du crâne rasé, yeux ambre. Cotte de mailles, épaulière de cuir, épée longue, bouclier rond peint de bandes ocre (sans blason).
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B5c · Demi-orque guerrière : figurine en combat
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-demi-orque-guerriere-figurine-combat.png`
-- **Joindre** : la figurine au repos que tu viens de faire + `2026-12-04-heroine-figurine-combat.png`
+- **Joindre** : la figurine au repos que tu viens de faire + `2026-12-11-humain-guerrier-figurine-combat.png`
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
 Même figurine, en posture de combat : elle bloque derrière son bouclier, épée prête à riposter, les pieds bien ancrés.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B6a · Tieffelin clerc : portrait
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-tieffelin-clerc-portrait.png`
 - **Joindre** : `2026-12-11-aubergiste-portrait.png`
 
 ```
-Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose).
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
 Portrait d'un nouveau héros : tieffelin, homme, peau rouge sombre, cornes recourbées vers l'arrière, longue queue fine, yeux dorés sans pupille, cheveux noirs mi-longs. Cotte de mailles sous une robe pourpre sans motif, bouclier, masse d'armes, symbole sacré rond en or SANS motif lisible.
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou de l'auberge (lanternes, bois, pierre). Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : l'intérieur sombre d'un temple de pierre, colonnes, nombreuses bougies, reflets pourpres et dorés, aucun symbole lisible. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B6b · Tieffelin clerc : figurine au repos
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-tieffelin-clerc-figurine.png`
-- **Joindre** : le portrait que tu viens de faire + `2026-12-05-heroine-figurine-detouree.png`
+- **Joindre** : le portrait que tu viens de faire + `2026-12-11-humain-guerrier-figurine.png`
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage, cheveux, couleurs, équipement), et l'angle et le socle de la figurine de l'image 2.
 Figurine au repos de ce héros : debout, détendu, arme rangée ou tenue basse. Rappel du personnage : tieffelin, homme, peau rouge sombre, cornes recourbées vers l'arrière, longue queue fine, yeux dorés sans pupille, cheveux noirs mi-longs. Cotte de mailles sous une robe pourpre sans motif, bouclier, masse d'armes, symbole sacré rond en or SANS motif lisible.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B6c · Tieffelin clerc : figurine en combat
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-tieffelin-clerc-figurine-combat.png`
-- **Joindre** : la figurine au repos que tu viens de faire + `2026-12-04-heroine-figurine-combat.png`
+- **Joindre** : la figurine au repos que tu viens de faire + `2026-12-11-humain-guerrier-figurine-combat.png`
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
 Même figurine, en posture de combat : il tend la main vers un allié : une lumière dorée en jaillit (un soin), la masse dans l'autre main.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B7a · Humain roublard : portrait
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-humain-roublard-portrait.png`
 - **Joindre** : `2026-12-11-aubergiste-portrait.png`
 
 ```
-Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose).
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage en buste, la lumière chaude et la finition du portrait joint (ce n'est PAS le même personnage ; ne copie ni son visage, ni ses vêtements, ni sa pose, ni son arrière-plan : l'arrière-plan est décrit plus bas).
 Portrait d'un nouveau héros : humain, homme d'une cinquantaine d'années, peau très foncée, crâne rasé, barbe grise taillée court, regard calme et rusé. Long manteau de cuir sombre sur une armure de cuir, rapière, dague, arc court, bague de cuivre.
-Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou de l'auberge (lanternes, bois, pierre). Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : le quai du port la nuit, cordages, tonneaux et caisses, lanternes qui se reflètent sur l'eau, mâts de bateaux au loin. Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées. Cadrage en buste (tête, épaules, torse). AUCUNE bordure, AUCUN cadre, aucun bord brûlé, déchiré ou vieilli : l'image va jusqu'aux bords.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B7b · Humain roublard : figurine au repos
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-humain-roublard-figurine.png`
-- **Joindre** : le portrait que tu viens de faire + `2026-12-05-heroine-figurine-detouree.png`
+- **Joindre** : le portrait que tu viens de faire + `2026-12-11-humain-guerrier-figurine.png`
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur son portrait (image 1 : visage, cheveux, couleurs, équipement), et l'angle et le socle de la figurine de l'image 2.
 Figurine au repos de ce héros : debout, détendu, arme rangée ou tenue basse. Rappel du personnage : humain, homme d'une cinquantaine d'années, peau très foncée, crâne rasé, barbe grise taillée court, regard calme et rusé. Long manteau de cuir sombre sur une armure de cuir, rapière, dague, arc court, bague de cuivre.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ### B7c · Humain roublard : figurine en combat
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-humain-roublard-figurine-combat.png`
-- **Joindre** : la figurine au repos que tu viens de faire + `2026-12-04-heroine-figurine-combat.png`
+- **Joindre** : la figurine au repos que tu viens de faire + `2026-12-11-humain-guerrier-figurine-combat.png`
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le personnage exactement comme sur sa figurine au repos (image 1) ; l'angle, le socle et l'énergie de l'image 2.
 Même figurine, en posture de combat : il esquive de côté en frappant de sa rapière, son manteau tournoie.
-Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
+Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur le même socle rond en bois doré décoré de cailloux et de feuilles mortes. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Vrai fond transparent (PNG), sans damier ni quadrillage dessiné ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ## C. Les lieux du prototype à finir
 
 ### C1 · Rue de l'auberge au crépuscule, corrigée
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-rue-auberge-crepuscule-v2.png`
 - **Joindre** : `2026-12-04-lieu-b-rue-auberge.png`
 
@@ -374,6 +406,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### C2 · Rue de l'auberge, matin de marché
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-rue-auberge-matin.png`
 - **Joindre** : `2026-12-04-lieu-b-rue-auberge.png`
 - **Note** : Sert aussi au marché de l'après-midi du chapitre 1 (le jeu n'a aujourd'hui que la rue du soir).
@@ -386,6 +419,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### C3 · Le port à l'aube
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-port-aube.png`
 - **Joindre** : `2026-12-04-lieu-a-port.png`
 - **Note** : Sert à la dernière scène du chapitre 1 : l'embarquement à l'aube.
@@ -398,6 +432,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### C4 · Le port la nuit
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-port-nuit.png`
 - **Joindre** : `2026-12-04-lieu-a-port.png`
 
@@ -410,6 +445,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ## D. La journée en ville (étape 8)
 
 ### D1 · La place du marché (matin)
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-marche-matin.png`
 - **Joindre** : `2026-12-04-lieu-a-port.png` + `2026-12-04-lieu-b-rue-auberge.png`
 - **Note** : Un lieu, plusieurs moments : garde la conversation pour faire ensuite l'après-midi et la soirée (même cadrage, autre lumière, autres gens).
@@ -422,6 +458,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### D2 · La forge (intérieur, jour)
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-forge-jour.png`
 - **Joindre** : `2026-12-04-lieu-c-interieur-auberge-v2.png`
 
@@ -433,6 +470,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### D3 · L'armurerie (boutique, jour)
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-armurerie-jour.png`
 - **Joindre** : `2026-12-04-lieu-c-interieur-auberge-v2.png`
 - **Note** : Servira d'écran de boutique (acheter, vendre).
@@ -447,6 +485,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ## E. Plus tard (lore de Greg déjà écrit)
 
 ### E1 · La cité naine sous le volcan : la grande porte
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-cite-naine-porte.png`
 - **Joindre** : `2026-12-04-carte-monde-v3.png`
 - **Note** : Lore de Greg du 2026-12-05 ([L-12]). Pas urgent pour le prototype.
@@ -458,6 +497,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### E2 · La ville de surface devant le volcan
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-ville-surface-volcan.png`
 - **Joindre** : `2026-12-04-carte-monde-v3.png`
 - **Note** : Lore de Greg ([L-12], `prototype.md` v6) : le château noir est la forteresse de la ville de surface, bâtie peu à peu devant l'entrée de la cité naine. Les images de référence de Greg (pierre claire, vallées vertes) ne servent que pour la composition : garde les couleurs de la carte.
@@ -470,6 +510,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### E3 · La cité elfique du nord
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-cite-elfique-nord.png`
 - **Joindre** : `2026-12-04-carte-monde-v3.png`
 - **Note** : Lore de Greg ([F-04], chapitre 3) : « la cité dans les arbres ». Sur la carte du continent du nord : un arbre géant au nord, une cité ronde entourée d'un mur au centre. Piste de Greg : la cité ronde est la capitale, le peuple vit dans l'arbre géant ou la forêt autour. Le nom du peuple n'est pas choisi : aucune enseigne.
@@ -481,6 +522,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### E4 · Le crâne géant de la plage sud de l'île
+- **Statut** : à faire
 - **Fichier** : `2026-12-xx-ile-crane-geant.png`
 - **Joindre** : `2026-12-04-carte-monde-v3.png`
 - **Note** : [L-05], lié à l'entité scellée ([P-05]) : le lore ne dit pas encore de quelle bête est ce crâne ; ne montre ni le dragon ni aucune créature vivante.
