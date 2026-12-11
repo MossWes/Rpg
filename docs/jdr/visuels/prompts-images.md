@@ -7,7 +7,7 @@
 > (remplace `xx` par le jour). Pour le jeu, les figurines doivent avoir un **fond transparent** (PNG avec canal alpha, ni blanc ni damier) : chaque prompt de figurine le répète.
 
 **Ordre conseillé** : A (le combat a besoin des brigands), puis F (le chapitre 1 : le vieux, le parchemin, la fête), puis B1 à B7, puis C, puis D (étape 8). E plus tard.
-**Total** : 44 images (dont 3 pour Aewsky, section G, provisoires) (mis à jour le 2026-12-11). **Faites : 36** (A1 à A6, F1, F2, F3, les 7 héros B1 à B7 complets, Aewsky B8a à B8c, C1, C2, C3). **À refaire : 0**. **À faire : 8** (C4, D1 à D3, E1 à E4).
+**Total** : 44 images (dont 3 pour Aewsky, section G, provisoires) (mis à jour le 2026-12-11). **Faites : 39** (A1 à A6, F1, F2, F3, les 7 héros B1 à B7 complets, Aewsky B8a à B8c, C1 à C4, D1, D2). **À refaire : 0**. **À faire : 5** (D3, E1 à E4).
 Chaque prompt a une ligne **Statut**. Les portraits de héros gardent la bordure de parchemin brûlé et ont chacun un fond propre au personnage ; les figurines des héros suivants prennent comme référence le guerrier humain (même socle et même angle).
 
 ## A. La bagarre de l'auberge (pour le jeu tout de suite)
@@ -432,7 +432,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### C4 · Le port la nuit
-- **Statut** : à faire
+- **Statut** : fait — rangée dans `essais/2026-12-11-port-nuit.png` et dans le jeu (le port, la nuit)
 - **Fichier** : `2026-12-xx-port-nuit.png`
 - **Joindre** : `2026-12-04-lieu-a-port.png`
 
@@ -445,7 +445,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ## D. La journée en ville (étape 8)
 
 ### D1 · La place du marché (matin)
-- **Statut** : à faire
+- **Statut** : fait — rangée dans `essais/2026-12-11-marche-matin.png` et dans `app/images/place-marche-matin.webp` (pas encore de lieu « place » dans le jeu)
 - **Fichier** : `2026-12-xx-marche-matin.png`
 - **Joindre** : `2026-12-04-lieu-a-port.png` + `2026-12-04-lieu-b-rue-auberge.png`
 - **Note** : Un lieu, plusieurs moments : garde la conversation pour faire ensuite l'après-midi et la soirée (même cadrage, autre lumière, autres gens).
@@ -458,7 +458,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### D2 · La forge (intérieur, jour)
-- **Statut** : à faire
+- **Statut** : fait — rangée dans `essais/2026-12-11-forge-jour.png` et dans `app/images/forge.webp` (pas encore de lieu « forge » dans le jeu)
 - **Fichier** : `2026-12-xx-forge-jour.png`
 - **Joindre** : `2026-12-04-lieu-c-interieur-auberge-v2.png`
 

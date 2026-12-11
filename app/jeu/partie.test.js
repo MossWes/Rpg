@@ -287,6 +287,7 @@ test("la fête a son image le soir du jour 2, le parchemin a la sienne", () => {
   assert.strictEqual(P.PARCHEMIN.img, 'parchemin');
   e.moment = 1; assert.strictEqual(P.image(e), 'marche');
   e.lieu = 'port'; assert.strictEqual(P.image(e), 'port');
+  e.moment = 3; assert.strictEqual(P.image(e), 'port-nuit'); e.moment = 1;
   e.chapitreFini = true; assert.strictEqual(P.image(e), 'port-aube');
 });
 

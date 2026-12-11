@@ -165,7 +165,7 @@
       if (etat.chapitre && etat.jour >= 2 && m === 'apres-midi') return 'marche';
       return 'rue-soir';
     }
-    if (etat.lieu === 'port') return etat.chapitreFini ? 'port-aube' : 'port';
+    if (etat.lieu === 'port') return etat.chapitreFini ? 'port-aube' : (m === 'nuit' ? 'port-nuit' : 'port');
     return 'auberge-' + m;
   }
 
