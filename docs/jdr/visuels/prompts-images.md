@@ -189,7 +189,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### B2b · Naine clerc : figurine au repos
-- **Statut** : fait — rangée `essais/2026-12-11-naine-clerc-figurine.png`, détourée dans `app/images/`, pas encore dans le jeu
+- **Statut** : fait — rangée `essais/2026-12-11-naine-clerc-figurine.png` (PNG transparent ; original en `-fond-blanc`), détourée dans `app/images/`, pas encore dans le jeu
 - **Fichier** : `2026-12-xx-naine-clerc-figurine.png`
 - **Joindre** : le portrait que tu viens de faire + `2026-12-11-humain-guerrier-figurine.png`
 
