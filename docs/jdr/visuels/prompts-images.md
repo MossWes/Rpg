@@ -7,7 +7,7 @@
 > (remplace `xx` par le jour). Pour le jeu, les figurines doivent avoir un **fond transparent** (PNG avec canal alpha, ni blanc ni damier) : chaque prompt de figurine le répète.
 
 **Ordre conseillé** : A (le combat a besoin des brigands), puis F (le chapitre 1 : le vieux, le parchemin, la fête), puis B1 à B7, puis C, puis D (étape 8). E plus tard.
-**Total** : 44 images (dont 3 pour Aewsky, section G, provisoires) (mis à jour le 2026-12-11). **Faites : 33** (A1 à A6, F1, F2, F3, les 7 héros B1 à B7 complets, C1, C2, C3). **À refaire : 0**. **À faire : 11** (C4, D1 à D3, E1 à E4, Aewsky G).
+**Total** : 44 images (dont 3 pour Aewsky, section G, provisoires) (mis à jour le 2026-12-11). **Faites : 36** (A1 à A6, F1, F2, F3, les 7 héros B1 à B7 complets, Aewsky B8a à B8c, C1, C2, C3). **À refaire : 0**. **À faire : 8** (C4, D1 à D3, E1 à E4).
 Chaque prompt a une ligne **Statut**. Les portraits de héros gardent la bordure de parchemin brûlé et ont chacun un fond propre au personnage ; les figurines des héros suivants prennent comme référence le guerrier humain (même socle et même angle).
 
 ## A. La bagarre de l'auberge (pour le jeu tout de suite)
@@ -540,7 +540,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 > Palette : noir céleste dominant, or pour les runes et la lumière sacrée, argent pour l'armure, bleu nuit en contraste, rouge céleste seulement pour les pouvoirs supérieurs. Fais le portrait d'abord, puis les deux figurines dans la même conversation.
 
 ### B8a · Aewsky : portrait
-- **Statut** : à faire
+- **Statut** : fait — rangée dans `essais/2026-12-11-aewsky-portrait.png` et dans `app/images/` (provisoire : pas affichée dans le jeu)
 - **Fichier** : `2026-12-xx-aewsky-portrait.png`
 - **Joindre** : `2026-12-11-naine-clerc-portrait.png`
 - **Note** : Provisoire. Fond choisi : sanctuaire ancien aux runes dorées (à confirmer avec Greg).
@@ -553,7 +553,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### B8b · Aewsky : figurine au repos
-- **Statut** : à faire
+- **Statut** : fait — rangée dans `essais/2026-12-11-aewsky-figurine.png` et dans `app/images/` (provisoire : pas affichée dans le jeu)
 - **Fichier** : `2026-12-xx-aewsky-figurine.png`
 - **Joindre** : le portrait que tu viens de faire + `2026-12-11-humain-guerrier-figurine.png`
 - **Note** : Il est plus grand et plus massif que les autres héros : garde-le entier sur le socle, sans réduire sa carrure.
@@ -566,7 +566,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 
 ### B8c · Aewsky : figurine en combat
-- **Statut** : à faire
+- **Statut** : fait — rangée dans `essais/2026-12-11-aewsky-figurine-combat.png` et dans `app/images/` (provisoire : pas affichée dans le jeu)
 - **Fichier** : `2026-12-xx-aewsky-figurine-combat.png`
 - **Joindre** : la figurine au repos que tu viens de faire + `2026-12-11-humain-guerrier-figurine-combat.png`
 
