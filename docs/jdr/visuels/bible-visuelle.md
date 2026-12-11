@@ -104,3 +104,5 @@ mêmes ouvertures, même place pour chaque meuble fixe.
 - **La ville de surface** : serrée au pied de la montagne, autour du château noir, façade de la montagne sculptée.
 - **Couleurs imposées** : roche sombre, cendres, lueur orange de la lave ; l'eau des cascades fume. Les images de
   référence de Greg (pierre claire, vallées vertes) servent pour la composition seulement.
+- **Le crâne de la plage sud [L-05]** : marque de l'entité scellée (lore v6). Greg n'a pas demandé d'image ; la carte et
+  la bible l'ont déjà (énorme crâne de bête, plage sud de l'île).

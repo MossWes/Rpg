@@ -125,6 +125,7 @@ Ces questions ne changent pas les règles, mais le jeu doit pouvoir les nommer :
 4. **La monnaie** : pièces d'or, d'argent et de cuivre (SRD). Leur nom local ? Frappées à l'oiseau doré [S-01] ?
 5. **Les brigands** : des pirates (le SRD dit que les pirates sont « les bandits des mers ») ? Pour qui
    travaillent-ils ? Ce qu'ils cherchent et l'indice restent à écrire (`../lore/prototype.md`, partie 5).
+   **Piste de Greg (2026-12-11)** : des gens voudraient ouvrir le sceau de l'île ([F-02]) ; lien avec les brigands à trancher.
 6. **La magie** : est-elle courante, rare, mal vue ? Ça change la façon dont les PNJ réagissent au clerc et au
    tieffelin.
 7. **Le peuple bestial** (demande de Greg, vote du 2026-12-05) : son nom, d'où il vient, sa place dans la ville

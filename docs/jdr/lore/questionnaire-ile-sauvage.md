@@ -1,7 +1,7 @@
 # Questionnaire — l'île sauvage et les deux premières aventures
 
 > Troisième fichier du projet Claude de Greg, à côté de `projet-greg.md` et `prototype.md` (version 6).
-> Greg peut aussi le coller au début d'une conversation. Rédigé le 2026-12-05 par Wesley et Claude.
+> Greg peut aussi le coller au début d'une conversation. Rédigé le 2026-12-05 par Wesley et Claude ; mis à jour le 2026-12-11 avec le lore de Greg (sceau, entité).
 
 ## Pour Greg, en deux lignes
 Ouvre une conversation dans ton projet et écris : **« On fait le questionnaire de l'île. »**
@@ -43,11 +43,16 @@ Applique les règles de `projet-greg.md` (cohérence, codes, pas de copie, ton).
   tour effondrée, des arbres morts et des marais ; sur la plage sud, un énorme crâne de bête.
 - **Le dragon [P-03]** : un seul. Il vit vers les ruines du nord et chasse dans les mers autour. Il connaît le
   secret de la famille du seigneur et ses conséquences.
+- **Le sceau [S-02]** : il y a des millénaires, le dragon et l'oiseau doré ont scellé ensemble une entité légendaire
+  [P-05] sur l'île. Si l'un des deux disparaît, le sceau s'affaiblit. Le crâne de la plage sud marque cette légende.
+  Des gens [F-02] voudraient ouvrir le sceau : ils ont compris que tuer le dragon ou l'oiseau réveillerait l'entité.
 - **La ville portuaire [L-03]** : fondée par des gens venus du nord, berceau de la navigation (bateaux, cartes,
   routes, phares et signaux qui évitent le dragon). Le seigneur [P-02] est absent depuis des années sans que les
-  habitants le sachent ; sa femme [P-04] gouverne en secret et le cherche vers le nord.
+  habitants le sachent ; sa femme [P-04] (initiée au secret par le serment du mariage) gouverne en secret et le
+  cherche vers le nord. Chaque terre a un petit port, sauf l'île.
 - **L'oiseau doré [S-01]** : apparu avant la ville, disparu depuis des siècles. La famille du seigneur garde son
-  héritage (un savoir, un lieu, un serment) et, peut-être, descend de lui.
+  héritage (un savoir, un lieu, un serment) et, peut-être, descend de lui. Selon Greg, l'oiseau se cache sous une
+  apparence humaine parmi ses descendants (peut-être le seigneur lui-même : hypothèse non validée).
 - **La soirée à l'auberge** : des brigands entrent, une bagarre éclate et se joue sur le plan. Les héros peuvent
   gagner ou perdre ; les brigands ne tuent personne. Après la bagarre vient la nuit, puis l'aventure doit démarrer.
 
@@ -55,7 +60,8 @@ Applique les règles de `projet-greg.md` (cohérence, codes, pas de copie, ton).
 
 **A1 ★ Qui sont les brigands, et pour qui travaillent-ils ?**
 Une bande de 3 à 4 combattants (un chef, des hommes de main). Ils agissent seuls ou pour quelqu'un.
-- *Pistes* : des pilleurs de ruines payés par un collectionneur ; des hommes d'une famille rivale de celle du
+*Déjà dit par Greg* : des gens voudraient ouvrir le sceau [F-02] ; il se demande s'ils sont liés aux brigands.
+- *Pistes* : des hommes de ceux qui veulent ouvrir le sceau [F-02] ; des pilleurs de ruines payés par un collectionneur ; des hommes d'une famille rivale de celle du
   seigneur ; des marins d'un équipage qui a déjà tenté d'aborder l'île.
 
 **A2 ★ Que cherchent-ils à l'auberge, ce soir-là ?**
@@ -86,7 +92,7 @@ Ce que les héros découvrent ou obtiennent au bout de l'enquête, et ce qui les
   sûre ; les commanditaires des brigands partent avant eux.
 
 **A7 La femme du seigneur [P-04] : quel rôle dans cette aventure ?**
-Son nom (et son titre : « la reine », « la dame du port »… à choisir avec Wesley). Comment cache-t-elle l'absence
+Son nom (et son titre : Greg dit « la reine », mais le seigneur n'est pas un roi ; « la dame du port » en titre et « la reine » en surnom ? à choisir avec Wesley). Comment cache-t-elle l'absence
 de son mari ? Croise-t-elle les héros : commanditaire discrète, obstacle, ou on ne la voit pas encore ?
 
 **A8 Les personnes à créer**
@@ -111,15 +117,17 @@ qui s'est passé ?
   dragon tolère ; l'un est vide, l'autre ne l'est pas.
 
 **B5 L'énorme crâne, sur la plage du sud**
-De quelle bête ? Qui l'a tuée, et quand ? Les marins le voient-ils comme un avertissement ?
+Greg : il marque la légende de l'entité scellée [P-05]. Est-ce le crâne de l'entité, d'un de ses serviteurs, ou d'une bête
+tuée pendant le combat ? Les marins le voient-ils comme un avertissement ?
 
 ## C. Le dragon [P-03]
 
 **C1 Que garde-t-il ?**
-Pourquoi reste-t-il près des ruines du nord ? Protège-t-il quelque chose, ou quelqu'un ?
+Probablement le sceau [S-02] : où est-il exactement sur l'île ? Et pourquoi chasse-t-il les bateaux, alors que les phares des
+fondateurs servent à l'éviter ? (Piste : il écarte les curieux pour protéger le sceau.)
 
 **C2 Comment sait-il le secret de la famille du seigneur ?**
-Et que se passerait-il si tout le monde le savait ?
+Parce qu'il a scellé l'entité avec l'oiseau ? Et que se passerait-il si tout le monde le savait ?
 
 **C3 Une rencontre avec les héros, comment ?**
 Peut-il parler ? Se bat-il, marchande-t-il, pose-t-il une énigme, observe-t-il seulement ?
@@ -151,7 +159,8 @@ Ce qui attend les héros au bout (un trésor, une vérité, une personne, le sei
 avant eux ?
 
 **E4 Le lieu gardé par la famille du seigneur**
-L'héritage de l'oiseau est « un savoir, un lieu, un serment ». Ce lieu est-il sur l'île ? Sinon, où ?
+L'héritage de l'oiseau est « un savoir, un lieu, un serment ». Ce lieu est-il sur l'île (près du sceau ?) ? Sinon, où ?
+Et où l'oiseau se cache-t-il, si le seigneur n'est pas lui ?
 
 ## F. Les liens avec le reste du monde (court)
 
@@ -169,4 +178,4 @@ continent de l'est [Z-NE] ?
 
 ## G. Les noms (si l'envie vient)
 Le nom de la ville portuaire (Vængskjöldr ou Skjoldvinge, à confirmer avec Wesley), du seigneur, de l'auberge, de
-l'île, de la cité en ruines, du dragon.
+l'île, de la cité en ruines, du dragon, de l'entité scellée.

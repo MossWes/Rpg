@@ -92,6 +92,7 @@
 - **Une seule référence** : `lore/prototype.md` (versionné, codes [L-…] pour chaque élément). Les cartes font foi.
 - Greg développe le lore avec son Claude (`lore/projet-greg.md`), envoie un fichier d'apport ; le Claude de Wesley le
   fusionne et signale les contradictions (procédure : `lore/README.md`).
+- **2026-12-11** : lore de Greg fusionné en `prototype.md` v6 (sceau, entité, femme du seigneur, ville cosmopolite, voies maritimes). Six points à trancher listés dans la partie 8 du fichier ; l'apport du 11/12 remplace celui du 05/12 (les deux sont gardés dans `lore/apports/`). Les questions ★ du questionnaire (brigands, indice) restent sans réponse.
 
 ## Idées tirées des commentaires (2026-12-04, pas encore décidées)
 > Relues dans les réponses détaillées de Wesley et Greg. À reprendre quand on construira la partie concernée.
