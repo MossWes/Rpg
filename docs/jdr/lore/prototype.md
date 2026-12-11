@@ -4,7 +4,7 @@
 > première aventure : quand Greg ou Wesley parlent d'un lieu, d'un personnage ou d'une image, Claude sait tout de suite
 > de quoi il s'agit. Seul le Claude de Wesley le modifie, après validation des deux.
 
-**Version : 6 — 2026-12-11.** Chaque apport indique la version sur laquelle il s'appuie.
+**Version : 7 — 2026-12-11.** Chaque apport indique la version sur laquelle il s'appuie.
 
 ## 0. Comment lire ce fichier
 - **Fixé** : décidé et/ou dessiné. On ne le contredit pas ; pour le changer, on le propose explicitement.
@@ -41,6 +41,14 @@
 | [L-13] | **La cité elfique** | la cité de la forêt, la cité aux arbres | La cité ronde murée de la forêt du nord [Z-N], bâtie entre des arbres géants. Nom, peuple et histoire à trouver |
 | [P-02] | **Le seigneur du port** | le seigneur, le maître du château | Le seigneur de la ville portuaire, au château en haut de la ville |
 | [P-03] | **Le dragon** | le dragon de l'île, le dragon des mers | La créature mythique de l'île sauvage |
+| [P-04] | **La reine** | la femme du seigneur | Elle gouverne la ville en secret depuis l'absence du seigneur (apport de Greg du 2026-12-05) |
+| [P-05] | **Le capitaine de la garde** | le capitaine | Chef de la garde de la ville [L-03] |
+| [P-06] | **Le maître du port** | le maître des quais | Il tient les quais et sait qui arrive et repart |
+| [P-07] | **Le chef des marchands** | le doyen des marchands | Le plus influent des marchands de la ville |
+| [P-08] | **L'archiviste-cartographe** | le cartographe | Il garde les cartes et le savoir des fondateurs |
+| [P-09] | **Le commanditaire des brigands** | celui qui paie les brigands | Celui pour qui travaillent les brigands de la bagarre |
+| [P-10] | **L'habitué informateur** | l'informateur de l'auberge | Un habitué de l'auberge [L-04] qui vend ce qu'il entend |
+| [P-11] | **L'émissaire nain** | l'émissaire du volcan | Envoyé des nains du volcan [F-01] au port |
 | [F-01] | **Les nains du volcan** | les nains de la lave | Le peuple de la cité naine [L-12], maître des forges de lave |
 | [S-01] | **L'oiseau doré** | le blason, le phénix, l'aigle | Le blason de la ville portuaire, et l'oiseau légendaire disparu qu'il représente |
 
@@ -128,7 +136,21 @@ Images : `lieu-a-port.png` (vue depuis la mer), `lieu-b-rue-auberge.png` (la rue
 - **Le seigneur [P-02]** vit au château en haut de la ville (voir 4).
 - **L'oiseau doré [S-01]** : un oiseau légendaire, apparu dans la région **avant** la ville. Il a disparu, et personne
   ne l'a vu depuis des siècles. Le blason de la ville en garde le souvenir.
-- **À trouver** : le nom de la ville, ce qu'elle commerce, ce que l'oiseau doré signifie aujourd'hui pour les habitants.
+- **Ce que la ville commerce** (voté 2026-12-11) : elle vit d'abord du **passage**, comme carrefour des routes maritimes
+  (droits de port, entrepôts, change, auberges). Sur les étals : poisson et sel des villages de la côte, grains et laine
+  des champs, bois de la forêt du nord-ouest, cartes marines et bateaux (le savoir des fondateurs), métal et armes de
+  lave des nains, arrivés par mer. Les fourrures et la glace du nord n'ont pas été retenues.
+- **Sa défense** (voté 2026-12-11) :
+  - **Sur terre** : une **petite garde de ville** et des **milices de village**. Pas d'armée permanente. Les ordres
+    viennent du château, au nom du seigneur : la garde ne sait pas qu'il est parti.
+  - **La tour de garde [L-06]** est un poste de guet tenu par une **petite garnison**, réduite depuis quelques années.
+    Elle signale par feux et bannière vers la ville et les villages.
+  - **Les 5 villages** ont chacun une **milice** et un **chef** qui répond à la ville. En alerte, ils envoient des
+    hommes vers la ville par les routes.
+  - **Par la mer** : le phare, les signaux et quelques **bateaux de patrouille**. Pas de flotte de guerre : le danger
+    de la mer est le dragon, pas une armée.
+- **À trouver** : le nom de la ville (candidats de Greg : Vængskjöldr, Skjoldvinge), ce que l'oiseau doré signifie
+  aujourd'hui pour les habitants, les noms de tous les personnages ci-dessous.
 
 ### L'auberge [L-04] — fixé (nom et histoire à trouver)
 Images : `lieu-c-interieur-auberge-v2.png` (soirée animée), `auberge-matin.png`, `auberge-apres-midi.png`, `auberge-nuit.png`.
@@ -181,11 +203,26 @@ Pas encore d'image. Sous le **volcan actif** du nord du continent de l'est [Z-NE
   de la ville et de l'île.
 - **Le seigneur du port [P-02]** : juste, ambitieux, et porteur d'un secret. **À trouver** : son nom, son secret.
 - **Le dragon [P-03]** : voir l'île sauvage [L-05].
+- **La reine [P-04]** (apport de Greg, 2026-12-05) : femme du seigneur. Il est **absent depuis plusieurs années** ; elle
+  **gouverne en secret** et **le cherche**, pensant qu'il est parti vers le nord. Elle connaît le serment de la famille.
+  Les habitants ignorent l'absence. **À trouver** : son nom, pourquoi le seigneur est parti.
+- **Les acteurs de la ville portuaire** (voté 2026-12-11). Pour chacun : ce qu'il veut, ce qu'il sait. **Noms à trouver.**
+  - **Le capitaine de la garde [P-05]** : veut protéger la ville. Ses ordres lui arrivent par écrit, jamais de vive voix ;
+    il soupçonne que le seigneur est absent.
+  - **Le maître du port [P-06]** : veut garder les quais en ordre. Il sait qui arrive, qui repart, et quels bateaux ont vu le dragon.
+  - **Le chef des marchands [P-07]** : veut une reine docile et un commerce ouvert. Il sait qu'elle prend seule des décisions.
+  - **L'archiviste-cartographe [P-08]** : veut garder les cartes des fondateurs. Il connaît une part de l'héritage de
+    l'oiseau doré : le savoir, pas le serment.
+  - **Le commanditaire des brigands [P-09]** : veut trouver quelque chose en ville (**à décider** avec le lien à l'île
+    sauvage). Il sait qui est parti vers le nord.
+  - **L'habitué informateur [P-10]** : veut vendre ce qu'il entend à l'auberge. Il connaît toutes les rumeurs, pas la vérité.
+  - **L'émissaire nain [P-11]** : veut ouvrir la voie de commerce vers la cité naine [L-12]. Il sait ce que le seigneur a
+    demandé aux nains avant de partir. (À reprendre quand Greg aura avancé sa cité.)
 - **Les héros** : ce sont les joueurs qui les créent (race, classe, caractéristiques). L'héroïne qui sert d'exemple
   pour les images (`heroine-portrait.png`, `heroine-figurine.png`) est une demi-elfe rôdeuse aux cheveux roux tressés,
   cape verte brodée de feuilles dorées, arc long. Ce n'est pas une héroïne imposée ; elle n'a pas de nom.
-- **À créer** : les brigands de la bagarre (qui sont-ils, pour qui travaillent-ils ?), un garde de la ville, un ou
-  deux habitués de l'auberge.
+- **À créer** : les brigands de la bagarre (qui sont-ils ? Ils travaillent pour le commanditaire [P-09] ; il reste à
+  dire ce qu'il cherche), les noms des acteurs ci-dessus.
 
 ## 5. La scène d'ouverture : « Une soirée à l'auberge »
 Ce qui est prévu pour le jeu :
@@ -219,6 +256,7 @@ Toutes les images sont dans le dépôt GitHub `MossWes/Rpg`, dans `docs/jdr/visu
 (`2026-12-04-`, `2026-12-05-` ou `2026-12-11-`) devant leur nom. Greg peut les joindre à une conversation pour que Claude les voie.
 
 ## 8. Journal des versions
+- **v7 — 2026-12-11** : vote sur la ville portuaire : commerce, défense (garde, tour [L-06], villages, mer) et sept acteurs [P-05 à P-11]. La reine [P-04] et l'absence du seigneur, tirées de l'apport de Greg du 2026-12-05, sont fixées pour que ces choix tiennent ; le reste de cet apport (nom de la ville, voies maritimes, lieu de la famille) reste à voter.
 - **v6 — 2026-12-11** : deux images gardées : la plage du crâne de l'île sauvage [L-05] et la cité elfique [L-13] (nouveau code, lore à trouver). Descriptions ajoutées, aucun fait de lore inventé.
 - **v5 — 2026-12-05** : premier apport de Greg fusionné : la cité naine sous le volcan [L-12] et les nains du volcan [F-01] (lave sans machines), le château noir = forteresse de la ville de surface, le seigneur du port [P-02], la légende de l'oiseau doré [S-01], le dragon [P-03] qui vit sur l'île et chasse en mer.
 - **v4 — 2026-12-04** : attitudes variées dans les foules ; auberge la nuit ; plan de combat de l'auberge (avec la seconde salle et la cuisine) ; héroïne d'exemple décrite.
