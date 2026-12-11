@@ -6,10 +6,12 @@
 > Vérifie chaque image avec la bible ; un détail faux : « même image, mais… ». Garde-la sous le nom indiqué, dans `essais/`
 > (remplace `xx` par le jour). Pour le jeu, les figurines doivent avoir un **fond transparent**.
 
-**Ordre conseillé** : A (le combat a besoin des brigands), puis B1 à B7, puis C, puis D (étape 8). E plus tard.
-**Total** : 35 images.
+**Ordre conseillé** : A (le combat a besoin des brigands), puis F (le chapitre 1 : le vieux, le parchemin, la fête), puis B1 à B7, puis C, puis D (étape 8). E plus tard.
+**Total** : 41 images (mis à jour le 2026-12-11).
 
 ## A. La bagarre de l'auberge (pour le jeu tout de suite)
+
+> Mis à jour le 2026-12-11 : les brigands sont les « rescapés de la brume » (lore de Greg, `prototype.md` v6 [F-03]), un équipage qui a perdu son bateau sur l'île. Les 4 prompts A1 à A4 le disent ; refais-les si tu en avais déjà fait avec « brigands des quais ».
 
 ### A1 · Bandit au cimeterre (figurine de combat)
 - **Fichier** : `2026-12-xx-bandit-cimeterre-combat.png`
@@ -17,7 +19,7 @@
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le style des figurines et du monde (image 1 : la figurine de l'héroïne en combat ; image 2 : l'intérieur de l'auberge).
-Crée la figurine d'un bandit : humain, homme d'une trentaine d'années, peau hâlée, barbe noire mal taillée, foulard brun noué sur la tête, gilet de cuir râpé sur une chemise ouverte, bottes de marin. Brigand des quais, vêtements usés et dépareillés de marin et de docker, sans aucun blason ni emblème (on ne sait pas encore pour qui ils travaillent). Il vient pour assommer, pas pour tuer : air dur et pressé, pas monstrueux.
+Crée la figurine d'un bandit : humain, homme d'une trentaine d'années, peau hâlée, barbe noire mal taillée, foulard brun noué sur la tête, gilet de cuir râpé sur une chemise ouverte, bottes de marin. Rescapé de la brume : marin d'un équipage qui a perdu son bateau en tentant d'atteindre l'île sauvage. Vêtements de marin déchirés et durcis par le sel, peau brûlée par le vent et le soleil, armes dépareillées ; sans aucun blason ni emblème (il agit pour son propre compte). Il vient pour assommer, pas pour tuer : air hagard, épuisé et désespéré, pas monstrueux.
 Posture de combat : il avance en frappant, cimeterre levé, l'autre main tendue pour attraper.
 Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
@@ -29,7 +31,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le style des figurines et du monde (image 1 : la figurine de l'héroïne en combat ; image 2 : l'intérieur de l'auberge).
-Crée la figurine d'une bandite : halfeline, femme, peau mate, cheveux bruns courts en bataille, cicatrice sur la joue, manteau de toile goudronnée trop grand pour elle, carquois de carreaux à la ceinture. Brigand des quais, vêtements usés et dépareillés de marin et de docker, sans aucun blason ni emblème (on ne sait pas encore pour qui ils travaillent). Il vient pour assommer, pas pour tuer : air dur et pressé, pas monstrueux.
+Crée la figurine d'une bandite : halfeline, femme, peau mate, cheveux bruns courts en bataille, cicatrice sur la joue, manteau de toile goudronnée trop grand pour elle, carquois de carreaux à la ceinture. Rescapé de la brume : marin d'un équipage qui a perdu son bateau en tentant d'atteindre l'île sauvage. Vêtements de marin déchirés et durcis par le sel, peau brûlée par le vent et le soleil, armes dépareillées ; sans aucun blason ni emblème (il agit pour son propre compte). Il vient pour assommer, pas pour tuer : air hagard, épuisé et désespéré, pas monstrueux.
 Posture de combat : un genou à terre, elle vise avec une arbalète légère.
 Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
@@ -42,7 +44,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le style des figurines et du monde (image 1 : la figurine de l'héroïne en combat ; image 2 : l'intérieur de l'auberge).
-Crée la figurine d'un bandit : elfe, homme maigre, longs cheveux noirs gras attachés, peau pâle, regard méfiant, veste de cuir noir rapiécée, ceinture de corde, une arbalète légère dans le dos. Brigand des quais, vêtements usés et dépareillés de marin et de docker, sans aucun blason ni emblème (on ne sait pas encore pour qui ils travaillent). Il vient pour assommer, pas pour tuer : air dur et pressé, pas monstrueux.
+Crée la figurine d'un bandit : elfe, homme maigre, longs cheveux noirs gras attachés, peau pâle, regard méfiant, veste de cuir noir rapiécée, ceinture de corde, une arbalète légère dans le dos. Rescapé de la brume : marin d'un équipage qui a perdu son bateau en tentant d'atteindre l'île sauvage. Vêtements de marin déchirés et durcis par le sel, peau brûlée par le vent et le soleil, armes dépareillées ; sans aucun blason ni emblème (il agit pour son propre compte). Il vient pour assommer, pas pour tuer : air hagard, épuisé et désespéré, pas monstrueux.
 Posture de combat : en garde, cimeterre bas, prêt à frapper de côté.
 Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
@@ -55,7 +57,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le style des figurines et du monde (image 1 : la figurine de l'héroïne en combat ; image 2 : l'intérieur de l'auberge).
-Crée la figurine du chef des brigands, un malfrat : naine, femme massive et large d'épaules, cheveux gris tressés serrés, nez cassé, armure de cuir clouté, gros gants. Brigand des quais, vêtements usés et dépareillés de marin et de docker, sans aucun blason ni emblème (on ne sait pas encore pour qui ils travaillent). Il vient pour assommer, pas pour tuer : air dur et pressé, pas monstrueux. Elle commande : c'est la plus dangereuse.
+Crée la figurine du chef des brigands, un malfrat : naine, femme massive et large d'épaules, cheveux gris tressés serrés, nez cassé, armure de cuir clouté, gros gants. Rescapé de la brume : marin d'un équipage qui a perdu son bateau en tentant d'atteindre l'île sauvage. Vêtements de marin déchirés et durcis par le sel, peau brûlée par le vent et le soleil, armes dépareillées ; sans aucun blason ni emblème (il agit pour son propre compte). Il vient pour assommer, pas pour tuer : air hagard, épuisé et désespéré, pas monstrueux. Elle commande : c'est la plus dangereuse.
 Posture de combat : une masse d'armes dans chaque main, elle frappe vers l'avant ; une arbalète lourde pend dans son dos.
 Figurine de jeu vue de dessus en trois-quarts, exactement le même angle de vue et la même taille que la figurine jointe, posée sur un socle rond de même taille, en bois sombre cerclé de rouge sombre (pour reconnaître un ennemi d'un coup d'œil), décoré de cailloux et de paille. Le personnage est entier, seul, centré ; la cape ou l'arme peuvent déborder un peu du socle. Fond transparent (PNG) ; si c'est impossible, fond blanc uni sans ombre portée.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
@@ -80,9 +82,49 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : l'aubergiste telle qu'elle est dans l'image 2, et le cadrage et la finition du portrait de l'image 1.
-Portrait de l'aubergiste : une femme brune d'une quarantaine d'années, cheveux bouclés retenus par un foulard rouge, gilet de cuir, chemise claire aux manches retroussées. Elle essuie une chope de cuivre. Chaleureuse mais rusée : elle en sait plus qu'elle ne le dit.
+Portrait de l'aubergiste : une femme brune d'une quarantaine d'années, cheveux bouclés retenus par un foulard rouge, gilet de cuir, chemise claire aux manches retroussées. Elle essuie une chope de cuivre. Chaleureuse mais rusée : elle en sait plus qu'elle ne le dit (elle garde le parchemin du vieux en gage d'une dette).
 Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou de l'auberge (lanternes, bois, pierre). Le personnage ne sourit pas au spectateur : il regarde légèrement de côté, occupé à ses pensées.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
+```
+
+## F. Le chapitre 1 de Greg : le vieux, le parchemin, la fête (pour le jeu tout de suite)
+
+> Ajouté le 2026-12-11 (lore de Greg, `prototype.md` v6 : [P-06] le vieux, [S-03] le parchemin, la fête de l'oiseau doré).
+
+### F1 · Le vieux de la cheminée (portrait)
+- **Fichier** : `2026-12-xx-vieux-cheminee-portrait.png`
+- **Joindre** : `2026-12-04-heroine-portrait.png` + `2026-12-04-lieu-c-interieur-auberge-v2.png`
+- **Note** : Il revient de l'île sauvage, méconnaissable ; pour sa fiche dans le carnet. Il est assis près de la cheminée dès le début de la soirée.
+
+```
+Cette image doit rester cohérente avec l'image jointe. Garde : le cadrage, la lumière et la finition du portrait de l'image 1 (ce n'est PAS le même personnage) et l'ambiance de l'auberge de l'image 2 (cheminée de pierre, lanternes, bois).
+Portrait d'un vieil homme, un marin revenu d'un long cauchemar : cheveux entièrement blancs, en désordre, visage creusé et brûlé par le sel et le vent, barbe blanche inégale, regard vide fixé sur un point lointain, mains tremblantes serrées sur une chope qu'il ne boit pas. Vêtements de marin en loques, une vieille couverture sur les épaules. Il est presque muet : sa bouche reste entrouverte, comme sur un mot qu'il répète sans cesse. Il n'est ni menaçant ni comique, seulement brisé.
+Portrait en buste, même cadrage, même lumière chaude et même finition que le portrait joint ; arrière-plan flou : la cheminée de pierre et ses flammes. Le personnage ne regarde pas le spectateur.
+Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
+```
+
+### F2 · Le parchemin ancien (objet)
+- **Fichier** : `2026-12-xx-parchemin-ancien.png`
+- **Joindre** : `2026-12-04-carte-parchemin.png`
+- **Note** : S'affiche dans le carnet quand l'aubergiste le confie aux héros. L'écriture doit être **illisible**, inventée : aucune vraie lettre.
+
+```
+Cette image doit rester cohérente avec l'image jointe. Garde : le grain, la couleur et les bords abîmés du parchemin de l'image jointe.
+Crée un parchemin ancien posé sur une table de bois sombre, à demi déroulé, tenu par deux pierres : papier épais, jauni, taché, aux bords brûlés et fendus, très vieux. Il est couvert de lignes d'une écriture totalement inconnue (des signes inventés, anguleux et fins, qui ne ressemblent à aucun alphabet existant). Au centre, un grand oiseau aux ailes ouvertes dessiné à l'encre brune et dorée, qui rappelle le blason de la ville portuaire mais en plus ancien, plus sauvage, plus stylisé. Rien d'autre : aucune carte, aucun nom, aucun mot lisible.
+Vue en légère plongée, lumière chaude d'une lanterne, relief marqué. 
+Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte lisible, aucune lettre de notre alphabet, aucun logo, aucun filigrane.
+```
+
+### F3 · La place de la fête de l'oiseau doré (soirée)
+- **Fichier** : `2026-12-xx-place-fete-oiseau-dore.png`
+- **Joindre** : `2026-12-04-lieu-a-port.png` + `2026-12-04-lieu-b-rue-auberge.png`
+- **Note** : Le soir du jour 2 : le seigneur doit allumer le grand feu. La silhouette encapuchonnée doit rester **de loin et anonyme**. Un lieu, plusieurs moments : garde la conversation si tu veux ensuite la même place de jour.
+
+```
+Cette image doit rester cohérente avec l'image jointe. Garde : l'architecture de la ville portuaire (image 1 : pierre claire, toits de tuile rouge, tours rondes aux toits coniques rouges, château en haut de la ville) et l'ambiance de la rue (image 2 : pavés, lanternes de fer, gardes au blason de l'oiseau doré sur fond rouge).
+Crée la place principale de la ville portuaire à la nuit tombante, un soir de fête : une grande place pavée en pente douce, des guirlandes de lanternes et de bannières rouges à l'oiseau doré tendues entre les maisons, des tables et des étals de fête, au centre un immense bûcher dressé que l'on vient d'allumer, ses flammes montant haut. Au loin, sur des marches au fond de la place, une silhouette encapuchonnée dans une cape sombre brodée d'un oiseau doré tend une torche vers le bûcher : on ne voit pas son visage, elle est petite et lointaine. Le château domine, éclairé, au-dessus des toits.
+Foule variée tournée vers le feu : humains, nains, elfes, halfelins, demi-orcs, tieffelins ; âges, sexes, peaux et visages tous différents. Attitudes variées : la plupart regardent le feu, quelques-uns rient, d'autres sont fatigués, méfiants, pensifs ou agacés ; au premier plan, un habitué fronce les sourcils en regardant la silhouette. Personne ne regarde le spectateur. Les noms des lieux ne sont pas écrits : aucune enseigne lisible.
+Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée du feu. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
 
 ## B. Les héros : lot 1 (7 héros, 3 images chacun)
@@ -334,6 +376,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ### C2 · Rue de l'auberge, matin de marché
 - **Fichier** : `2026-12-xx-rue-auberge-matin.png`
 - **Joindre** : `2026-12-04-lieu-b-rue-auberge.png`
+- **Note** : Sert aussi au marché de l'après-midi du chapitre 1 (le jeu n'a aujourd'hui que la rue du soir).
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le décor exactement (même rue, mêmes arches, même façade de l'auberge, mêmes étals, même cadrage).
@@ -345,6 +388,7 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ### C3 · Le port à l'aube
 - **Fichier** : `2026-12-xx-port-aube.png`
 - **Joindre** : `2026-12-04-lieu-a-port.png`
+- **Note** : Sert à la dernière scène du chapitre 1 : l'embarquement à l'aube.
 
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : le décor exactement : remparts de pierre claire, tours rondes aux toits coniques rouges, porte fortifiée sur le quai, le phare sur son rocher à l'ouest de l'entrée du port, la ville en pente aux toits rouges, le château en haut, les montagnes enneigées et la cascade derrière, les quais de bois, l'auberge au bord du quai avec son enseigne en chope. Même cadrage.
@@ -410,5 +454,40 @@ Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches
 ```
 Cette image doit rester cohérente avec l'image jointe. Garde : la géographie de la carte jointe : au nord du continent de l'est, le volcan actif, les coulées de lave, les terres cendrées, le château noir aux flèches pointues.
 Crée la grande porte de la cité naine, taillée dans la falaise au pied du volcan : façade sculptée, immenses portes ornées de runes, deux statues de nains-gardiens, un large escalier, un pont de pierre au-dessus d'un ravin, des cascades dont l'eau fume au contact de la roche chaude. Couleurs imposées : roche sombre, cendres, lueur orange de la lave. Des caravanes et des voyageurs de tous les peuples à l'échelle, pour montrer la taille.
+Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
+```
+
+### E2 · La ville de surface devant le volcan
+- **Fichier** : `2026-12-xx-ville-surface-volcan.png`
+- **Joindre** : `2026-12-04-carte-monde-v3.png`
+- **Note** : Lore de Greg ([L-12], `prototype.md` v6) : le château noir est la forteresse de la ville de surface, bâtie peu à peu devant l'entrée de la cité naine. Les images de référence de Greg (pierre claire, vallées vertes) ne servent que pour la composition : garde les couleurs de la carte.
+
+```
+Cette image doit rester cohérente avec l'image jointe. Garde : la géographie de la carte jointe : au nord du continent de l'est, le volcan actif qui fume, les coulées de lave, les terres sombres et cendrées, le château noir aux flèches pointues au pied du volcan.
+Crée la ville de surface construite devant l'entrée de la cité naine : une ville serrée de maisons de pierre sombre aux toits d'ardoise, qui grimpe en terrasses au pied de la montagne ; au centre, le château noir aux flèches pointues ; derrière elle, la façade de la montagne sculptée, avec l'immense porte de la cité naine à moitié visible. Des cascades dont l'eau fume, un pont de pierre, des ruelles étroites, des forges dont la lueur orange éclaire les rues. Couleurs imposées : roche sombre, cendres, lueur orange de la lave.
+Foule variée mais majoritairement de nains, avec des voyageurs de tous les peuples ; attitudes variées, personne ne regarde le spectateur. Aucune enseigne lisible.
+Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
+```
+
+### E3 · La cité elfique du nord
+- **Fichier** : `2026-12-xx-cite-elfique-nord.png`
+- **Joindre** : `2026-12-04-carte-monde-v3.png`
+- **Note** : Lore de Greg ([F-04], chapitre 3) : « la cité dans les arbres ». Sur la carte du continent du nord : un arbre géant au nord, une cité ronde entourée d'un mur au centre. Piste de Greg : la cité ronde est la capitale, le peuple vit dans l'arbre géant ou la forêt autour. Le nom du peuple n'est pas choisi : aucune enseigne.
+
+```
+Cette image doit rester cohérente avec l'image jointe. Garde : la géographie de la carte jointe : le continent du nord couvert d'une forêt dense de grands arbres, au centre une cité ronde entourée d'un mur, au nord un arbre géant, des cascades sur les falaises du sud, un grand pont de pierre à arches à l'ouest.
+Crée la cité des elfes anciens : une cité ronde entourée d'un mur de pierre pâle, au milieu d'une forêt de très grands arbres ; des passerelles, des plates-formes et des maisons de bois sculpté suspendues dans les branches ; derrière, l'arbre géant dont le tronc est large comme une tour. Lumière verte et dorée filtrée par le feuillage, brume légère. Quelques habitants elfes très anciens, graves et élégants, et des voyageurs d'autres peuples, tous différents ; personne ne regarde le spectateur.
+Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
+```
+
+### E4 · Le crâne géant de la plage sud de l'île
+- **Fichier** : `2026-12-xx-ile-crane-geant.png`
+- **Joindre** : `2026-12-04-carte-monde-v3.png`
+- **Note** : [L-05], lié à l'entité scellée ([P-05]) : le lore ne dit pas encore de quelle bête est ce crâne ; ne montre ni le dragon ni aucune créature vivante.
+
+```
+Cette image doit rester cohérente avec l'image jointe. Garde : l'île sauvage au centre de la carte : brume grise épaisse, récifs pointus, mer sombre et agitée, arbres morts, aucune ville ni route.
+Crée la plage sud de l'île sauvage : une grève de sable gris sous la brume, des récifs noirs qui percent les vagues, des arbres morts sur les dunes. Au centre, à moitié enfoui dans le sable, un énorme crâne de bête aux mâchoires longues et aux orbites immenses, gris et usé par les siècles, dont la mâchoire est aussi haute qu'une maison. Un mât brisé de bateau planté dans le sable à côté, pour donner l'échelle. Atmosphère lourde, silencieuse, inquiétante.
+Aucun personnage, aucune créature vivante visible.
 Style : peinture numérique détaillée de jeu de rôle fantasy, couleurs riches et chaudes, relief marqué, lumière dorée. Aucun texte, aucune lettre, aucun logo, aucun filigrane.
 ```
