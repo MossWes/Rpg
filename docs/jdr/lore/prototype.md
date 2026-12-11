@@ -4,7 +4,7 @@
 > première aventure : quand Greg ou Wesley parlent d'un lieu, d'un personnage ou d'une image, Claude sait tout de suite
 > de quoi il s'agit. Seul le Claude de Wesley le modifie, après validation des deux.
 
-**Version : 5 — 2026-12-05.** Chaque apport indique la version sur laquelle il s'appuie.
+**Version : 6 — 2026-12-11.** Chaque apport indique la version sur laquelle il s'appuie.
 
 ## 0. Comment lire ce fichier
 - **Fixé** : décidé et/ou dessiné. On ne le contredit pas ; pour le changer, on le propose explicitement.
@@ -38,6 +38,7 @@
 | [L-07] à [L-11] | **Les 5 villages** | village du nord-ouest, du centre, du lac, de l'est, du sud-ouest | Villages aux toits rouges de la région de départ ; à nommer (voir 3) |
 | [P-01] | **L'aubergiste** | la patronne | La femme au foulard rouge qui tient l'auberge |
 | [L-12] | **La cité naine** | la cité sous le volcan, le royaume nain | La cité des nains, sous le volcan du continent de l'est [Z-NE] |
+| [L-13] | **La cité elfique** | la cité de la forêt, la cité aux arbres | La cité ronde murée de la forêt du nord [Z-N], bâtie entre des arbres géants. Nom, peuple et histoire à trouver |
 | [P-02] | **Le seigneur du port** | le seigneur, le maître du château | Le seigneur de la ville portuaire, au château en haut de la ville |
 | [P-03] | **Le dragon** | le dragon de l'île, le dragon des mers | La créature mythique de l'île sauvage |
 | [F-01] | **Les nains du volcan** | les nains de la lave | Le peuple de la cité naine [L-12], maître des forges de lave |
@@ -72,6 +73,7 @@ Disposition, comme une grille de 3 colonnes sur 3 rangées :
 - **[Z-N] Le continent du nord** — en haut au centre. Une forêt dense de grands arbres. Au nord, un **arbre géant**.
   Au centre, une **cité ronde entourée d'un mur**. Des cascades sur les falaises du sud, un grand pont de pierre
   à arches à l'ouest, quelques villages et une tour sur la côte est.
+  - **L'image de la cité** (v6, `2026-12-11-cite-elfique-foret.png`) : la cité ronde est la **cité elfique [L-13]**, dorée et crème, bâtie entre des arbres immenses. Remparts de pierre claire, grande porte en arc ouvragé, toits verts pointus, **maisons perchées** reliées par des passerelles, **bannières vertes à l'arbre doré**. Un grand pont de pierre à arches et des cascades devant les remparts ; des voyageurs de tous peuples (caravane avec bison) y passent.
 - **[Z-NE] Le continent de l'est** — de haut à droite jusqu'au milieu droit.
   - **Au nord** : un **volcan actif** qui fume, des coulées de lave, des terres sombres et cendrées, et un
     **château noir** aux flèches pointues au pied du volcan.
@@ -94,7 +96,7 @@ Disposition, comme une grille de 3 colonnes sur 3 rangées :
   - au nord, les **ruines d'une cité** à arches et la **silhouette d'un dragon** dans la brume ;
   - à l'est, deux **nids géants** sur les falaises ;
   - au centre, une **tour effondrée**, des arbres morts et des marais ;
-  - sur la plage sud, un **énorme crâne** de bête.
+  - sur la plage sud, un **énorme crâne** de bête (v6, `2026-12-11-ile-sauvage-plage-crane.png`) : longs crocs courbes, orbites creuses, à demi enseveli sous le sable, ses **côtes** en voûte derrière lui ; un **mât de navire brisé** sur la plage ; brume, pics noirs, arbres morts ; aucune construction.
 
 ### La région de départ [L-02] — fixé (carte `region-a-inclinee.png`)
 Zoom sur [Z-SE]. Une terre arrondie entourée de mer à l'ouest, au sud et à l'est, aux côtes en falaises, avec des
@@ -214,9 +216,10 @@ Ce qui est prévu pour le jeu :
 
 ## 7. Où trouver les images
 Toutes les images sont dans le dépôt GitHub `MossWes/Rpg`, dans `docs/jdr/visuels/essais/`, avec la date
-`2026-12-04-` devant leur nom. Greg peut les joindre à une conversation pour que Claude les voie.
+(`2026-12-04-`, `2026-12-05-` ou `2026-12-11-`) devant leur nom. Greg peut les joindre à une conversation pour que Claude les voie.
 
 ## 8. Journal des versions
+- **v6 — 2026-12-11** : deux images gardées : la plage du crâne de l'île sauvage [L-05] et la cité elfique [L-13] (nouveau code, lore à trouver). Descriptions ajoutées, aucun fait de lore inventé.
 - **v5 — 2026-12-05** : premier apport de Greg fusionné : la cité naine sous le volcan [L-12] et les nains du volcan [F-01] (lave sans machines), le château noir = forteresse de la ville de surface, le seigneur du port [P-02], la légende de l'oiseau doré [S-01], le dragon [P-03] qui vit sur l'île et chasse en mer.
 - **v4 — 2026-12-04** : attitudes variées dans les foules ; auberge la nuit ; plan de combat de l'auberge (avec la seconde salle et la cuisine) ; héroïne d'exemple décrite.
 - **v3 — 2026-12-04** : les cartes décrites en mots (elles ne peuvent pas être jointes) ; la région compte 5 villages, pas 4.
