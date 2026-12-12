@@ -4,7 +4,7 @@
 > première aventure : quand Greg ou Wesley parlent d'un lieu, d'un personnage ou d'une image, Claude sait tout de suite
 > de quoi il s'agit. Seul le Claude de Wesley le modifie, après validation des deux.
 
-**Version : 7 — 2026-12-11.** Chaque apport indique la version sur laquelle il s'appuie.
+**Version : 8 — 2026-12-12.** Chaque apport indique la version sur laquelle il s'appuie.
 
 ## 0. Comment lire ce fichier
 - **Fixé** : décidé et/ou dessiné. On ne le contredit pas ; pour le changer, on le propose explicitement.
@@ -31,7 +31,7 @@
 | [L-01] | **Le monde** | la carte du monde | Le monde entier : 5 continents et l'île sauvage |
 | [Z-NO] [Z-N] [Z-NE] [Z-S] [Z-SE] [Z-C] | **Les terres du monde** | continent de l'ouest (glacé au nord), du nord (forêt), de l'est (volcan), du sud (désert), du sud-est, l'île du centre | Les 6 terres de la carte du monde (voir 3) |
 | [L-02] | **La région de départ** | le continent du sud-est, la région | Là où commence l'aventure ; c'est [Z-SE] |
-| [L-03] | **La ville portuaire** | le port, la cité du port, l'île portuaire* | La grande ville fortifiée au sud de la région de départ |
+| [L-03] | **Skjoldvinge**, la ville portuaire | le port, la cité du port, l'île portuaire* | La grande ville fortifiée au sud de la région de départ |
 | [L-04] | **L'auberge** | l'auberge du port, l'auberge à la chope | L'auberge au bord du quai, lieu de la scène d'ouverture |
 | [L-05] | **L'île sauvage** | l'île au dragon, l'île maudite, l'île du centre | L'île coupée du monde ; c'est [Z-C] |
 | [L-06] | **La tour de garde** | la tour de l'ouest | Sur une colline à l'ouest de la région de départ |
@@ -39,9 +39,11 @@
 | [P-01] | **L'aubergiste** | la patronne | La femme au foulard rouge qui tient l'auberge |
 | [L-12] | **La cité naine** | la cité sous le volcan, le royaume nain | La cité des nains, sous le volcan du continent de l'est [Z-NE] |
 | [L-13] | **La cité elfique** | la cité de la forêt, la cité aux arbres | La cité ronde murée de la forêt du nord [Z-N], bâtie entre des arbres géants. Nom, peuple et histoire à trouver |
-| [P-02] | **Le seigneur du port** | le seigneur, le maître du château | Le seigneur de la ville portuaire, au château en haut de la ville |
+| [L-14] | **Le port du nord** | le port de la forêt | La mini-zone portuaire du continent du nord [Z-N], près de la tour de la côte est |
+| [L-15] | **Le port de l'est** | le port de la rivière | La mini-zone portuaire du continent de l'est [Z-NE], à l'embouchure de la rivière de la côte est |
+| [P-02] | **Le seigneur du port** | le seigneur, le maître du château | Le seigneur de la ville portuaire ; il vivait au château en haut de la ville, absent depuis plusieurs années |
 | [P-03] | **Le dragon** | le dragon de l'île, le dragon des mers | La créature mythique de l'île sauvage |
-| [P-04] | **La reine** | la femme du seigneur | Elle gouverne la ville en secret depuis l'absence du seigneur (apport de Greg du 2026-12-05) |
+| [P-04] | **La reine** | la femme du seigneur, la dame du port (en public) | Elle gouverne la ville en secret depuis l'absence du seigneur (apport de Greg du 2026-12-05) |
 | [P-05] | **Le capitaine de la garde** | le capitaine | Chef de la garde de la ville [L-03] |
 | [P-06] | **Le maître du port** | le maître des quais | Il tient les quais et sait qui arrive et repart |
 | [P-07] | **Le chef des marchands** | le doyen des marchands | Le plus influent des marchands de la ville |
@@ -49,8 +51,10 @@
 | [P-09] | **Le commanditaire des brigands** | celui qui paie les brigands | Celui pour qui travaillent les brigands de la bagarre |
 | [P-10] | **L'habitué informateur** | l'informateur de l'auberge | Un habitué de l'auberge [L-04] qui vend ce qu'il entend |
 | [P-11] | **L'émissaire nain** | l'émissaire du volcan | Envoyé des nains du volcan [F-01] au port |
+| [P-12] | **L'entité scellée** | l'entité, ce qui dort sous l'île | L'être légendaire scellé sur l'île sauvage par le dragon et l'oiseau doré. Nature à trouver |
 | [F-01] | **Les nains du volcan** | les nains de la lave | Le peuple de la cité naine [L-12], maître des forges de lave |
 | [S-01] | **L'oiseau doré** | le blason, le phénix, l'aigle | Le blason de la ville portuaire, et l'oiseau légendaire disparu qu'il représente |
+| [S-02] | **Le sceau** | le sceau de l'île | Le sceau qui retient l'entité [P-12] sur l'île sauvage |
 
 \* *« L'île portuaire » désigne la ville portuaire. Elle n'est pas sur une île : elle est sur la côte sud du continent
 du sud-est.*
@@ -81,6 +85,7 @@ Disposition, comme une grille de 3 colonnes sur 3 rangées :
 - **[Z-N] Le continent du nord** — en haut au centre. Une forêt dense de grands arbres. Au nord, un **arbre géant**.
   Au centre, une **cité ronde entourée d'un mur**. Des cascades sur les falaises du sud, un grand pont de pierre
   à arches à l'ouest, quelques villages et une tour sur la côte est.
+  - **Son port [L-14]** (v8) : une petite zone portuaire près de la tour de la côte est.
   - **L'image de la cité** (v6, `2026-12-11-cite-elfique-foret.png`) : la cité ronde est la **cité elfique [L-13]**, dorée et crème, bâtie entre des arbres immenses. Remparts de pierre claire, grande porte en arc ouvragé, toits verts pointus, **maisons perchées** reliées par des passerelles, **bannières vertes à l'arbre doré**. Un grand pont de pierre à arches et des cascades devant les remparts ; des voyageurs de tous peuples (caravane avec bison) y passent.
 - **[Z-NE] Le continent de l'est** — de haut à droite jusqu'au milieu droit.
   - **Au nord** : un **volcan actif** qui fume, des coulées de lave, des terres sombres et cendrées, et un
@@ -90,6 +95,7 @@ Disposition, comme une grille de 3 colonnes sur 3 rangées :
     cité ; à l'échelle du monde, la carte ne montre que le château, la ville serrée autour apparaîtra sur l'image du lieu.
   - **Au sud** : des vallées vertes, des montagnes, une forteresse sombre, plusieurs villes, une rivière qui descend
     en cascades vers la côte est.
+  - **Son port [L-15]** (v8) : une petite zone portuaire à l'embouchure de cette rivière.
 - **[Z-S] Le continent du sud** — en bas, du bord gauche jusqu'au centre.
   - Des dunes de sable, des montagnes rocheuses au sud et à l'ouest, une **oasis** avec des palmiers et une rivière.
   - Au centre, une **cité blanche à coupole** entourée de remparts blancs.
@@ -126,16 +132,23 @@ grottes marines, des arches de pierre et beaucoup d'îlots rocheux.
   - **[L-11] le village du sud-ouest** : sur la côte ouest, près des arches de pierre.
 - **Au sud, au milieu de la côte : la ville portuaire [L-03].**
 
-### La ville portuaire [L-03] — fixé (nom et histoire à trouver)
+### Skjoldvinge, la ville portuaire [L-03] — fixé (histoire à compléter)
 Images : `lieu-a-port.png` (vue depuis la mer), `lieu-b-rue-auberge.png` (la rue), `rue-nuit-pluie.png` (la rue la nuit).
 - Des remparts de pierre claire, des **tours rondes aux toits coniques rouges**, une porte fortifiée sur le quai.
 - Un **phare** sur un rocher, à l'ouest de l'entrée du port.
 - La ville monte en pente, avec des maisons aux toits de tuile rouge et un **château** tout en haut.
 - Derrière la ville, des montagnes enneigées et une cascade.
 - Des quais en bois, des bateaux, des étals de marché, des gardes au blason de l'oiseau doré.
-- **Le seigneur [P-02]** vit au château en haut de la ville (voir 4).
+- **Son nom** (v8) : **Skjoldvinge**, « l'aile du bouclier », choisi parmi les deux candidats de Greg.
+- **Ses fondateurs** sont venus **du nord**, là où l'oiseau doré était apparu ; les autres peuples sont arrivés après,
+  attirés par le port. Leur savoir (bateaux robustes, cartes et routes maritimes, phares et signaux) rend possibles
+  les voyages entre les terres. Chaque terre a une petite zone portuaire, sauf l'île sauvage.
+- **Le seigneur [P-02]** vivait au château en haut de la ville ; il est absent depuis plusieurs années (voir 4).
 - **L'oiseau doré [S-01]** : un oiseau légendaire, apparu dans la région **avant** la ville. Il a disparu, et personne
   ne l'a vu depuis des siècles. Le blason de la ville en garde le souvenir.
+  - **Ce que les habitants ignorent** (v8) : l'oiseau **n'est pas mort**. Il se cache **sous une apparence humaine**
+    parmi ses **descendants**, la famille fondatrice, et change souvent d'apparence. Personne ne l'a vu… parce que
+    personne ne l'a reconnu. Il protège ainsi le sceau [S-02] et sa descendance.
 - **Ce que la ville commerce** (voté 2026-12-11) : elle vit d'abord du **passage**, comme carrefour des routes maritimes
   (droits de port, entrepôts, change, auberges). Sur les étals : poisson et sel des villages de la côte, grains et laine
   des champs, bois de la forêt du nord-ouest, cartes marines et bateaux (le savoir des fondateurs), métal et armes de
@@ -149,7 +162,7 @@ Images : `lieu-a-port.png` (vue depuis la mer), `lieu-b-rue-auberge.png` (la rue
     hommes vers la ville par les routes.
   - **Par la mer** : le phare, les signaux et quelques **bateaux de patrouille**. Pas de flotte de guerre : le danger
     de la mer est le dragon, pas une armée.
-- **À trouver** : le nom de la ville (candidats de Greg : Vængskjöldr, Skjoldvinge), ce que l'oiseau doré signifie
+- **À trouver** : ce que l'oiseau doré signifie
   aujourd'hui pour les habitants, les noms de tous les personnages ci-dessous.
 
 ### L'auberge [L-04] — fixé (nom et histoire à trouver)
@@ -181,7 +194,13 @@ Image : on la voit sur `carte-monde-v3.png` (au centre) et sur `region-a-incline
 - **Le dragon [P-03]** (apport de Greg, v5) : une créature mythique. Il **vit sur l'île**, vers les ruines du nord,
   et **chasse dans les mers autour** : la mer agitée et les récifs sont son territoire. Lui et l'oiseau doré [S-01]
   ne sont pas forcément ennemis, mais chacun connaît la puissance de l'autre.
-- **À trouver** : à qui sont les nids géants et l'énorme crâne ? Qui vivait dans la cité ? Que s'est-il passé ? Le dragon y est-il pour quelque chose ?
+- **Le sceau [S-02]** (apport de Greg, v8) : il y a des millénaires, le dragon et l'oiseau doré ont combattu ensemble
+  une **entité légendaire [P-12]** et l'ont **scellée** sur l'île. Si l'un des deux disparaît, le sceau s'affaiblit et
+  l'entité pourrait se réveiller. Le dragon garde donc l'île autant qu'il la hante.
+- **L'énorme crâne** (v8) : celui d'une **créature de l'armée de l'entité**, tuée pendant ce combat. Il marque la
+  légende. L'entité elle-même n'a jamais été vue.
+- **À trouver** : la nature de l'entité ; le sceau faiblit-il déjà ? Qui voudrait l'ouvrir ? À qui sont les nids
+  géants ? Qui vivait dans la cité en ruine, et son lien avec le combat ?
   Pourquoi personne n'y va ? Qu'est-ce qui pourrait y pousser les héros ?
 
 ### La cité naine [L-12] — fixé (nom, roi et quête à trouver)
@@ -201,10 +220,19 @@ Pas encore d'image. Sous le **volcan actif** du nord du continent de l'est [Z-NE
 - **L'aubergiste [P-01]** : une femme aux cheveux bruns bouclés, avec un foulard rouge et un gilet de cuir, toujours
   souriante. Elle est présente sur toutes les images de l'auberge. **À trouver** : son nom, son passé, ce qu'elle sait
   de la ville et de l'île.
-- **Le seigneur du port [P-02]** : juste, ambitieux, et porteur d'un secret. **À trouver** : son nom, son secret.
+- **Le seigneur du port [P-02]** : juste, ambitieux, et porteur d'un secret. Il **vivait au château** ; il est **absent
+  depuis plusieurs années** et personne ne sait où il est.
+  - **Son secret** (apport de Greg, v8) : sa famille, qui a fondé la ville, **descend de l'oiseau doré [S-01]**. Elle
+    en garde l'héritage : **un savoir, un lieu et un serment** (pas un objet). Le serment : ne jamais révéler cette
+    filiation. Le dragon [P-03] connaît la vérité et ce qu'il en coûterait si tous la savaient.
+  - **Hypothèse non validée** (Greg) : le seigneur serait **l'oiseau lui-même**. Le narrateur n'a le droit **ni de la
+    confirmer ni de la nier** ; Greg la tranchera.
+  - **À trouver** : son nom, pourquoi il est parti, où est le lieu gardé par la famille.
 - **Le dragon [P-03]** : voir l'île sauvage [L-05].
 - **La reine [P-04]** (apport de Greg, 2026-12-05) : femme du seigneur. Il est **absent depuis plusieurs années** ; elle
-  **gouverne en secret** et **le cherche**, pensant qu'il est parti vers le nord. Elle connaît le serment de la famille.
+  **gouverne en secret** et **le cherche**, pensant qu'il est parti vers le nord. Elle a été **initiée au secret par
+  le serment du mariage** et le garde quoi qu'il en coûte. **Son titre** (v8) : « reine » est le titre de la famille
+  fondatrice, connu des seuls initiés ; en public, on l'appelle **la dame du port**.
   Les habitants ignorent l'absence. **À trouver** : son nom, pourquoi le seigneur est parti.
 - **Les acteurs de la ville portuaire** (voté 2026-12-11). Pour chacun : ce qu'il veut, ce qu'il sait. **Noms à trouver.**
   - **Le capitaine de la garde [P-05]** : veut protéger la ville. Ses ordres lui arrivent par écrit, jamais de vive voix ;
@@ -213,16 +241,16 @@ Pas encore d'image. Sous le **volcan actif** du nord du continent de l'est [Z-NE
   - **Le chef des marchands [P-07]** : veut une reine docile et un commerce ouvert. Il sait qu'elle prend seule des décisions.
   - **L'archiviste-cartographe [P-08]** : veut garder les cartes des fondateurs. Il connaît une part de l'héritage de
     l'oiseau doré : le savoir, pas le serment.
-  - **Le commanditaire des brigands [P-09]** : veut trouver quelque chose en ville (**à décider** avec le lien à l'île
-    sauvage). Il sait qui est parti vers le nord.
+  - **Le commanditaire des brigands [P-09]** : **cherche le seigneur** : il croit qu'il détient la clé du
+    sceau [S-02] (v8). Il sait qui est parti vers le nord. **À trouver** : qui il est, ce qu'il veut faire du sceau.
   - **L'habitué informateur [P-10]** : veut vendre ce qu'il entend à l'auberge. Il connaît toutes les rumeurs, pas la vérité.
   - **L'émissaire nain [P-11]** : veut ouvrir la voie de commerce vers la cité naine [L-12]. Il sait ce que le seigneur a
     demandé aux nains avant de partir. (À reprendre quand Greg aura avancé sa cité.)
 - **Les héros** : ce sont les joueurs qui les créent (race, classe, caractéristiques). L'héroïne qui sert d'exemple
   pour les images (`heroine-portrait.png`, `heroine-figurine.png`) est une demi-elfe rôdeuse aux cheveux roux tressés,
   cape verte brodée de feuilles dorées, arc long. Ce n'est pas une héroïne imposée ; elle n'a pas de nom.
-- **À créer** : les brigands de la bagarre (qui sont-ils ? Ils travaillent pour le commanditaire [P-09] ; il reste à
-  dire ce qu'il cherche), les noms des acteurs ci-dessus.
+- **À créer** : les brigands de la bagarre (qui sont-ils ? Ils travaillent pour le commanditaire [P-09] ; ils cherchent en
+  ville ce qui mène au seigneur), les noms des acteurs ci-dessus.
 
 ## 5. La scène d'ouverture : « Une soirée à l'auberge »
 Ce qui est prévu pour le jeu :
@@ -234,11 +262,13 @@ Ce qui est prévu pour le jeu :
    figurines. On joue alors au tour par tour, avec des déplacements limités, les dés et les points de vie.
 5. **La fin** : la bagarre révèle un indice qui lance l'aventure.
 
+**Fixé (v8)** : les brigands travaillent pour le commanditaire [P-09], qui cherche le seigneur [P-02] parce qu'il
+croit qu'il détient la clé du sceau [S-02]. Ils viennent chercher en ville ce qui mène à lui. L'indice qu'ils laissent
+pointe **vers le nord** et **vers l'île sauvage**. Les héros suivent la piste ; le secret de la famille reste caché.
+
 **À écrire ensemble** :
-- pourquoi les brigands viennent ;
-- ce qu'ils cherchent ;
-- l'indice qu'ils laissent ;
-- le lien avec l'île sauvage.
+- ce que les brigands cherchent exactement à l'auberge (une personne, un objet, un message) ;
+- la forme de l'indice.
 
 ## 6. Les règles du monde à respecter
 - **Ton** : une fantasy médiévale chaleureuse et vivante, avec des zones sombres et dangereuses.
@@ -256,6 +286,7 @@ Toutes les images sont dans le dépôt GitHub `MossWes/Rpg`, dans `docs/jdr/visu
 (`2026-12-04-`, `2026-12-05-` ou `2026-12-11-`) devant leur nom. Greg peut les joindre à une conversation pour que Claude les voie.
 
 ## 8. Journal des versions
+- **v8 — 2026-12-12** : second apport de Greg (2026-12-12) fusionné après vote : le sceau [S-02] et l'entité scellée [P-12] ; l'oiseau doré vivant, caché parmi ses descendants ; le secret de la famille (filiation, savoir, lieu, serment) ; la reine initiée par le mariage, « dame du port » en public ; le seigneur vivait au château ; nom de la ville : Skjoldvinge ; crâne = créature de l'armée de l'entité ; ports [L-14] et [L-15] ; les brigands cherchent le seigneur. Hypothèse « le seigneur est l'oiseau » notée, non validée.
 - **v7 — 2026-12-11** : vote sur la ville portuaire : commerce, défense (garde, tour [L-06], villages, mer) et sept acteurs [P-05 à P-11]. La reine [P-04] et l'absence du seigneur, tirées de l'apport de Greg du 2026-12-05, sont fixées pour que ces choix tiennent ; le reste de cet apport (nom de la ville, voies maritimes, lieu de la famille) reste à voter.
 - **v6 — 2026-12-11** : deux images gardées : la plage du crâne de l'île sauvage [L-05] et la cité elfique [L-13] (nouveau code, lore à trouver). Descriptions ajoutées, aucun fait de lore inventé.
 - **v5 — 2026-12-05** : premier apport de Greg fusionné : la cité naine sous le volcan [L-12] et les nains du volcan [F-01] (lave sans machines), le château noir = forteresse de la ville de surface, le seigneur du port [P-02], la légende de l'oiseau doré [S-01], le dragon [P-03] qui vit sur l'île et chasse en mer.
